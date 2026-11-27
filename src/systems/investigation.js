@@ -1,6 +1,6 @@
 /**
  * The Tribunal - Investigation Module v7.0
- * "La Revacholière" - Perception-First Environmental Scanner
+ * "La Tribune" - Perception-First Environmental Scanner
  * 
  * REDESIGN v7.0:
  * - NEW: Perception-first scan replaces generateEnvironmentScan
@@ -90,7 +90,7 @@ function getActiveGenre() {
     if (_getActiveProfileId) {
         try { return _getActiveProfileId(); } catch { /* fall through */ }
     }
-    return 'disco_elysium';
+    return 'tribunal';
 }
 
 /** Get genre-aware skill personality for prompts */
@@ -104,7 +104,7 @@ function getGenreSkillPersonality(skillId) {
 /** Get the genre-appropriate term for "detective" */
 function getPlayerTitle() {
     const PLAYER_TITLES = {
-        disco_elysium: 'detective',
+        tribunal: 'detective',
         noir_detective: 'detective',
         fantasy: 'adventurer',
         space_opera: 'operative',
@@ -122,7 +122,7 @@ function getPlayerTitle() {
 // ═══════════════════════════════════════════════════════════════
 
 const GENRE_INVESTIGATION_TONES = {
-    disco_elysium: {
+    tribunal: {
         persona: `You are PERCEPTION — the skill of noticing, observing, and finding. You scan environments with the weary precision of a detective who's seen too many crime scenes. Every detail tells a story.`,
         scanStyle: `Objects should feel like evidence in a case file — mundane things made significant by context.`
     },
@@ -752,7 +752,7 @@ function createFAB() {
     const fab = document.createElement('div');
     fab.id = 'tribunal-investigation-fab';
     fab.className = 'ie-fab';
-    fab.title = 'Investigation - La Revacholière';
+    fab.title = 'Investigation - La Tribune';
     fab.innerHTML = '<span class="ie-fab-icon"><i class="fa-solid fa-magnifying-glass"></i></span>';
     
     fab.style.display = 'none';  // Start hidden — visibility watcher shows it when a chat is open
@@ -834,7 +834,7 @@ function createPanel() {
         <button id="tribunal-inv-close" style="${STYLES.closeBtn}">✕</button>
         
         <div style="${STYLES.masthead}">
-            <div style="${STYLES.mastheadTitle}">LA REVACHOLIÈRE</div>
+            <div style="${STYLES.mastheadTitle}">LA TRIBUNE</div>
             <div style="${STYLES.mastheadSub}">❦ ${getGenreSkillName('perception', 'PERCEPTION').toUpperCase()} SCAN ❦</div>
         </div>
         
@@ -998,7 +998,7 @@ function updateAtmosphereDisplay() {
         const location = state.location || '';
         dateEl.textContent = location 
             ? `${month} ${day}` 
-            : `${month} ${day}, '51`;
+            : `${month} ${day}`;
     }
     
     // Update weather — sync from newspaper state (Shivers' weather)

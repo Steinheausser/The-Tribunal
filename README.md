@@ -3,9 +3,9 @@
 > *"You're a disgrace to the uniform." — AUTHORITY*
 > *"But the uniform... it's seen things." — INLAND EMPIRE*
 
-A **Disco Elysium-inspired internal voice system** for [SillyTavern](https://github.com/SillyTavern/SillyTavern). Your skills have opinions. They interrupt each other. They judge you. They care about you in ways that hurt.
+A **24-skill internal voice system** for [SillyTavern](https://github.com/SillyTavern/SillyTavern). Your skills have opinions. They interrupt each other. They judge you. They care about you in ways that hurt.
 
-Originally built around Disco Elysium's 24-skill system, The Tribunal now supports **11 genre profiles** that adapt skill names, personalities, visual theming, and voice generation to match your story — from noir detective fiction to space opera to romance.
+The default profile, **The Tribunal**, is the original dark-absurdist voice with no setting attached: it works in whatever world your story is set in. The Tribunal also supports **11 genre profiles** that adapt skill names, personalities, visual theming, and voice generation to match your story — from noir detective fiction to space opera to romance.
 
 Built on mobile over two months using Termux + Claude. Heavily inspired by [Marinara's RPG Companion](https://github.com/SpicyMarinara/rpg-companion-sillytavern).
 
@@ -53,7 +53,7 @@ If you can chat with a character normally, your connection is working. The Tribu
 2. Go to **Settings** tab (gear icon at the bottom)
 3. Under **Connection**, select your Connection Profile from the dropdown
 4. Set your **character name** and **pronouns** under Character Context
-5. (Optional) Choose a **Genre Profile** to change the flavor from Disco Elysium to another genre
+5. (Optional) Choose a **Genre Profile** to change the flavor from The Tribunal default to another genre
 
 ### Step 5: Start Chatting
 
@@ -126,7 +126,7 @@ Organized into four attributes:
 | Conceptualization | Esprit de Corps | Shivers | Interfacing |
 | Visual Calculus | Suggestion | Half Light | Composure |
 
-Each skill has its own personality, trigger conditions, and opinions about the others. In non-DE genres, these skills get renamed and re-flavored to match the setting.
+Each skill has its own personality, trigger conditions, and opinions about the others. In the other genres, these skills get renamed and re-flavored to match the setting.
 
 ### Ancient Voices
 
@@ -168,11 +168,11 @@ Weather particles (rain, snow, mist, fireflies), consumption effects (smoke wisp
 
 ## Genre Profiles
 
-The Tribunal is not just for Disco Elysium. Switch genres in Settings or Profiles and everything adapts:
+Switch genres in Settings or Profiles and everything adapts:
 
 | Genre | Vibe |
 |-------|------|
-| **Disco Elysium** | The original. RCM detective in Revachol. |
+| **The Tribunal** | The original dark-absurdist 24-skill voice. No setting attached. |
 | **Noir Detective** | Hardboiled PI. Bourbon and betrayal. |
 | **Romance** | Slow burns and dramatic confessions. Butterflies included. |
 | **Cyberpunk** | Chrome and neon. Street-level corporate espionage. |
@@ -196,7 +196,7 @@ Click the floating eye button to open the main panel. Tabs along the bottom:
 |-----|-------------|
 | **Voices** | Skill commentary, generation controls, skill accordion with scores |
 | **Cabinet** | Thought research and internalization |
-| **Status** | Medical form — conditions, copotype, morale |
+| **Status** | Medical form — conditions, archetype, morale |
 | **Ledger** | Cases, contacts, locations, weather |
 | **Inventory** | Items, equipment, currency |
 | **Settings** | Connection, voice behavior, character context, genre |
@@ -210,7 +210,7 @@ Toggle conditions that modify your skills:
 
 **Substances**: Drunk, Hungover, Nicotine Rush, Stimulated, and more.
 **Mental States**: Sleep Deprived, Heartbroken, Paranoid, Manic, and more.
-**Copotypes**: Sorry Cop, Apocalypse Cop, Superstar Cop, and more.
+**Archetypes**: The Apologist, The Doomsayer, The Superstar, and more.
 
 Each status boosts some skills and debuffs others. Some combinations unlock Ancient Voices.
 
@@ -222,7 +222,7 @@ Each status boosts some skills and debuffs others. Some combinations unlock Anci
 - **Embrace failure.** Critical failures are where the best moments happen.
 - **Use status effects.** They dramatically change which skills speak and how.
 - **Check the ledger.** It tracks more than you realize.
-- **Try different genres.** Romance Electrochemistry hits different than Disco Elysium Electrochemistry.
+- **Try different genres.** Romance Electrochemistry hits different than default Tribunal Electrochemistry.
 - **Trust Inland Empire.** Even when it is wrong, it is onto something.
 
 ---
@@ -251,6 +251,8 @@ To use the themes: import them through SillyTavern's theme settings.
 ## Credits
 
 Inspired by **Disco Elysium** by ZA/UM — one of the greatest RPGs ever made.
+
+This fork (Steinheausser/The-Tribunal) removes the Disco Elysium / Revachol setting content from the original by sinnerconsort: https://github.com/sinnerconsort/The-Tribunal
 
 Built with help from Marinara's [RPG Companion](https://github.com/SpicyMarinara/rpg-companion-sillytavern) as structural inspiration, particularly for the inventory system.
 

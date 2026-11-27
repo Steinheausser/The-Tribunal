@@ -2,7 +2,7 @@
  * Weather Integration Module - The Tribunal
  * ALL-IN-ONE: Effects + Integration + Event Emitter
  * v3.3.0 - Fixed horror/pale ALWAYS ACTIVE bug
- *        - Pale now requires "the pale" phrase, not standalone "pale"
+ *        - Liminal effect now requires specific phrases, not standalone "pale"
  *        - Horror mild threshold raised from 3→5, tightened word list
  *        - Special effects auto-clear when real weather data arrives
  *        - Special effects decay after 2 messages without reinforcement
@@ -568,8 +568,8 @@ const PERIOD_PATTERNS = {
 
 const SPECIAL_PATTERNS = {
     // FIXED: "pale" alone matches WAY too much regular fiction text ("she went pale", "pale skin")
-    // Now requires Disco Elysium-specific phrases or very specific context
-    pale: /\b(the\s+pale|pale\s+wall|pale\s+exposure|pale\s+lattice|entering\s+the\s+pale|consumed\s+by\s+pale|dissociat(?:ing|ed|ion)|nothingness\s+encroach|reality\s+dissolv|between\s+worlds)\b/i,
+    // Now requires liminal-specific phrases or very specific context
+    pale: /\b(the\s+static|dead\s+air|between\s+stations|static\s+swallows|dissociat(?:ing|ed|ion)|nothingness\s+encroach|reality\s+dissolv|between\s+worlds)\b/i,
     // Horror handled specially in scanForKeywords()
     horror: null
 };

@@ -1,13 +1,13 @@
 /**
  * The Tribunal - Dice System
- * Disco Elysium 2d6 skill checks with criticals
+ * 2d6 skill checks with criticals
  * v0.3.1 - Integrated with status effect modifiers
  */
 
 import { STATUS_EFFECTS } from '../data/statuses.js';
 
 // ═══════════════════════════════════════════════════════════════
-// DIFFICULTY THRESHOLDS (from DE)
+// DIFFICULTY THRESHOLDS
 // ═══════════════════════════════════════════════════════════════
 
 export const DIFFICULTIES = {
@@ -88,7 +88,7 @@ export function getAllStatusModifiers(activeStatusIds = []) {
 // ═══════════════════════════════════════════════════════════════
 
 /**
- * Roll 2d6 skill check (Disco Elysium style)
+ * Roll 2d6 skill check
  * @param {number} skillLevel - Base skill level (1-10+)
  * @param {number} difficulty - Target threshold (6-20)
  * @param {number} modifier - Bonus/penalty from status effects (default 0)
@@ -103,7 +103,7 @@ export function rollSkillCheck(skillLevel, difficulty, modifier = 0) {
     const effectiveSkill = skillLevel + modifier;
     const total = roll + effectiveSkill;
     
-    // Criticals override normal success/fail (DE rules)
+    // Criticals override normal success/fail
     const isBoxcars = die1 === 6 && die2 === 6;    // Double 6 = auto-success
     const isSnakeEyes = die1 === 1 && die2 === 1;  // Double 1 = auto-fail
     

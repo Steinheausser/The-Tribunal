@@ -153,13 +153,28 @@ export function initSettings() {
     console.log('[Tribunal] Global settings initialized');
 }
 
+// Ids renamed when the setting-specific content was removed; old saves still hold them
+const RENAMED_IDS = { disco_elysium: 'tribunal', copotype: 'archetype', copotypes: 'archetypes', revacholian_courage: 'liquid_courage', pyrholidon: 'stimulants', tequila_sunset: 'the_bender', the_pale: 'the_static', jamrock_shuffle: 'gutter_shuffle', apocalypse_cop: 'doomsayer', sorry_cop: 'apologist', boring_cop: 'functionary', honour_cop: 'paragon', art_cop: 'aesthete', hobocop: 'drifter', superstar_cop: 'superstar', dick_mullen: 'hardboiled', innocence: 'visionary' };
+
+/**
+ * Rewrite renamed ids (exact JSON string values and keys) in place
+ * @returns {boolean} true if anything was renamed
+ */
+function renameLegacyIds(obj) {
+    const json = JSON.stringify(obj);
+    const renamed = json.replace(/"(\w+)"/g, (m, id) => Object.hasOwn(RENAMED_IDS, id) ? `"${RENAMED_IDS[id]}"` : m);
+    if (renamed === json) return false;
+    Object.assign(obj, JSON.parse(renamed));
+    return true;
+}
+
 /**
  * Migrate settings to newer versions
  * @param {object} settings - Settings object to migrate
  */
 function migrateSettings(settings) {
     const currentVersion = settings.settingsVersion || 1;
-    let changed = false;
+    let changed = renameLegacyIds(settings);
     
     // Future migrations go here:
     // if (currentVersion < 2) {
@@ -437,7 +452,7 @@ function sanitizeChatState(state) {
  */
 function migrateChatState(state) {
     const currentVersion = state.version || 1;
-    let changed = false;
+    let changed = renameLegacyIds(state);
     
     // Future migrations go here:
     // if (currentVersion < 2) {

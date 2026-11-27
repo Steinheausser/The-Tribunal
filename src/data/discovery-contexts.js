@@ -78,7 +78,7 @@ export const NARRATOR_CONTEXTS = {
         secondary: ['pain_threshold', 'drama', 'suggestion']
     },
     police_procedural: {
-        keywords: ['police', 'cop', 'detective', 'badge', 'arrest', 'suspect', 'witness', 'interrogate', 'case', 'investigation', 'RCM', 'precinct'],
+        keywords: ['police', 'cop', 'detective', 'badge', 'arrest', 'suspect', 'witness', 'interrogate', 'case', 'investigation', 'precinct'],
         primary: ['esprit_de_corps', 'authority', 'logic'],
         secondary: ['perception', 'empathy', 'rhetoric']
     },
@@ -100,7 +100,7 @@ export const DEFAULT_NARRATOR_SKILLS = [
 ];
 
 // ═══════════════════════════════════════════════════════════════
-// OBJECT VOICES - Speaking Objects (Disco Elysium style)
+// OBJECT VOICES - Speaking Objects
 // Objects that can speak to the player when examined
 // ═══════════════════════════════════════════════════════════════
 
@@ -110,7 +110,7 @@ export const OBJECT_VOICES = {
     // ─────────────────────────────────────────────────────────
     tie: {
         keywords: ['tie', 'necktie', 'cravat'],
-        signature: 'THE HORRIFIC NECKTIE',
+        signature: 'THE GARISH TIE',
         icon: '👔',
         color: '#c0392b',
         personality: `A garish, loud tie that encourages impulsive, attention-seeking behavior. It whispers of parties, of spectacle, of making an impression that can never be forgotten—for better or worse. It wants to be *seen*.`,
@@ -305,7 +305,7 @@ export const OBJECT_VOICES = {
     // MONEY & VALUE
     // ─────────────────────────────────────────────────────────
     money: {
-        keywords: ['money', 'cash', 'coin', 'bill', 'réal', 'wallet'],
+        keywords: ['money', 'cash', 'coin', 'bill', 'wallet'],
         signature: 'THE CRUMPLED BILLS',
         icon: '💵',
         color: '#27ae60',

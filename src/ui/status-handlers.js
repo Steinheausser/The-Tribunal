@@ -1,15 +1,15 @@
 /**
  * The Tribunal - Status Handlers
- * Wires the RCM Medical Form (Status tab) to state persistence
+ * Wires the Medical Form (Status tab) to state persistence
  * 
- * @version 1.0.3 - Renamed Dissociated→Unconscious, DE-only label swapping
+ * @version 1.0.3 - Renamed Dissociated→Unconscious, Tribunal-only label swapping
  */
 
 import { 
     getVitals, 
     setHealth, 
     setMorale,
-    setCopotype,
+    setArchetype,
     addActiveEffect, 
     removeActiveEffect 
 } from '../core/state.js';
@@ -33,7 +33,7 @@ import {
  * These are older than the 24 skills - they represent base-level consciousness
  * 
  * TRIGGER RULES:
- * - The Pale (the_pale) → BOTH Ancient Reptilian Brain AND Limbic System
+ * - The Static (the_static) → BOTH Ancient Reptilian Brain AND Limbic System
  * - Party Combo (any 2 of drunk/stimmed/manic) → Spinal Cord
  */
 const ANCIENT_VOICES = {
@@ -42,9 +42,9 @@ const ANCIENT_VOICES = {
         name: 'Ancient Reptilian Brain',
         icon: 'fa-solid fa-brain',
         description: 'The oldest part of you. Survival. Fear. Hunger. The cold logic of a predator.',
-        // ONLY triggered by The Pale - always speaks with Limbic System
-        trigger: 'the_pale',
-        triggerCondition: 'pale_only',
+        // ONLY triggered by The Static - always speaks with Limbic System
+        trigger: 'the_static',
+        triggerCondition: 'static_only',
         personality: 'Cold, calculating, survival-focused. Speaks in primal imperatives.'
     },
     limbic_system: {
@@ -52,9 +52,9 @@ const ANCIENT_VOICES = {
         name: 'Limbic System',
         icon: 'fa-solid fa-heart-pulse',
         description: 'Your emotional core. Memory. Feeling. The things that make you human.',
-        // ONLY triggered by The Pale - always speaks with Ancient Reptilian Brain
-        trigger: 'the_pale',
-        triggerCondition: 'pale_only',
+        // ONLY triggered by The Static - always speaks with Ancient Reptilian Brain
+        trigger: 'the_static',
+        triggerCondition: 'static_only',
         personality: 'Raw emotion, memory fragments, overwhelming sensation. Speaks in feelings.'
     },
     spinal_cord: {
@@ -63,21 +63,21 @@ const ANCIENT_VOICES = {
         icon: 'fa-solid fa-bolt',
         description: 'Pure reaction. No thought, only motion. The party never stops.',
         // Triggered by any 2 of: drunk, stimmed, manic
-        triggerCombo: ['revacholian_courage', 'pyrholidon', 'tequila_sunset'],
+        triggerCombo: ['liquid_courage', 'stimulants', 'the_bender'],
         triggerCondition: 'any_two', // Needs ANY 2 of the combo
-        personality: 'Manic energy, disco fever, unstoppable momentum. PARTY.'
+        personality: 'Manic energy, dance-floor fever, unstoppable momentum. PARTY.'
     }
 };
 
 /**
- * The Pale status ID - the ONLY trigger for ARB and Limbic
+ * The Static status ID - the ONLY trigger for ARB and Limbic
  */
-const PALE_TRIGGER = 'the_pale';
+const STATIC_TRIGGER = 'the_static';
 
 /**
  * Party states for Spinal Cord - needs any 2
  */
-const PARTY_STATES = ['revacholian_courage', 'pyrholidon', 'tequila_sunset'];
+const PARTY_STATES = ['liquid_courage', 'stimulants', 'the_bender'];
 const SPINAL_CORD_MIN_PARTY_STATES = 2;
 
 /**
@@ -91,71 +91,71 @@ let previouslyActiveAncientVoiceIds = new Set();
 // ═══════════════════════════════════════════════════════════════
 
 /**
- * Map from simple UI status names to full DE status IDs
+ * Map from simple UI status names to full full status IDs
  * UI uses: data-status="drunk"
- * State uses: 'revacholian_courage'
+ * State uses: 'liquid_courage'
  */
 const STATUS_UI_TO_ID = {
     // Physical
-    'drunk': 'revacholian_courage',
-    'stimmed': 'pyrholidon',
+    'drunk': 'liquid_courage',
+    'stimmed': 'stimulants',
     'smoking': 'nicotine_rush',
     'hungover': 'volumetric_shit_compressor',
     'wounded': 'finger_on_the_eject_button',
     'exhausted': 'waste_land',
     'dying': 'white_mourning',
     // Mental
-    'manic': 'tequila_sunset',
-    'unconscious': 'the_pale',
+    'manic': 'the_bender',
+    'unconscious': 'the_static',
     'infatuated': 'homo_sexual_underground',
-    'lucky': 'jamrock_shuffle',
+    'lucky': 'gutter_shuffle',
     'terrified': 'caustic_echo',
     'enraged': 'law_jaw',
     'grieving': 'the_expression'
 };
 
 /**
- * Reverse mapping: DE ID to UI name
+ * Reverse mapping: full ID to UI name
  */
 const STATUS_ID_TO_UI = Object.fromEntries(
     Object.entries(STATUS_UI_TO_ID).map(([ui, id]) => [id, ui])
 );
 
 /**
- * Map from UI copotype names to full IDs
+ * Map from UI archetype names to full IDs
  */
-const COPOTYPE_UI_TO_ID = {
-    'apocalypse-cop': 'apocalypse_cop',
-    'sorry-cop': 'sorry_cop',
-    'boring-cop': 'boring_cop',
-    'honour-cop': 'honour_cop',
-    'art-cop': 'art_cop',
-    'hobocop': 'hobocop',
-    'superstar-cop': 'superstar_cop',
-    'dick-mullen': 'dick_mullen',
+const ARCHETYPE_UI_TO_ID = {
+    'doomsayer': 'doomsayer',
+    'apologist': 'apologist',
+    'functionary': 'functionary',
+    'paragon': 'paragon',
+    'aesthete': 'aesthete',
+    'drifter': 'drifter',
+    'superstar': 'superstar',
+    'hardboiled': 'hardboiled',
     'human-can-opener': 'human_can_opener',
-    'innocence': 'innocence'
+    'visionary': 'visionary'
 };
 
-const COPOTYPE_ID_TO_UI = Object.fromEntries(
-    Object.entries(COPOTYPE_UI_TO_ID).map(([ui, id]) => [id, ui])
+const ARCHETYPE_ID_TO_UI = Object.fromEntries(
+    Object.entries(ARCHETYPE_UI_TO_ID).map(([ui, id]) => [id, ui])
 );
 
 // ═══════════════════════════════════════════════════════════════
-// COPOTYPE DISPLAY NAME MAP (for profile card sync)
+// ARCHETYPE DISPLAY NAME MAP (for profile card sync)
 // ═══════════════════════════════════════════════════════════════
 
-const COPOTYPE_DISPLAY_NAMES = {
-    'apocalypse_cop': 'Apocalypse Cop',
-    'sorry_cop': 'Sorry Cop',
-    'boring_cop': 'Boring Cop',
-    'honour_cop': 'Honour Cop',
-    'art_cop': 'Art Cop',
-    'hobocop': 'Hobocop',
-    'superstar_cop': 'Superstar Cop',
-    'dick_mullen': 'Dick Mullen',
+const ARCHETYPE_DISPLAY_NAMES = {
+    'doomsayer': 'The Doomsayer',
+    'apologist': 'The Apologist',
+    'functionary': 'The Functionary',
+    'paragon': 'The Paragon',
+    'aesthete': 'The Aesthete',
+    'drifter': 'The Drifter',
+    'superstar': 'The Superstar',
+    'hardboiled': 'The Hardboiled',
     'human_can_opener': 'Human Can-Opener',
-    'innocence': 'Innocence'
+    'visionary': 'The Visionary'
 };
 
 // ═══════════════════════════════════════════════════════════════
@@ -163,13 +163,13 @@ const COPOTYPE_DISPLAY_NAMES = {
 // ═══════════════════════════════════════════════════════════════
 
 /**
- * Check if the active genre profile is Disco Elysium
- * DE names (Révachol Courage, The Pale, etc.) only show on DE theme
+ * Check if the active genre profile is The Tribunal
+ * flavor names (Révachol Courage, The Static, etc.) only show on Tribunal theme
  */
-function isDiscoElysiumTheme() {
+function isTribunalTheme() {
     try {
         const profile = getActiveProfile();
-        return profile?.id === 'disco_elysium';
+        return profile?.id === 'tribunal';
     } catch {
         return false;
     }
@@ -177,26 +177,26 @@ function isDiscoElysiumTheme() {
 
 /**
  * Get the appropriate label for a status checkbox
- * DE theme: shows DE name (data-label-on) when active
+ * Tribunal theme: shows flavor name (data-label-on) when active
  * Other themes: always shows generic name (data-label-off)
  */
 function getStatusLabel(element, isActive) {
-    if (isActive && isDiscoElysiumTheme()) {
+    if (isActive && isTribunalTheme()) {
         return element.dataset.labelOn || element.dataset.labelOff;
     }
     return element.dataset.labelOff;
 }
 
 /**
- * Get the appropriate label for a copotype item
- * DE theme: shows DE name (data-label-on) when active
+ * Get the appropriate label for a archetype item
+ * Tribunal theme: shows flavor name (data-label-on) when active
  * Other themes: always shows generic name (data-label-off)
  */
-function getCopotypeLabel(element, isActive) {
-    if (isActive && isDiscoElysiumTheme()) {
-        return element.dataset.labelOn || element.dataset.copotype;
+function getArchetypeLabel(element, isActive) {
+    if (isActive && isTribunalTheme()) {
+        return element.dataset.labelOn || element.dataset.archetype;
     }
-    return element.dataset.labelOff || element.dataset.copotype;
+    return element.dataset.labelOff || element.dataset.archetype;
 }
 
 // ═══════════════════════════════════════════════════════════════
@@ -247,7 +247,7 @@ export function initStatus() {
     
     // Bind checkbox handlers
     bindStatusCheckboxes();
-    bindCopotypeSelection();
+    bindArchetypeSelection();
     bindVitalsControls();
     
     console.log('[Tribunal] Status handlers initialized');
@@ -268,42 +268,42 @@ export function refreshStatusFromState() {
         '' // Name comes from persona, handled elsewhere
     );
     
-    // Update RCM form vitals
+    // Update medical form vitals
     updateRCMFormVitals(vitals.health, vitals.maxHealth, vitals.morale, vitals.maxMorale);
     
     // Update status checkboxes
     const activeEffects = vitals.activeEffects || [];
     
     // Reset all checkboxes first
-    document.querySelectorAll('.rcm-checkbox').forEach(checkbox => {
+    document.querySelectorAll('.cf-checkbox').forEach(checkbox => {
         const uiStatus = checkbox.dataset.status;
         const statusId = STATUS_UI_TO_ID[uiStatus];
         // activeEffects contains objects with .id property
         const isActive = statusId && activeEffects.some(e => e.id === statusId);
         
-        checkbox.classList.toggle('rcm-checked', isActive);
-        const label = checkbox.querySelector('.rcm-checkbox-label');
+        checkbox.classList.toggle('cf-checked', isActive);
+        const label = checkbox.querySelector('.cf-checkbox-label');
         if (label) {
             label.textContent = getStatusLabel(checkbox, isActive);
         }
     });
     
-    // Update copotype selection
-    const activeCopotype = vitals.copotype;
-    document.querySelectorAll('.rcm-copotype-item').forEach(item => {
-        const uiCopotype = item.dataset.copotype;
-        const copytypeId = COPOTYPE_UI_TO_ID[uiCopotype];
-        const isActive = copytypeId && copytypeId === activeCopotype;
+    // Update archetype selection
+    const activeArchetype = vitals.archetype;
+    document.querySelectorAll('.cf-archetype-item').forEach(item => {
+        const uiArchetype = item.dataset.archetype;
+        const copytypeId = ARCHETYPE_UI_TO_ID[uiArchetype];
+        const isActive = copytypeId && copytypeId === activeArchetype;
         
-        item.classList.toggle('rcm-copotype-active', isActive);
-        const box = item.querySelector('.rcm-copotype-box');
+        item.classList.toggle('cf-archetype-active', isActive);
+        const box = item.querySelector('.cf-archetype-box');
         if (box) {
             box.textContent = isActive ? '☒' : '□';
         }
-        // Swap label to DE name when active, generic when inactive
-        const label = item.querySelector('.rcm-copotype-label');
+        // Swap label to flavor name when active, generic when inactive
+        const label = item.querySelector('.cf-archetype-label');
         if (label) {
-            label.textContent = getCopotypeLabel(item, isActive);
+            label.textContent = getArchetypeLabel(item, isActive);
         }
     });
     
@@ -318,12 +318,12 @@ export function refreshStatusFromState() {
  * Update the Active Conditions section to show aggregated skill modifiers
  */
 function updateActiveConditionsDisplay() {
-    const container = document.getElementById('rcm-active-effects');
+    const container = document.getElementById('cf-active-effects');
     if (!container) return;
     
     const vitals = getVitals();
     const activeEffects = vitals.activeEffects || [];
-    const copotype = vitals.copotype;
+    const archetype = vitals.archetype;
     
     // Aggregate all boosts and debuffs
     const boosts = {};  // skillId -> total bonus
@@ -349,9 +349,9 @@ function updateActiveConditionsDisplay() {
         }
     }
     
-    // Process copotype
-    if (copotype && STATUS_EFFECTS[copotype]) {
-        const copoData = STATUS_EFFECTS[copotype];
+    // Process archetype
+    if (archetype && STATUS_EFFECTS[archetype]) {
+        const copoData = STATUS_EFFECTS[archetype];
         if (copoData.boosts) {
             for (const skill of copoData.boosts) {
                 boosts[skill] = (boosts[skill] || 0) + 1;
@@ -372,17 +372,17 @@ function updateActiveConditionsDisplay() {
     
     // Add boosts (green/positive)
     for (const [skill, amount] of Object.entries(boosts)) {
-        lines.push(`<span class="rcm-buff">+${amount} ${formatSkill(skill)}</span>`);
+        lines.push(`<span class="cf-buff">+${amount} ${formatSkill(skill)}</span>`);
     }
     
     // Add debuffs (red/negative)
     for (const [skill, amount] of Object.entries(debuffs)) {
-        lines.push(`<span class="rcm-debuff">-${amount} ${formatSkill(skill)}</span>`);
+        lines.push(`<span class="cf-debuff">-${amount} ${formatSkill(skill)}</span>`);
     }
     
     // Update display
     if (lines.length === 0) {
-        container.innerHTML = '<span class="rcm-conditions-empty">(none reported)</span>';
+        container.innerHTML = '<span class="cf-conditions-empty">(none reported)</span>';
     } else {
         container.innerHTML = lines.join(' ');
     }
@@ -396,7 +396,7 @@ function updateActiveConditionsDisplay() {
  * Get currently active ancient voices based on status effects
  * 
  * TRIGGER RULES:
- * - The Pale (the_pale) → BOTH Ancient Reptilian Brain AND Limbic System
+ * - The Static (the_static) → BOTH Ancient Reptilian Brain AND Limbic System
  * - Party Combo (any 2 of drunk/stimmed/manic) → Spinal Cord
  * 
  * @returns {Array} Array of active ancient voice objects
@@ -411,19 +411,19 @@ export function getActiveAncientVoices() {
     const activeVoices = [];
     
     // ═══════════════════════════════════════════════════════════
-    // THE PALE → Ancient Reptilian Brain + Limbic System (BOTH)
+    // THE STATIC → Ancient Reptilian Brain + Limbic System (BOTH)
     // This is the ONLY way these two voices can speak
     // ═══════════════════════════════════════════════════════════
-    if (activeEffectIds.includes(PALE_TRIGGER)) {
+    if (activeEffectIds.includes(STATIC_TRIGGER)) {
         activeVoices.push({ 
             ...ANCIENT_VOICES.ancient_reptilian_brain, 
             triggerType: 'pale',
-            activatedBy: 'the_pale'
+            activatedBy: 'the_static'
         });
         activeVoices.push({ 
             ...ANCIENT_VOICES.limbic_system, 
             triggerType: 'pale',
-            activatedBy: 'the_pale'
+            activatedBy: 'the_static'
         });
     }
     
@@ -455,10 +455,10 @@ export function getActiveAncientVoices() {
  * Update the Psychological Anomalies (ancient voices) section in the UI
  */
 function updateAncientVoicesDisplay() {
-    const container = document.getElementById('rcm-ancient-voices');
+    const container = document.getElementById('cf-ancient-voices');
     if (!container) {
         // Try alternate ID
-        const altContainer = document.querySelector('.rcm-ancient-voices-list');
+        const altContainer = document.querySelector('.cf-ancient-voices-list');
         if (!altContainer) {
             console.log('[Tribunal] Ancient voices container not found');
             return;
@@ -477,7 +477,7 @@ function updateAncientVoicesContainer(container) {
     const activeVoices = getActiveAncientVoices();
     
     if (activeVoices.length === 0) {
-        container.innerHTML = '<span class="rcm-anomalies-empty"><em>(no anomalies detected)</em></span>';
+        container.innerHTML = '<span class="cf-anomalies-empty"><em>(no anomalies detected)</em></span>';
         return;
     }
     
@@ -488,7 +488,7 @@ function updateAncientVoicesContainer(container) {
             : voice.triggerCombo?.map(id => STATUS_EFFECTS[id]?.simpleName || id).join(' + ');
         
         return `
-            <div class="rcm-ancient-voice ${voice.id}">
+            <div class="cf-ancient-voice ${voice.id}">
                 <div class="ancient-voice-header">
                     <i class="${voice.icon}"></i>
                     <span class="ancient-voice-name">${getSkillName(voice.id, voice.name)}</span>
@@ -521,11 +521,11 @@ function checkAncientVoiceActivation() {
     
     // Show toasts only for newly activated voices
     if (newlyActivated.length > 0 && typeof toastr !== 'undefined') {
-        // Check for The Pale / Unconscious trigger (ARB + Limbic together)
+        // Check for The Static / Unconscious trigger (ARB + Limbic together)
         const paleVoice = newlyActivated.find(v => v.triggerType === 'pale');
         if (paleVoice) {
-            const isDE = isDiscoElysiumTheme();
-            const paleTitle = isDE ? 'The Pale' : 'Unconscious';
+            const isDE = isTribunalTheme();
+            const paleTitle = isDE ? 'The Static' : 'Unconscious';
             const paleMsg = isDE ? '🧠 ANCIENT VOICES STIR - Reality dissolves...' : '🧠 ANCIENT VOICES STIR - The deep speaks...';
             toastr.warning(paleMsg, paleTitle, { timeOut: 3000 });
         }
@@ -547,7 +547,7 @@ function checkAncientVoiceActivation() {
  * Bind status effect checkboxes (drunk, manic, etc.)
  */
 function bindStatusCheckboxes() {
-    document.querySelectorAll('.rcm-checkbox').forEach(checkbox => {
+    document.querySelectorAll('.cf-checkbox').forEach(checkbox => {
         // Remove any existing listener by cloning
         const newCheckbox = checkbox.cloneNode(true);
         checkbox.parentNode.replaceChild(newCheckbox, checkbox);
@@ -561,13 +561,13 @@ function bindStatusCheckboxes() {
                 return;
             }
             
-            const isCurrentlyChecked = newCheckbox.classList.contains('rcm-checked');
+            const isCurrentlyChecked = newCheckbox.classList.contains('cf-checked');
             
             if (isCurrentlyChecked) {
                 // Remove effect
                 removeActiveEffect(statusId);
-                newCheckbox.classList.remove('rcm-checked');
-                const label = newCheckbox.querySelector('.rcm-checkbox-label');
+                newCheckbox.classList.remove('cf-checked');
+                const label = newCheckbox.querySelector('.cf-checkbox-label');
                 if (label) label.textContent = getStatusLabel(newCheckbox, false);
                 console.log(`[Tribunal] Removed status: ${statusId}`);
             } else {
@@ -579,8 +579,8 @@ function bindStatusCheckboxes() {
                     simpleName: statusData?.simpleName || statusId,
                     type: 'status'
                 });
-                newCheckbox.classList.add('rcm-checked');
-                const label = newCheckbox.querySelector('.rcm-checkbox-label');
+                newCheckbox.classList.add('cf-checked');
+                const label = newCheckbox.querySelector('.cf-checkbox-label');
                 if (label) label.textContent = getStatusLabel(newCheckbox, true);
                 console.log(`[Tribunal] Added status: ${statusId}`);
             }
@@ -598,93 +598,93 @@ function bindStatusCheckboxes() {
 }
 
 // ═══════════════════════════════════════════════════════════════
-// COPOTYPE SELECTION BINDINGS
+// ARCHETYPE SELECTION BINDINGS
 // ═══════════════════════════════════════════════════════════════
 
 /**
- * Bind copotype selection (mutually exclusive)
+ * Bind archetype selection (mutually exclusive)
  */
-function bindCopotypeSelection() {
-    document.querySelectorAll('.rcm-copotype-item').forEach(item => {
+function bindArchetypeSelection() {
+    document.querySelectorAll('.cf-archetype-item').forEach(item => {
         // Remove any existing listener by cloning
         const newItem = item.cloneNode(true);
         item.parentNode.replaceChild(newItem, item);
         
         newItem.addEventListener('click', () => {
-            const uiCopotype = newItem.dataset.copotype;
-            const copytypeId = COPOTYPE_UI_TO_ID[uiCopotype];
+            const uiArchetype = newItem.dataset.archetype;
+            const copytypeId = ARCHETYPE_UI_TO_ID[uiArchetype];
             
             if (!copytypeId) {
-                console.warn(`[Tribunal] Unknown copotype: ${uiCopotype}`);
+                console.warn(`[Tribunal] Unknown archetype: ${uiArchetype}`);
                 return;
             }
             
-            const isCurrentlyActive = newItem.classList.contains('rcm-copotype-active');
+            const isCurrentlyActive = newItem.classList.contains('cf-archetype-active');
             
             if (isCurrentlyActive) {
-                // Deselect - clear copotype
-                setCopotype(null);
-                newItem.classList.remove('rcm-copotype-active');
-                const box = newItem.querySelector('.rcm-copotype-box');
+                // Deselect - clear archetype
+                setArchetype(null);
+                newItem.classList.remove('cf-archetype-active');
+                const box = newItem.querySelector('.cf-archetype-box');
                 if (box) box.textContent = '□';
                 // Reset label to generic name
-                const label = newItem.querySelector('.rcm-copotype-label');
-                if (label) label.textContent = getCopotypeLabel(newItem, false);
-                console.log(`[Tribunal] Cleared copotype`);
+                const label = newItem.querySelector('.cf-archetype-label');
+                if (label) label.textContent = getArchetypeLabel(newItem, false);
+                console.log(`[Tribunal] Cleared archetype`);
             } else {
-                // Select this copotype - clear others first
-                document.querySelectorAll('.rcm-copotype-item').forEach(other => {
-                    other.classList.remove('rcm-copotype-active');
-                    const otherBox = other.querySelector('.rcm-copotype-box');
+                // Select this archetype - clear others first
+                document.querySelectorAll('.cf-archetype-item').forEach(other => {
+                    other.classList.remove('cf-archetype-active');
+                    const otherBox = other.querySelector('.cf-archetype-box');
                     if (otherBox) otherBox.textContent = '□';
                     // Reset other labels to generic names
-                    const otherLabel = other.querySelector('.rcm-copotype-label');
-                    if (otherLabel) otherLabel.textContent = getCopotypeLabel(other, false);
+                    const otherLabel = other.querySelector('.cf-archetype-label');
+                    if (otherLabel) otherLabel.textContent = getArchetypeLabel(other, false);
                 });
                 
-                // Set new copotype
-                setCopotype(copytypeId);
-                newItem.classList.add('rcm-copotype-active');
-                const box = newItem.querySelector('.rcm-copotype-box');
+                // Set new archetype
+                setArchetype(copytypeId);
+                newItem.classList.add('cf-archetype-active');
+                const box = newItem.querySelector('.cf-archetype-box');
                 if (box) box.textContent = '☒';
-                // Swap label to DE name (only on DE theme)
-                const label = newItem.querySelector('.rcm-copotype-label');
-                if (label) label.textContent = getCopotypeLabel(newItem, true);
-                console.log(`[Tribunal] Set copotype: ${copytypeId}`);
+                // Swap label to flavor name (only on Tribunal theme)
+                const label = newItem.querySelector('.cf-archetype-label');
+                if (label) label.textContent = getArchetypeLabel(newItem, true);
+                console.log(`[Tribunal] Set archetype: ${copytypeId}`);
             }
             
             // Update Active Conditions display
             updateActiveConditionsDisplay();
             
-            // Update profile card copotype display
-            updateProfileCopotype(copytypeId, isCurrentlyActive);
+            // Update profile card archetype display
+            updateProfileArchetype(copytypeId, isCurrentlyActive);
         });
     });
 }
 
 /**
- * Update the profile card's copotype display when changed in status tab
+ * Update the profile card's archetype display when changed in status tab
  */
-function updateProfileCopotype(copytypeId, wasCleared) {
-    const copytypeEl = document.getElementById('tribunal-copotype');
+function updateProfileArchetype(copytypeId, wasCleared) {
+    const copytypeEl = document.getElementById('tribunal-archetype');
     if (!copytypeEl) return;
     
     if (wasCleared || !copytypeId) {
         copytypeEl.textContent = 'Unknown';
     } else {
         // Get display name from lookup or STATUS_EFFECTS
-        const displayName = COPOTYPE_DISPLAY_NAMES[copytypeId] 
+        const displayName = ARCHETYPE_DISPLAY_NAMES[copytypeId] 
             || STATUS_EFFECTS[copytypeId]?.name 
-            || formatCopotypeId(copytypeId);
+            || formatArchetypeId(copytypeId);
         copytypeEl.textContent = displayName;
     }
 }
 
 /**
- * Format a copotype ID for display (fallback)
+ * Format a archetype ID for display (fallback)
  * e.g., 'human_can_opener' -> 'Human Can-Opener'
  */
-function formatCopotypeId(id) {
+function formatArchetypeId(id) {
     if (!id) return 'Unknown';
     return id
         .split('_')
@@ -730,7 +730,7 @@ window.addEventListener('tribunal:effectRemoved', () => {
  * Bind vitals adjustment controls (+/- buttons)
  */
 function bindVitalsControls() {
-    document.querySelectorAll('.rcm-vital-btn').forEach(btn => {
+    document.querySelectorAll('.cf-vital-btn').forEach(btn => {
         // Remove existing listener by cloning
         const newBtn = btn.cloneNode(true);
         btn.parentNode.replaceChild(newBtn, btn);
@@ -773,7 +773,7 @@ function bindVitalsControls() {
 
 /**
  * Check if a status effect is currently active
- * @param {string} statusId - The full DE status ID (e.g., 'revacholian_courage')
+ * @param {string} statusId - The full full status ID (e.g., 'liquid_courage')
  * @returns {boolean}
  */
 export function isStatusActive(statusId) {
@@ -793,12 +793,12 @@ export function getActiveStatuses() {
 }
 
 /**
- * Get current copotype
+ * Get current archetype
  * @returns {string|null}
  */
-export function getCurrentCopotype() {
+export function getCurrentArchetype() {
     const vitals = getVitals();
-    return vitals.copotype;
+    return vitals.archetype;
 }
 
 /**

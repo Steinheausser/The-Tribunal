@@ -1,6 +1,6 @@
 /**
  * The Tribunal - Voices Tab Template
- * Whirling-in-Rags napkin with collapsible skill accordion
+ * Bar napkin with collapsible skill accordion
  * 
  * @version 2.0.0 - Accordion rebuild with genre-aware names/descriptions
  */
@@ -23,7 +23,7 @@ export const VOICES_TAB_HTML = `
 <div class="ie-tab-content voices-page ie-tab-content-active" data-tab-content="voices">
     <div class="voices-napkin">
         <!-- Decorations -->
-        <div class="napkin-watermark">WHIRLING • IN • RAGS</div>
+        <div class="napkin-watermark">LAST • CALL • LOUNGE</div>
         <div class="napkin-lipstick"></div>
         <div class="napkin-phone-number">555-0139</div>
         

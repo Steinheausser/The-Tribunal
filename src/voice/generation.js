@@ -11,7 +11,7 @@
  * REBUILD VERSION: Uses per-chat state accessors and new API helpers
  * 
  * FIXED: Ancient voice triggers now correctly use:
- * - The Pale (the_pale) → triggers BOTH Ancient Reptilian Brain AND Limbic System
+ * - The Static (the_static) → triggers BOTH Ancient Reptilian Brain AND Limbic System
  * - Party Combo (any 2 of: drunk/stimmed/manic) → triggers Spinal Cord
  */
 
@@ -94,15 +94,15 @@ function checkGenerationGuards(messageText) {
 // ═══════════════════════════════════════════════════════════════
 
 /**
- * The Pale is the ONLY trigger for Ancient Reptilian Brain and Limbic System
- * They ALWAYS speak together during The Pale - never separately
+ * The Static is the ONLY trigger for Ancient Reptilian Brain and Limbic System
+ * They ALWAYS speak together during The Static - never separately
  */
-const PALE_TRIGGER = 'the_pale';
+const STATIC_TRIGGER = 'the_static';
 
 /**
  * Spinal Cord triggers on any 2 of these "party state" effects
  */
-const PARTY_STATES = ['revacholian_courage', 'pyrholidon', 'tequila_sunset'];
+const PARTY_STATES = ['liquid_courage', 'stimulants', 'the_bender'];
 const SPINAL_CORD_MIN_PARTY_STATES = 2;
 
 // ═══════════════════════════════════════════════════════════════
@@ -215,7 +215,7 @@ export function calculateSkillRelevance(skillId, context) {
  * FIXED: Get active ancient voices based on status effects
  * 
  * Ancient voice triggering rules:
- * - The Pale (the_pale) → BOTH Ancient Reptilian Brain AND Limbic System
+ * - The Static (the_static) → BOTH Ancient Reptilian Brain AND Limbic System
  * - Party Combo (any 2 of drunk/stimmed/manic) → Spinal Cord
  * 
  * @returns {array} Array of active ancient voice IDs
@@ -232,11 +232,11 @@ function getActiveAncientVoices() {
     const activeAncient = [];
     
     // ═══════════════════════════════════════════════════════════
-    // THE PALE → Ancient Reptilian Brain + Limbic System (BOTH)
+    // THE STATIC → Ancient Reptilian Brain + Limbic System (BOTH)
     // This is the ONLY way these two voices can speak
     // ═══════════════════════════════════════════════════════════
-    if (activeEffectIds.includes(PALE_TRIGGER)) {
-        console.log('[The Tribunal] The Pale detected - awakening ancient consciousness');
+    if (activeEffectIds.includes(STATIC_TRIGGER)) {
+        console.log('[The Tribunal] The Static detected - awakening ancient consciousness');
         activeAncient.push('ancient_reptilian_brain');
         activeAncient.push('limbic_system');
         
@@ -247,9 +247,9 @@ function getActiveAncientVoices() {
     
     // ═══════════════════════════════════════════════════════════
     // PARTY COMBO → Spinal Cord
-    // Requires any 2 of: drunk (revacholian_courage), 
-    //                    stimmed (pyrholidon), 
-    //                    manic (tequila_sunset)
+    // Requires any 2 of: drunk (liquid_courage), 
+    //                    stimmed (stimulants), 
+    //                    manic (the_bender)
     // ═══════════════════════════════════════════════════════════
     const activePartyStates = PARTY_STATES.filter(state => 
         activeEffectIds.includes(state)
@@ -305,7 +305,7 @@ export function selectSpeakingSkills(context, options = {}) {
     for (const ancientId of activeAncientIds) {
         const ancient = ANCIENT_VOICES[ancientId];
         if (ancient) {
-            // During The Pale or party states, ancient voices have HIGH chance to speak
+            // During The Static or party states, ancient voices have HIGH chance to speak
             // They're already gated by status effects, so don't be too restrictive here
             const speakChance = ancient.triggerConditions?.some(kw =>
                 context.message.toLowerCase().includes(kw.toLowerCase())

@@ -180,7 +180,7 @@ export function bindEvents() {
         if (typeof toastr !== 'undefined') toastr.info('Voice generation (not implemented yet)');
     });
 
-    // NOTE: Status checkboxes and copotype selection are handled by
+    // NOTE: Status checkboxes and archetype selection are handled by
     // status-handlers.js initStatus() — no duplicate handlers here.
 
     // ESC to close panel

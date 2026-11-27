@@ -30,7 +30,7 @@
     "enableZenSliders": false,
     "enableLabMode": false,
     "hotswap_enabled": true,
-    "custom_css": "/* ═══════════════════════════════════════════════\n\n   THE TRIBUNAL\n   A Disco Elysium-inspired theme\n   \n   \"Your skills await your command, detective...\"\n   \n   Designed to complement The Tribunal extension\n   by Judas (sinnerconsort)\n   \n   ═══════════════════════════════════════════════ */",
+    "custom_css": "/* ═══════════════════════════════════════════════\n\n   THE TRIBUNAL\n   A dark-absurdist case-file theme\n   \n   \"Your skills await your command, detective...\"\n   \n   Designed to complement The Tribunal extension\n   by Judas (sinnerconsort)\n   \n   ═══════════════════════════════════════════════ */",
     "bogus_folders": true,
     "zoomed_avatar_magnification": false,
     "reduced_motion": false,

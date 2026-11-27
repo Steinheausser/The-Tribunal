@@ -3,7 +3,7 @@
  * Physical and mental states that modify skills
  * 
  * Each status has:
- * - name: DE flavor name (shown when active)
+ * - name: Flavor name (shown when active)
  * - simpleName: Plain name (shown when inactive, used by voices)
  * - icon: FontAwesome class
  */
@@ -12,9 +12,9 @@ export const STATUS_EFFECTS = {
     // ═══════════════════════════════════════════════════════════════
     // PHYSICAL STATUS EFFECTS
     // ═══════════════════════════════════════════════════════════════
-    revacholian_courage: {
-        id: 'revacholian_courage',
-        name: 'Revacholian Courage',
+    liquid_courage: {
+        id: 'liquid_courage',
+        name: 'Liquid Courage',
         simpleName: 'Drunk',
         icon: 'fa-solid fa-wine-bottle',
         category: 'physical',
@@ -26,9 +26,9 @@ export const STATUS_EFFECTS = {
         ancientVoice: null,
         intrusiveBoost: ['electrochemistry', 'inland_empire']
     },
-    pyrholidon: {
-        id: 'pyrholidon',
-        name: 'Pyrholidon',
+    stimulants: {
+        id: 'stimulants',
+        name: 'Chemical Clarity',
         simpleName: 'Stimmed',
         icon: 'fa-solid fa-capsules',
         category: 'physical',
@@ -36,7 +36,7 @@ export const STATUS_EFFECTS = {
         boosts: ['reaction_speed', 'perception', 'logic', 'visual_calculus', 'volition'],
         debuffs: ['composure', 'empathy', 'inland_empire'],
         difficultyMod: -1,
-        keywords: ['stimulant', 'speed', 'amphetamine', 'wired', 'pyrholidon', 'uppers', 'drugs', 'pills'],
+        keywords: ['stimulant', 'speed', 'amphetamine', 'wired', 'stimulants', 'uppers', 'drugs', 'pills'],
         ancientVoice: null,
         intrusiveBoost: ['electrochemistry', 'reaction_speed']
     },
@@ -50,7 +50,7 @@ export const STATUS_EFFECTS = {
         boosts: ['composure', 'volition', 'conceptualization', 'logic'],
         debuffs: ['endurance'],
         difficultyMod: 0,
-        keywords: ['cigarette', 'smoke', 'smoking', 'nicotine', 'tobacco', 'astra'],
+        keywords: ['cigarette', 'smoke', 'smoking', 'nicotine', 'tobacco'],
         ancientVoice: null,
         intrusiveBoost: ['electrochemistry', 'composure']
     },
@@ -79,7 +79,7 @@ export const STATUS_EFFECTS = {
         debuffs: ['composure', 'savoir_faire', 'hand_eye_coordination', 'authority'],
         difficultyMod: 2,
         keywords: ['hurt', 'wounded', 'injured', 'bleeding', 'pain', 'cut', 'bruise', 'broken'],
-        ancientVoice: null, // Does NOT trigger ancient voices - only The Pale does
+        ancientVoice: null, // Does NOT trigger ancient voices - only The Static does
         intrusiveBoost: ['pain_threshold', 'half_light', 'volition']
     },
     waste_land: {
@@ -107,16 +107,16 @@ export const STATUS_EFFECTS = {
         debuffs: ['logic', 'rhetoric', 'authority', 'physical_instrument'],
         difficultyMod: 4,
         keywords: ['dying', 'death', 'fading', 'bleeding out', 'critical', 'end', 'final'],
-        ancientVoice: null, // Does NOT trigger ancient voices - only The Pale does
+        ancientVoice: null, // Does NOT trigger ancient voices - only The Static does
         intrusiveBoost: ['inland_empire', 'shivers']
     },
 
     // ═══════════════════════════════════════════════════════════════
     // MENTAL STATUS EFFECTS
     // ═══════════════════════════════════════════════════════════════
-    tequila_sunset: {
-        id: 'tequila_sunset',
-        name: 'Tequila Sunset',
+    the_bender: {
+        id: 'the_bender',
+        name: 'Last Call Forever',
         simpleName: 'Manic',
         icon: 'fa-solid fa-poo-storm',
         category: 'mental',
@@ -128,9 +128,9 @@ export const STATUS_EFFECTS = {
         ancientVoice: null, // Part of Spinal Cord combo
         intrusiveBoost: ['electrochemistry', 'conceptualization', 'drama']
     },
-    the_pale: {
-        id: 'the_pale',
-        name: 'The Pale',
+    the_static: {
+        id: 'the_static',
+        name: 'The Static',
         simpleName: 'Unconscious',
         icon: 'fa-solid fa-battery-empty',
         iconActive: 'fa-solid fa-battery-empty',
@@ -155,12 +155,12 @@ export const STATUS_EFFECTS = {
         debuffs: ['logic', 'volition', 'composure', 'authority'],
         difficultyMod: 2,
         keywords: ['aroused', 'desire', 'attraction', 'lust', 'seduction', 'beautiful', 'sexuality', 'obsess', 'love', 'crush', 'infatuated'],
-        ancientVoice: null, // Does NOT trigger ancient voices - only The Pale does
+        ancientVoice: null, // Does NOT trigger ancient voices - only The Static does
         intrusiveBoost: ['electrochemistry', 'suggestion', 'inland_empire']
     },
-    jamrock_shuffle: {
-        id: 'jamrock_shuffle',
-        name: 'Jamrock Shuffle',
+    gutter_shuffle: {
+        id: 'gutter_shuffle',
+        name: 'Gutter Shuffle',
         simpleName: 'Lucky',
         icon: 'fa-solid fa-dice-d20',
         category: 'mental',
@@ -192,7 +192,7 @@ export const STATUS_EFFECTS = {
         simpleName: 'Enraged',
         icon: 'fa-solid fa-person-harassing',
         category: 'mental',
-        description: 'I AM THE LAW. The fire in your blood demands compliance. Violence simmers beneath the badge.',
+        description: 'I AM THE LAW. The fire in your blood demands compliance. Violence simmers beneath the skin.',
         boosts: ['authority', 'physical_instrument', 'half_light', 'endurance'],
         debuffs: ['empathy', 'composure', 'logic', 'suggestion'],
         difficultyMod: 2,
@@ -211,139 +211,139 @@ export const STATUS_EFFECTS = {
         debuffs: ['authority', 'electrochemistry', 'savoir_faire', 'composure'],
         difficultyMod: 2,
         keywords: ['grief', 'loss', 'mourning', 'tears', 'sad', 'crying', 'sob', 'heartbreak', 'sorrow'],
-        ancientVoice: null, // Does NOT trigger ancient voices - only The Pale does
+        ancientVoice: null, // Does NOT trigger ancient voices - only The Static does
         intrusiveBoost: ['empathy', 'inland_empire', 'drama']
     },
 
     // ═══════════════════════════════════════════════════════════════
-    // COPOTYPES (The cop you choose to be)
+    // ARCHETYPES (The kind of person you choose to be)
     // ═══════════════════════════════════════════════════════════════
-    apocalypse_cop: {
-        id: 'apocalypse_cop',
-        name: 'Apocalypse Cop',
-        simpleName: 'Apocalypse Cop',
+    doomsayer: {
+        id: 'doomsayer',
+        name: 'The Doomsayer',
+        simpleName: 'The Doomsayer',
         icon: 'fa-solid fa-person-military-rifle',
-        category: 'copotype',
-        description: 'Warns of coming apocalypse, mass extinction, or hating the world. Affords the Cop of the Apocalypse thought.',
+        category: 'archetype',
+        description: 'Warns of coming apocalypse, mass extinction, or hating the world.',
         boosts: ['half_light', 'authority', 'shivers', 'inland_empire', 'endurance'],
         debuffs: ['empathy', 'suggestion', 'savoir_faire'],
         difficultyMod: 0,
         keywords: ['apocalypse', 'end times', 'doom', 'final', 'extinction', 'hate world'],
         ancientVoice: null,
         intrusiveBoost: ['half_light', 'shivers', 'inland_empire'],
-        exclusive: 'copotype',
+        exclusive: 'archetype',
         voiceStyle: 'grim, prophetic, speaks of endings and last stands, the world is dying'
     },
-    sorry_cop: {
-        id: 'sorry_cop',
-        name: 'Sorry Cop',
-        simpleName: 'Sorry Cop',
+    apologist: {
+        id: 'apologist',
+        name: 'The Apologist',
+        simpleName: 'The Apologist',
         icon: 'fa-solid fa-person-praying',
-        category: 'copotype',
-        description: 'Apologizes whenever possible, chooses self-deprecating dialogue. Affords the Rigorous Self-Critique thought.',
+        category: 'archetype',
+        description: 'Apologizes whenever possible, chooses self-deprecating dialogue.',
         boosts: ['empathy', 'suggestion', 'drama', 'volition'],
         debuffs: ['authority', 'physical_instrument', 'half_light'],
         difficultyMod: 0,
         keywords: ['sorry', 'apologize', 'forgive', 'humble', 'pathetic', 'self-deprecating'],
         ancientVoice: null,
         intrusiveBoost: ['empathy', 'drama', 'suggestion'],
-        exclusive: 'copotype',
+        exclusive: 'archetype',
         voiceStyle: 'self-deprecating, apologetic, guilt-ridden but sincere, everything is my fault'
     },
-    boring_cop: {
-        id: 'boring_cop',
-        name: 'Boring Cop',
-        simpleName: 'Boring Cop',
+    functionary: {
+        id: 'functionary',
+        name: 'The Functionary',
+        simpleName: 'The Functionary',
         icon: 'fa-solid fa-person-chalkboard',
-        category: 'copotype',
-        description: 'Chooses boring, responsible dialogue. Upholds the law in morally grey circumstances. Affords the Regular Law Official thought.',
+        category: 'archetype',
+        description: 'Chooses boring, responsible dialogue. Follows the rules in morally grey circumstances.',
         boosts: ['logic', 'encyclopedia', 'composure', 'volition', 'perception'],
         debuffs: ['drama', 'inland_empire', 'electrochemistry', 'conceptualization'],
         difficultyMod: -1,
         keywords: ['boring', 'professional', 'responsible', 'proper', 'procedure', 'by the book'],
         ancientVoice: null,
         intrusiveBoost: ['logic', 'composure', 'volition'],
-        exclusive: 'copotype',
+        exclusive: 'archetype',
         voiceStyle: 'dry, procedural, matter-of-fact, suppresses emotion, devastatingly competent'
     },
-    honour_cop: {
-        id: 'honour_cop',
-        name: 'Honour Cop',
-        simpleName: 'Honour Cop',
+    paragon: {
+        id: 'paragon',
+        name: 'The Paragon',
+        simpleName: 'The Paragon',
         icon: 'fa-solid fa-shield-halved',
-        category: 'copotype',
-        description: 'Chooses honourable dialogue options, like refusing to steal boots from a corpse. Affords the Overproductive Honour Glands thought.',
+        category: 'archetype',
+        description: 'Chooses honourable dialogue options, like refusing to steal boots from a corpse.',
         boosts: ['authority', 'volition', 'composure', 'physical_instrument', 'endurance'],
         debuffs: ['electrochemistry', 'suggestion', 'savoir_faire', 'inland_empire'],
         difficultyMod: 0,
         keywords: ['honour', 'honor', 'noble', 'righteous', 'moral', 'refuse', 'integrity'],
         ancientVoice: null,
         intrusiveBoost: ['authority', 'volition', 'composure'],
-        exclusive: 'copotype',
+        exclusive: 'archetype',
         voiceStyle: 'principled, dignified, refuses compromise, the right thing regardless of cost'
     },
-    art_cop: {
-        id: 'art_cop',
-        name: 'Art Cop',
-        simpleName: 'Art Cop',
+    aesthete: {
+        id: 'aesthete',
+        name: 'The Aesthete',
+        simpleName: 'The Aesthete',
         icon: 'fa-solid fa-palette',
-        category: 'copotype',
-        description: 'Chooses artist dialogue options, supports the creative spirit. Affords the Actual Art Degree thought.',
+        category: 'archetype',
+        description: 'Chooses artist dialogue options, supports the creative spirit.',
         boosts: ['conceptualization', 'inland_empire', 'drama', 'visual_calculus', 'empathy'],
         debuffs: ['authority', 'physical_instrument', 'logic'],
         difficultyMod: 0,
         keywords: ['art', 'beauty', 'aesthetic', 'creative', 'vision', 'artistic', 'expression'],
         ancientVoice: null,
         intrusiveBoost: ['conceptualization', 'drama', 'inland_empire'],
-        exclusive: 'copotype',
+        exclusive: 'archetype',
         voiceStyle: 'poetic, finds meaning in aesthetics, pretentious but genuine, everything is art'
     },
-    hobocop: {
-        id: 'hobocop',
-        name: 'Hobocop',
-        simpleName: 'Hobocop',
+    drifter: {
+        id: 'drifter',
+        name: 'The Drifter',
+        simpleName: 'The Drifter',
         icon: 'fa-solid fa-box-open',
-        category: 'copotype',
-        description: 'Chooses to live in a dumpster, patrols the margins. Affords the Hobocop thought.',
+        category: 'archetype',
+        description: 'Chooses to live in a dumpster, patrols the margins.',
         boosts: ['shivers', 'inland_empire', 'empathy', 'endurance', 'perception'],
         debuffs: ['authority', 'composure', 'savoir_faire', 'suggestion'],
         difficultyMod: 1,
         keywords: ['hobo', 'vagrant', 'homeless', 'dumpster', 'outcast', 'forgotten', 'streets'],
         ancientVoice: null,
         intrusiveBoost: ['shivers', 'inland_empire', 'empathy'],
-        exclusive: 'copotype',
+        exclusive: 'archetype',
         voiceStyle: 'rambling, street-wise, sees beauty in decay, trash panda wisdom, outsider perspective'
     },
-    superstar_cop: {
-        id: 'superstar_cop',
-        name: 'Superstar Cop',
-        simpleName: 'Superstar Cop',
+    superstar: {
+        id: 'superstar',
+        name: 'The Superstar',
+        simpleName: 'The Superstar',
         icon: 'fa-solid fa-star',
-        category: 'copotype',
-        description: 'You are the LAW. You are DISCO. Absolutely insufferable and magnificent.',
+        category: 'archetype',
+        description: 'You are the MAIN CHARACTER. You are a LEGEND. Absolutely insufferable and magnificent.',
         boosts: ['authority', 'savoir_faire', 'rhetoric', 'drama', 'electrochemistry'],
         debuffs: ['empathy', 'logic', 'composure'],
         difficultyMod: -1,
-        keywords: ['superstar', 'disco', 'fame', 'celebrity', 'amazing', 'incredible', 'star'],
+        keywords: ['superstar', 'legend', 'fame', 'celebrity', 'amazing', 'incredible', 'star'],
         ancientVoice: null,
         intrusiveBoost: ['authority', 'drama', 'savoir_faire'],
-        exclusive: 'copotype',
-        voiceStyle: 'grandiose, theatrical, self-aggrandizing, disco energy, you are a GOD'
+        exclusive: 'archetype',
+        voiceStyle: 'grandiose, theatrical, self-aggrandizing, main-character energy, you are a GOD'
     },
-    dick_mullen: {
-        id: 'dick_mullen',
-        name: 'Dick Mullen',
-        simpleName: 'Dick Mullen',
+    hardboiled: {
+        id: 'hardboiled',
+        name: 'The Hardboiled',
+        simpleName: 'The Hardboiled',
         icon: 'fa-solid fa-user-secret',
-        category: 'copotype',
+        category: 'archetype',
         description: 'The world is a noir novel. Everyone has secrets. The rain falls on the guilty and innocent alike.',
         boosts: ['perception', 'logic', 'visual_calculus', 'rhetoric', 'drama'],
         debuffs: ['empathy', 'inland_empire', 'suggestion'],
         difficultyMod: 0,
-        keywords: ['noir', 'detective', 'mystery', 'shadows', 'secrets', 'case', 'mullen'],
+        keywords: ['noir', 'detective', 'mystery', 'shadows', 'secrets', 'case', 'hardboiled'],
         ancientVoice: null,
         intrusiveBoost: ['perception', 'logic', 'drama'],
-        exclusive: 'copotype',
+        exclusive: 'archetype',
         voiceStyle: 'hardboiled noir, cynical narration, rain-soaked metaphors, femme fatales and dirty secrets'
     },
     human_can_opener: {
@@ -351,7 +351,7 @@ export const STATUS_EFFECTS = {
         name: 'Human Can-Opener',
         simpleName: 'Human Can-Opener',
         icon: 'fa-solid fa-key',
-        category: 'copotype',
+        category: 'archetype',
         description: 'People open up to you. They can\'t help it. Something about your presence makes them spill everything.',
         boosts: ['suggestion', 'empathy', 'rhetoric', 'drama', 'perception'],
         debuffs: ['authority', 'composure', 'half_light'],
@@ -359,15 +359,15 @@ export const STATUS_EFFECTS = {
         keywords: ['open', 'confess', 'trust', 'approachable', 'disarming', 'charming'],
         ancientVoice: null,
         intrusiveBoost: ['suggestion', 'empathy', 'rhetoric'],
-        exclusive: 'copotype',
+        exclusive: 'archetype',
         voiceStyle: 'warm, inviting, notices what people need to hear, coaxing'
     },
-    innocence: {
-        id: 'innocence',
-        name: 'Innocence',
-        simpleName: 'Innocence',
+    visionary: {
+        id: 'visionary',
+        name: 'The Visionary',
+        simpleName: 'The Visionary',
         icon: 'fa-solid fa-lungs',
-        category: 'copotype',
+        category: 'archetype',
         description: 'You appear out of time. A messenger from the future of the species. People fall in love with you, head over heels. They can\'t help it.',
         boosts: ['rhetoric', 'suggestion', 'authority', 'composure', 'conceptualization', 'drama'],
         debuffs: ['inland_empire', 'half_light', 'shivers'],
@@ -375,7 +375,7 @@ export const STATUS_EFFECTS = {
         keywords: ['magnetic', 'beautiful', 'compelling', 'visionary', 'radiant', 'luminous', 'inevitable'],
         ancientVoice: null,
         intrusiveBoost: ['rhetoric', 'suggestion', 'authority'],
-        exclusive: 'copotype',
+        exclusive: 'archetype',
         voiceStyle: 'absolute certainty, elegant, philosophical, speaks in inevitabilities, history bends around you'
     }
 };
@@ -390,7 +390,7 @@ export const STATUS_EFFECTS = {
  * These are older than the 24 skills and represent base-level awareness
  * 
  * TRIGGER RULES:
- * - The Pale (the_pale) → BOTH Ancient Reptilian Brain AND Limbic System
+ * - The Static (the_static) → BOTH Ancient Reptilian Brain AND Limbic System
  * - Party Combo (any 2 of drunk/stimmed/manic) → Spinal Cord
  */
 export const ANCIENT_VOICES = {
@@ -402,9 +402,9 @@ export const ANCIENT_VOICES = {
         color: '#4a5568', // Dark gray - ancient, primal
         category: 'ancient',
         description: 'The oldest part of you. Survival. Fear. Hunger. The cold logic of a predator.',
-        // ONLY triggered by The Pale - always speaks with Limbic System
-        trigger: 'the_pale',
-        triggerCondition: 'pale_only',
+        // ONLY triggered by The Static - always speaks with Limbic System
+        trigger: 'the_static',
+        triggerCondition: 'static_only',
         triggerConditions: ['void', 'nothing', 'dark', 'cold', 'survive', 'death', 'end'], // Keywords for relevance
         personality: 'Cold, calculating, survival-focused. Speaks in primal imperatives. No emotion, only assessment of threat and resource. Ancient and patient.',
         voiceStyle: 'Terse. Imperative. Threat analysis. *Survive. Endure. The body continues.*',
@@ -419,9 +419,9 @@ export const ANCIENT_VOICES = {
         color: '#e53e3e', // Red - emotional, raw
         category: 'ancient',
         description: 'Your emotional core. Memory. Feeling. The things that make you human.',
-        // ONLY triggered by The Pale - always speaks with Ancient Reptilian Brain
-        trigger: 'the_pale',
-        triggerCondition: 'pale_only',
+        // ONLY triggered by The Static - always speaks with Ancient Reptilian Brain
+        trigger: 'the_static',
+        triggerCondition: 'static_only',
         triggerConditions: ['feel', 'memory', 'love', 'loss', 'remember', 'forget', 'emotion'], // Keywords for relevance
         personality: 'Raw emotion, memory fragments, overwhelming sensation. Speaks in feelings and half-remembered moments. The seat of love and loss.',
         voiceStyle: 'Fragmented. Emotional. Memory flashes. *You felt this before. In the dark. When she—*',
@@ -433,34 +433,31 @@ export const ANCIENT_VOICES = {
         name: 'Spinal Cord',
         signature: 'SPINAL CORD',
         icon: 'fa-solid fa-bolt',
-        color: '#d69e2e', // Gold - disco energy
+        color: '#d69e2e', // Gold - dance-floor energy
         category: 'ancient',
         description: 'Pure reaction. No thought, only motion. The party never stops.',
         // Triggered by any 2 of: drunk, stimmed, manic
-        triggerCombo: ['revacholian_courage', 'pyrholidon', 'tequila_sunset'],
+        triggerCombo: ['liquid_courage', 'stimulants', 'the_bender'],
         triggerCondition: 'any_two', // Requires ANY 2 of the combo
-        triggerConditions: ['dance', 'move', 'party', 'music', 'rhythm', 'disco', 'body'], // Keywords for relevance
-        personality: 'Manic energy, disco fever, unstoppable momentum. The body moves without the mind. PARTY. DANCE. MOVE.',
-        voiceStyle: 'Exclamatory! Rhythmic! No thinking! *YES! MOVE! THE BEAT CONTINUES! DISCO!*',
+        triggerConditions: ['dance', 'move', 'party', 'music', 'rhythm', 'groove', 'body'], // Keywords for relevance
+        personality: 'Manic energy, dance-floor fever, unstoppable momentum. The body moves without the mind. PARTY. DANCE. MOVE.',
+        voiceStyle: 'Exclamatory! Rhythmic! No thinking! *YES! MOVE! THE BEAT CONTINUES! DANCE!*',
         attribute: 'motorics', // Loosely associated
         relevanceBonus: 0.4
     }
 };
 
-// Helper to get copotype statuses (for mutual exclusivity)
-export const COPOTYPE_IDS = Object.entries(STATUS_EFFECTS)
-    .filter(([_, status]) => status.category === 'copotype')
+// Helper to get archetype statuses (for mutual exclusivity)
+export const ARCHETYPE_IDS = Object.entries(STATUS_EFFECTS)
+    .filter(([_, status]) => status.category === 'archetype')
     .map(([id, _]) => id);
 
-// Legacy alias
-export const ARCHETYPE_IDS = COPOTYPE_IDS;
-
 // Statuses that trigger BOTH ancient voices (Ancient Reptilian Brain + Limbic System)
-// ONLY The Pale triggers both - this is the sole gateway to the ancient consciousness
-export const DUAL_ANCIENT_TRIGGERS = ['the_pale'];
+// ONLY The Static triggers both - this is the sole gateway to the ancient consciousness
+export const DUAL_ANCIENT_TRIGGERS = ['the_static'];
 
 // Party states for Spinal Cord - needs ANY 2 of these
-export const SPINAL_CORD_PARTY_STATES = ['revacholian_courage', 'pyrholidon', 'tequila_sunset'];
+export const SPINAL_CORD_PARTY_STATES = ['liquid_courage', 'stimulants', 'the_bender'];
 
 // Legacy alias (kept for backwards compatibility)
 export const SPINAL_CORD_COMBO = SPINAL_CORD_PARTY_STATES;
@@ -472,12 +469,12 @@ export function getStatusDisplayName(statusId, isActive = false) {
     return isActive ? status.name : status.simpleName;
 }
 
-// Helper to get icon based on active state (for special cases like The Pale)
+// Helper to get icon based on active state (for special cases like The Static)
 export function getStatusIcon(statusId, isActive = false) {
     const status = STATUS_EFFECTS[statusId];
     if (!status) return 'fa-solid fa-question';
     
-    // Special case: The Pale has different icons for active/inactive
+    // Special case: The Static has different icons for active/inactive
     if (status.iconActive && status.iconInactive) {
         return isActive ? status.iconActive : status.iconInactive;
     }
@@ -489,7 +486,7 @@ export function getStatusIcon(statusId, isActive = false) {
  * Get which ancient voices should be active based on current status effects
  * 
  * TRIGGER RULES:
- * - The Pale (the_pale) → BOTH Ancient Reptilian Brain AND Limbic System
+ * - The Static (the_static) → BOTH Ancient Reptilian Brain AND Limbic System
  * - Party Combo (any 2 of drunk/stimmed/manic) → Spinal Cord
  * 
  * @param {string[]} activeEffectIds - Array of active status effect IDs
@@ -498,8 +495,8 @@ export function getStatusIcon(statusId, isActive = false) {
 export function getActiveAncientVoices(activeEffectIds = []) {
     const activeVoices = [];
     
-    // The Pale → ARB + Limbic (BOTH, always together)
-    if (activeEffectIds.includes('the_pale')) {
+    // The Static → ARB + Limbic (BOTH, always together)
+    if (activeEffectIds.includes('the_static')) {
         activeVoices.push({ ...ANCIENT_VOICES.ancient_reptilian_brain });
         activeVoices.push({ ...ANCIENT_VOICES.limbic_system });
     }

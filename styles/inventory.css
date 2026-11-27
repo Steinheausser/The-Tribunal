@@ -44,7 +44,7 @@
     flex-direction: column;
     height: 100%;
     min-height: 0; /* Allow flex child to shrink for scrolling */
-    margin-right: 10px; /* CRITICAL: Gap for FELD DEVICE text */
+    margin-right: 10px; /* CRITICAL: Gap for VOX DEVICE text */
     overflow: hidden; /* Prevent content bleeding */
     position: relative;
     /* DO NOT set display here - let .ie-tab-content control it */
@@ -521,10 +521,10 @@
 }
 
 /* ─────────────────────────────────────────────────────────────────
-   RCM BADGE - Shield shape, clickable for scan
+   ID BADGE - Shield shape, clickable for scan
    ───────────────────────────────────────────────────────────────── */
 
-.inv-rcm-badge {
+.inv-cf-badge {
     /* Shield shape using clip-path */
     width: 44px;
     height: 52px;
@@ -560,7 +560,7 @@
 }
 
 /* Inner shield detail */
-.inv-rcm-badge::before {
+.inv-cf-badge::before {
     content: '';
     position: absolute;
     top: 4px;
@@ -586,7 +586,7 @@
 }
 
 /* Badge star/emblem */
-.inv-rcm-badge::after {
+.inv-cf-badge::after {
     content: '★';
     position: absolute;
     top: 8px;
@@ -594,7 +594,7 @@
     color: rgba(26, 21, 16, 0.6);
 }
 
-.inv-rcm-badge-text {
+.inv-cf-badge-text {
     font-family: var(--ie-font-body, 'IBM Plex Mono', monospace);
     font-size: 8px;
     font-weight: 900;
@@ -604,7 +604,7 @@
     text-shadow: 0 1px 0 rgba(255, 255, 255, 0.2);
 }
 
-.inv-rcm-badge-subtext {
+.inv-cf-badge-subtext {
     font-family: var(--ie-font-body, 'IBM Plex Mono', monospace);
     font-size: 5px;
     font-weight: 600;
@@ -614,7 +614,7 @@
 }
 
 /* Hover state */
-.inv-rcm-badge:hover {
+.inv-cf-badge:hover {
     transform: scale(1.05);
     box-shadow: 
         0 4px 12px rgba(0, 0, 0, 0.5),
@@ -622,12 +622,12 @@
 }
 
 /* Active/scanning state */
-.inv-rcm-badge:active,
-.inv-rcm-badge.scanning {
+.inv-cf-badge:active,
+.inv-cf-badge.scanning {
     transform: scale(0.95);
 }
 
-.inv-rcm-badge.scanning {
+.inv-cf-badge.scanning {
     animation: badge-pulse 1s ease-in-out infinite;
 }
 
@@ -1085,7 +1085,7 @@
 
 
 /* ═══════════════════════════════════════════════════════════════
-   RADIO TAB - FELD RADIO
+   RADIO TAB - VOX RADIO
    ═══════════════════════════════════════════════════════════════ */
 
 .radio-subcontent {
@@ -1604,14 +1604,14 @@
 }
 
 /* ═══════════════════════════════════════════════════════════════
-   RCM BADGE SPECIFICITY FIX
+   ID BADGE SPECIFICITY FIX
    SillyTavern's global button styles (background, border-radius,
    color) clobber the shield. High-specificity selectors ensure
    the gold shield renders correctly.
    ═══════════════════════════════════════════════════════════════ */
 
-.inv-wallet-section button.inv-rcm-badge,
-button.inv-rcm-badge#ie-inv-scan-btn {
+.inv-wallet-section button.inv-cf-badge,
+button.inv-cf-badge#ie-inv-scan-btn {
     background: linear-gradient(
         180deg,
         #d4a84a 0%,
@@ -1638,8 +1638,8 @@ button.inv-rcm-badge#ie-inv-scan-btn {
         0 4px 12px rgba(0, 0, 0, 0.2) !important;
 }
 
-.inv-wallet-section button.inv-rcm-badge:hover,
-button.inv-rcm-badge#ie-inv-scan-btn:hover {
+.inv-wallet-section button.inv-cf-badge:hover,
+button.inv-cf-badge#ie-inv-scan-btn:hover {
     background: linear-gradient(
         180deg,
         #e0b854 0%,
@@ -1650,8 +1650,8 @@ button.inv-rcm-badge#ie-inv-scan-btn:hover {
     ) !important;
 }
 
-.inv-wallet-section button.inv-rcm-badge.scanning,
-button.inv-rcm-badge#ie-inv-scan-btn.scanning {
+.inv-wallet-section button.inv-cf-badge.scanning,
+button.inv-cf-badge#ie-inv-scan-btn.scanning {
     background: linear-gradient(
         180deg,
         #d4a84a 0%,

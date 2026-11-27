@@ -189,7 +189,7 @@ export function rollDrawerDice() {
         type = 'normal';
     }
     
-    // Try genre-aware dice responses, fall back to hardcoded DE
+    // Try genre-aware dice responses, fall back to hardcoded Tribunal
     const responseBank = getDiceResponses(type) || DICE_RESPONSES[type];
     
     const lines = responseBank.lines;
@@ -234,7 +234,7 @@ export function getLedgerCommentForCheck(checkResult) {
         type = 'normal';
     }
     
-    // Try genre-aware, fall back to hardcoded DE
+    // Try genre-aware, fall back to hardcoded Tribunal
     const responseBank = getDiceResponses(type) || DICE_RESPONSES[type];
     
     const lines = responseBank.lines;
@@ -480,7 +480,7 @@ function displayDiceResult(result) {
 
 export function initFortuneButton() {
     const btn = document.getElementById('fortune-draw-btn');
-    const envelope = document.getElementById('dora-envelope');
+    const envelope = document.getElementById('letter-envelope');
     
     if (!btn) {
         console.warn('[Ledger Voices] Fortune button not found');
@@ -546,7 +546,7 @@ async function handleFortuneDraw(e) {
     }
     
     // Update envelope state
-    const envelope = document.getElementById('dora-envelope');
+    const envelope = document.getElementById('letter-envelope');
     if (envelope) {
         envelope.classList.remove('envelope-open');
         envelope.classList.add('fortune-pending');
@@ -619,7 +619,7 @@ function sealFate(fortune, envelope) {
     recordFortune(sealedFortune);
     
     if (!envelope) {
-        envelope = document.getElementById('dora-envelope');
+        envelope = document.getElementById('letter-envelope');
     }
     
     if (envelope) {

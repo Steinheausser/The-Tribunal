@@ -1,12 +1,12 @@
 /**
  * The Tribunal - Sections & Buttons
- * DE-styled sections, headers, and angular buttons
+ * Tribunal-styled sections, headers, and angular buttons
  * 
  * REBUILD: Clean foundation for section containers
  */
 
 /* ═══════════════════════════════════════════════════════════════
-   SECTIONS - DE Style
+   SECTIONS - Tribunal Style
    ═══════════════════════════════════════════════════════════════ */
 
 .ie-section {
@@ -53,7 +53,7 @@
 }
 
 /* ═══════════════════════════════════════════════════════════════
-   BUTTONS - DE Angular Style
+   BUTTONS - Tribunal Angular Style
    ═══════════════════════════════════════════════════════════════ */
 
 .ie-btn {
@@ -111,7 +111,7 @@
 }
 
 /* ═══════════════════════════════════════════════════════════════
-   SPECIFIC BUTTON STYLES - DE Themed
+   SPECIFIC BUTTON STYLES - Tribunal Themed
    ═══════════════════════════════════════════════════════════════ */
 
 /* Close/Clear buttons - Dark red */

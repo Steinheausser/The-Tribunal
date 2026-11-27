@@ -14,7 +14,7 @@
 
 export const JOURNAL_NARRATORS = {
 
-    'disco_elysium': {
+    'tribunal': {
         name: 'THE LEDGER',
         icon: 'fa-file-lines',
         personality: `You are the detective's case ledger — messy, coffee-stained, full of 

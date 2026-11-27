@@ -1,18 +1,18 @@
 /**
  * The Tribunal - Timed Effects Display
  * Shows active consumable effects with message countdown
- * Styled to match RCM Medical Form aesthetic
+ * Styled to match Medical Form aesthetic
  */
 
 /* ═══════════════════════════════════════════════════════════════
    TIMED EFFECTS SECTION - Medical form style
    ═══════════════════════════════════════════════════════════════ */
 
-.rcm-timed-effects {
+.cf-timed-effects {
     margin: 12px 0 16px 0;
 }
 
-.rcm-timed-effects-header {
+.cf-timed-effects-header {
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.5px;
@@ -24,7 +24,7 @@
     font-family: 'Courier New', Courier, monospace;
 }
 
-.rcm-timed-effects-header::before {
+.cf-timed-effects-header::before {
     content: '▸';
     font-size: 9px;
 }
@@ -33,14 +33,14 @@
    EFFECT LIST
    ═══════════════════════════════════════════════════════════════ */
 
-.rcm-timed-effects-list {
+.cf-timed-effects-list {
     display: flex;
     flex-direction: column;
     gap: 4px;
     padding-left: 14px;
 }
 
-.rcm-timed-effect {
+.cf-timed-effect {
     display: flex;
     align-items: center;
     gap: 8px;
@@ -51,21 +51,21 @@
     transition: all 0.3s ease;
 }
 
-/* Effect type colors - matches rcm-buff/rcm-debuff */
-.rcm-timed-effect[data-type="buff"] {
+/* Effect type colors - matches cf-buff/cf-debuff */
+.cf-timed-effect[data-type="buff"] {
     border-left-color: #2d5a2d;
 }
 
-.rcm-timed-effect[data-type="debuff"] {
+.cf-timed-effect[data-type="debuff"] {
     border-left-color: #8b3a3a;
 }
 
-.rcm-timed-effect[data-type="mixed"] {
+.cf-timed-effect[data-type="mixed"] {
     border-left-color: #8B4513;
 }
 
 /* Withdrawal effects */
-.rcm-timed-effect[data-source="withdrawal"] {
+.cf-timed-effect[data-source="withdrawal"] {
     background: rgba(139, 58, 58, 0.08);
     border-left-color: #8b0000;
 }
@@ -74,7 +74,7 @@
    EFFECT ICON
    ═══════════════════════════════════════════════════════════════ */
 
-.rcm-effect-icon {
+.cf-effect-icon {
     font-size: 12px;
     width: 18px;
     text-align: center;
@@ -85,7 +85,7 @@
    EFFECT NAME + STACKS
    ═══════════════════════════════════════════════════════════════ */
 
-.rcm-effect-name {
+.cf-effect-name {
     flex: 1;
     font-size: 11px;
     font-weight: 600;
@@ -93,7 +93,7 @@
     letter-spacing: 0.3px;
 }
 
-.rcm-effect-stacks {
+.cf-effect-stacks {
     font-size: 9px;
     color: #8B4513;
     margin-left: 2px;
@@ -104,15 +104,15 @@
    COUNTDOWN DISPLAY - Typewriter bar style
    ═══════════════════════════════════════════════════════════════ */
 
-.rcm-effect-countdown {
+.cf-effect-countdown {
     display: flex;
     align-items: center;
     gap: 4px;
     flex-shrink: 0;
 }
 
-/* Progress bar - matches rcm-vital-bar */
-.rcm-effect-progress {
+/* Progress bar - matches cf-vital-bar */
+.cf-effect-progress {
     width: 40px;
     height: 10px;
     background: #e8e5dc;
@@ -121,7 +121,7 @@
     overflow: hidden;
 }
 
-.rcm-effect-progress-fill {
+.cf-effect-progress-fill {
     height: 100%;
     background: repeating-linear-gradient(
         90deg,
@@ -134,7 +134,7 @@
 }
 
 /* Buff = green bars */
-.rcm-timed-effect[data-type="buff"] .rcm-effect-progress-fill {
+.cf-timed-effect[data-type="buff"] .cf-effect-progress-fill {
     background: repeating-linear-gradient(
         90deg,
         #2d5a2d 0px,
@@ -145,8 +145,8 @@
 }
 
 /* Debuff = red bars */
-.rcm-timed-effect[data-type="debuff"] .rcm-effect-progress-fill,
-.rcm-effect-progress-fill.low {
+.cf-timed-effect[data-type="debuff"] .cf-effect-progress-fill,
+.cf-effect-progress-fill.low {
     background: repeating-linear-gradient(
         90deg,
         #8b3a3a 0px,
@@ -157,12 +157,12 @@
 }
 
 /* Low progress warning - blink */
-.rcm-effect-progress-fill.low {
-    animation: rcm-vital-blink 0.8s ease-in-out infinite;
+.cf-effect-progress-fill.low {
+    animation: cf-vital-blink 0.8s ease-in-out infinite;
 }
 
 /* Message count */
-.rcm-effect-msgs {
+.cf-effect-msgs {
     font-size: 10px;
     font-weight: 700;
     color: #1a1a1a;
@@ -171,7 +171,7 @@
     font-family: 'Courier New', monospace;
 }
 
-.rcm-effect-msgs::after {
+.cf-effect-msgs::after {
     content: ' msg';
     font-size: 8px;
     font-weight: 400;
@@ -182,7 +182,7 @@
    EXPIRING SOON ANIMATION
    ═══════════════════════════════════════════════════════════════ */
 
-.rcm-timed-effect.expiring {
+.cf-timed-effect.expiring {
     animation: effect-expiring 1.5s ease-in-out infinite;
 }
 
@@ -201,7 +201,7 @@
    EMPTY STATE
    ═══════════════════════════════════════════════════════════════ */
 
-.rcm-timed-effects-empty {
+.cf-timed-effects-empty {
     font-size: 11px;
     font-style: italic;
     color: #666;

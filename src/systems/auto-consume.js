@@ -1,6 +1,6 @@
 /**
  * The Tribunal - Auto-Consume System
- * Mimics Disco Elysium's addiction mechanic where Harry automatically
+ * Addiction mechanic where the character automatically
  * uses substances if addicted and they're in inventory
  * 
  * Flow:
@@ -69,7 +69,7 @@ const ADDICTION_TYPES = {
     },
     drugs: {
         id: 'drugs',
-        inventoryTypes: ['drug', 'stimulant', 'pyrholidon'],
+        inventoryTypes: ['drug', 'stimulant', 'stimulants'],
         electrochemistryQuotes: [
             "Reality is so DULL without enhancement. Fix that.",
             "Your neurons are begging. Give them what they want.",
@@ -412,7 +412,7 @@ const ITEM_TYPE_TO_ADDICTION = {
     beer: 'alcohol',
     drug: 'drugs',
     stimulant: 'drugs',
-    pyrholidon: 'drugs'
+    stimulants: 'drugs'
 };
 
 /**
@@ -420,8 +420,8 @@ const ITEM_TYPE_TO_ADDICTION = {
  */
 const EFFECT_ID_TO_ADDICTION = {
     nicotine_rush: 'nicotine',
-    revacholian_courage: 'alcohol',
-    pyrholidon: 'drugs',
+    liquid_courage: 'alcohol',
+    stimulants: 'drugs',
     speed_freaks_delight: 'drugs'
 };
 

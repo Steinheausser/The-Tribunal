@@ -83,23 +83,23 @@ const CONDITION_TO_STATUS = {
     // Physical conditions
     wounded:     'finger_on_the_eject_button',
     exhausted:   'waste_land',
-    intoxicated: 'revacholian_courage',
-    drugged:     'pyrholidon',
+    intoxicated: 'liquid_courage',
+    drugged:     'stimulants',
     poisoned:    'finger_on_the_eject_button',
     
     // Mental conditions
     terrified:    'caustic_echo',
     enraged:      'law_jaw',
     depressed:    'the_expression',
-    dissociating: 'the_pale',
-    manic:        'tequila_sunset',
+    dissociating: 'the_static',
+    manic:        'the_bender',
     lovestruck:   'homo_sexual_underground'
 };
 
 // "All clear" conditions → remove related statuses
 const CLEAR_CONDITIONS = {
     healthy: ['finger_on_the_eject_button', 'waste_land', 'white_mourning'],
-    calm:    ['caustic_echo', 'law_jaw', 'the_expression', 'the_pale', 'tequila_sunset']
+    calm:    ['caustic_echo', 'law_jaw', 'the_expression', 'the_static', 'the_bender']
 };
 
 // ═══════════════════════════════════════════════════════════════

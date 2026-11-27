@@ -1,6 +1,6 @@
 /**
- * The Tribunal - RCM Medical Form
- * Status tab styled as official Citizen Militia paperwork
+ * The Tribunal - Medical Form
+ * Status tab styled as official medical paperwork
  * REBUILD v0.1.1 - Fixed containment & readability
  */
 
@@ -25,7 +25,7 @@
    FORM CONTAINER - Weathered paper look
    ═══════════════════════════════════════════════════════════════ */
 
-.rcm-medical-form {
+.cf-medical-form {
     flex: 1;
     overflow-y: auto;
     position: relative;
@@ -46,7 +46,7 @@
 }
 
 /* Clip holes on right side */
-.rcm-medical-form::before {
+.cf-medical-form::before {
     content: '';
     position: absolute;
     top: 20px;
@@ -66,14 +66,14 @@
    FORM HEADER
    ═══════════════════════════════════════════════════════════════ */
 
-.rcm-form-header {
+.cf-form-header {
     text-align: left;
     margin-bottom: 12px;
     padding-bottom: 8px;
     border-bottom: 2px solid #1a1a1a;
 }
 
-.rcm-form-title {
+.cf-form-title {
     font-size: 14px;
     font-weight: 700;
     letter-spacing: 1px;
@@ -84,24 +84,24 @@
    PATIENT INFO SECTION
    ═══════════════════════════════════════════════════════════════ */
 
-.rcm-patient-info {
+.cf-patient-info {
     margin-bottom: 18px;
 }
 
-.rcm-field {
+.cf-field {
     display: flex;
     align-items: baseline;
     margin-bottom: 6px;
     font-size: 12px;
 }
 
-.rcm-field-label {
+.cf-field-label {
     font-weight: 700;
     margin-right: 10px;
     white-space: nowrap;
 }
 
-.rcm-field-value {
+.cf-field-value {
     flex: 1;
     border-bottom: 1px solid #1a1a1a;
     min-width: 100px;
@@ -109,7 +109,7 @@
     font-weight: 400;
 }
 
-.rcm-field-value.rcm-field-filled {
+.cf-field-value.cf-field-filled {
     font-weight: 600;
 }
 
@@ -117,11 +117,11 @@
    SECTIONS
    ═══════════════════════════════════════════════════════════════ */
 
-.rcm-section {
+.cf-section {
     margin-bottom: 16px;
 }
 
-.rcm-section-header {
+.cf-section-header {
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.5px;
@@ -131,12 +131,12 @@
     gap: 6px;
 }
 
-.rcm-section-header::before {
+.cf-section-header::before {
     content: '▸';
     font-size: 9px;
 }
 
-.rcm-section-content {
+.cf-section-content {
     padding-left: 14px;
     font-size: 11px;
 }
@@ -145,30 +145,30 @@
    VITALS DISPLAY (typewriter style)
    ═══════════════════════════════════════════════════════════════ */
 
-.rcm-vital-row {
+.cf-vital-row {
     display: flex;
     align-items: center;
     margin-bottom: 6px;
     font-size: 11px;
 }
 
-.rcm-vital-label {
+.cf-vital-label {
     font-weight: 700;
     min-width: 70px;
 }
 
-.rcm-vital-bar-container {
+.cf-vital-bar-container {
     display: flex;
     align-items: center;
     gap: 4px;
 }
 
-.rcm-vital-bar-bracket {
+.cf-vital-bar-bracket {
     font-weight: 700;
     font-size: 12px;
 }
 
-.rcm-vital-bar {
+.cf-vital-bar {
     width: 120px;
     height: 12px;
     background: #e8e5dc;
@@ -177,7 +177,7 @@
     overflow: hidden;
 }
 
-.rcm-vital-bar-fill {
+.cf-vital-bar-fill {
     height: 100%;
     background: repeating-linear-gradient(
         90deg,
@@ -189,7 +189,7 @@
     transition: width 0.3s ease;
 }
 
-.rcm-vital-value {
+.cf-vital-value {
     font-weight: 700;
     margin-left: 8px;
     min-width: 50px;
@@ -197,7 +197,7 @@
 }
 
 /* Low/Critical states */
-.rcm-vital-row.rcm-vital-low .rcm-vital-bar-fill {
+.cf-vital-row.cf-vital-low .cf-vital-bar-fill {
     background: repeating-linear-gradient(
         90deg,
         #8a4a00 0px,
@@ -207,7 +207,7 @@
     );
 }
 
-.rcm-vital-row.rcm-vital-critical .rcm-vital-bar-fill {
+.cf-vital-row.cf-vital-critical .cf-vital-bar-fill {
     background: repeating-linear-gradient(
         90deg,
         #6a1a1a 0px,
@@ -215,10 +215,10 @@
         transparent 6px,
         transparent 8px
     );
-    animation: rcm-vital-blink 0.8s ease-in-out infinite;
+    animation: cf-vital-blink 0.8s ease-in-out infinite;
 }
 
-@keyframes rcm-vital-blink {
+@keyframes cf-vital-blink {
     0%, 100% { opacity: 1; }
     50% { opacity: 0.4; }
 }
@@ -227,52 +227,52 @@
    ACTIVE CONDITIONS
    ═══════════════════════════════════════════════════════════════ */
 
-.rcm-conditions-empty {
+.cf-conditions-empty {
     font-style: italic;
     color: #666;
     font-size: 11px;
 }
 
-.rcm-conditions-list {
+.cf-conditions-list {
     display: flex;
     flex-direction: column;
     gap: 4px;
 }
 
-.rcm-condition-item {
+.cf-condition-item {
     font-size: 11px;
     display: flex;
     align-items: center;
     gap: 6px;
 }
 
-.rcm-condition-item::before {
+.cf-condition-item::before {
     content: '•';
     font-weight: 700;
 }
 
 /* ═══════════════════════════════════════════════════════════════
-   OBSERVED STATES - Checkbox style (matches copotype)
+   OBSERVED STATES - Checkbox style (matches archetype)
    ═══════════════════════════════════════════════════════════════ */
 
-.rcm-states-category {
+.cf-states-category {
     margin-bottom: 12px;
 }
 
-.rcm-states-category-label {
+.cf-states-category-label {
     font-size: 11px;
     font-weight: 700;
     text-decoration: underline;
     margin-bottom: 8px;
 }
 
-.rcm-states-grid {
+.cf-states-grid {
     display: flex;
     flex-wrap: wrap;
     gap: 8px 16px;
 }
 
-.rcm-checkbox {
+.cf-checkbox {
     display: flex;
     align-items: center;
     gap: 6px;
@@ -281,26 +281,26 @@
     transition: opacity 0.15s ease;
 }
 
-.rcm-checkbox:hover {
+.cf-checkbox:hover {
     opacity: 0.7;
 }
 
-.rcm-checkbox-box {
+.cf-checkbox-box {
     font-family: 'Courier New', monospace;
     font-size: 16px;
     font-weight: 700;
     line-height: 1;
 }
 
-.rcm-checkbox.rcm-checked .rcm-checkbox-box::after {
+.cf-checkbox.cf-checked .cf-checkbox-box::after {
     content: '☒';
 }
 
-.rcm-checkbox:not(.rcm-checked) .rcm-checkbox-box::after {
+.cf-checkbox:not(.cf-checked) .cf-checkbox-box::after {
     content: '□';
 }
 
-.rcm-checkbox-label {
+.cf-checkbox-label {
     user-select: none;
     font-weight: 600;
     color: #1a1a1a;
@@ -311,7 +311,7 @@
    FOOTER - Examining Officer & Stamp
    ═══════════════════════════════════════════════════════════════ */
 
-.rcm-form-footer {
+.cf-form-footer {
     margin-top: 24px;
     padding-top: 14px;
     border-top: 1px dashed #999;
@@ -320,22 +320,22 @@
     align-items: flex-end;
 }
 
-.rcm-officer-field {
+.cf-officer-field {
     font-size: 11px;
 }
 
-.rcm-officer-label {
+.cf-officer-label {
     font-weight: 700;
 }
 
-.rcm-officer-line {
+.cf-officer-line {
     display: inline-block;
     min-width: 120px;
     border-bottom: 1px solid #1a1a1a;
 }
 
-/* RCM Stamp */
-.rcm-stamp {
+/* Form Stamp */
+.cf-stamp {
     width: 60px;
     height: 60px;
     border: 3px solid #8b0000;
@@ -356,7 +356,7 @@
    DECORATIONS - Ink stain, wear marks
    ═══════════════════════════════════════════════════════════════ */
 
-.rcm-ink-stain {
+.cf-ink-stain {
     position: absolute;
     top: 15px;
     right: 40px;
@@ -375,7 +375,7 @@
 }
 
 /* Small ink splatter drops */
-.rcm-ink-stain::before {
+.cf-ink-stain::before {
     content: '';
     position: absolute;
     top: -8px;
@@ -390,7 +390,7 @@
     transform: rotate(-20deg);
 }
 
-.rcm-ink-stain::after {
+.cf-ink-stain::after {
     content: '';
     position: absolute;
     bottom: -5px;
@@ -404,7 +404,7 @@
     );
 }
 
-.rcm-fold-mark {
+.cf-fold-mark {
     position: absolute;
     top: 0;
     left: 50%;
@@ -426,16 +426,16 @@
    ═══════════════════════════════════════════════════════════════ */
 
 /* ═══════════════════════════════════════════════════════════════
-   COPOTYPES - Officer classification checkboxes
+   ARCHETYPES - Officer classification checkboxes
    ═══════════════════════════════════════════════════════════════ */
 
-.rcm-copotype-grid {
+.cf-archetype-grid {
     display: flex;
     flex-wrap: wrap;
     gap: 8px 16px;
 }
 
-.rcm-copotype-item {
+.cf-archetype-item {
     display: flex;
     align-items: center;
     gap: 6px;
@@ -444,22 +444,22 @@
     transition: opacity 0.15s ease;
 }
 
-.rcm-copotype-item:hover {
+.cf-archetype-item:hover {
     opacity: 0.7;
 }
 
-.rcm-copotype-box {
+.cf-archetype-box {
     font-family: 'Courier New', monospace;
     font-size: 16px;
     font-weight: 700;
     line-height: 1;
 }
 
-.rcm-copotype-item.rcm-copotype-active {
+.cf-archetype-item.cf-archetype-active {
     font-weight: 700;
 }
 
-.rcm-copotype-label {
+.cf-archetype-label {
     user-select: none;
     font-weight: 600;
     color: #1a1a1a;
@@ -470,13 +470,13 @@
    ANCIENT VOICES - Psychological anomalies list
    ═══════════════════════════════════════════════════════════════ */
 
-.rcm-ancient-voices {
+.cf-ancient-voices {
     display: flex;
     flex-direction: column;
     gap: 6px;
 }
 
-.rcm-ancient-voice-entry {
+.cf-ancient-voice-entry {
     display: flex;
     align-items: flex-start;
     gap: 8px;
@@ -486,31 +486,31 @@
     font-size: 10px;
 }
 
-.rcm-ancient-voice-entry.rcm-ancient-combo {
+.cf-ancient-voice-entry.cf-ancient-combo {
     border-left-color: #8B4513;
     background: rgba(139, 69, 19, 0.05);
 }
 
-.rcm-ancient-voice-icon {
+.cf-ancient-voice-icon {
     font-size: 12px;
     min-width: 18px;
     text-align: center;
     color: #654321;
 }
 
-.rcm-ancient-voice-details {
+.cf-ancient-voice-details {
     flex: 1;
     display: flex;
     flex-direction: column;
     gap: 2px;
 }
 
-.rcm-ancient-voice-name {
+.cf-ancient-voice-name {
     font-weight: 700;
     font-size: 11px;
 }
 
-.rcm-ancient-voice-triggers {
+.cf-ancient-voice-triggers {
     font-size: 9px;
     color: #666;
     font-style: italic;
@@ -520,43 +520,43 @@
    ACTIVE EFFECTS - Boost/debuff display
    ═══════════════════════════════════════════════════════════════ */
 
-.rcm-active-effects {
+.cf-active-effects {
     display: flex;
     flex-wrap: wrap;
     gap: 4px 8px;
 }
 
-.rcm-effect-item {
+.cf-effect-item {
     font-size: 10px;
     padding: 2px 6px;
     font-family: 'Courier New', monospace;
 }
 
-.rcm-effect-boost {
+.cf-effect-boost {
     color: #2d5a2d;
     background: rgba(45, 90, 45, 0.1);
     border: 1px solid rgba(45, 90, 45, 0.3);
 }
 
-.rcm-effect-boost::before {
+.cf-effect-boost::before {
     content: '+';
 }
 
-.rcm-effect-debuff {
+.cf-effect-debuff {
     color: #8b0000;
     background: rgba(139, 0, 0, 0.1);
     border: 1px solid rgba(139, 0, 0, 0.3);
 }
 
-.rcm-effect-debuff::before {
+.cf-effect-debuff::before {
     content: '−';
 }
 
 /* ═══════════════════════════════════════════════════════════════
-   SIGNATURE - Nix Gottlieb, Station Lazareth
+   SIGNATURE - On-call physician
    ═══════════════════════════════════════════════════════════════ */
 
-.rcm-signature {
+.cf-signature {
     font-family: 'Brush Script MT', 'Segoe Script', 'Bradley Hand', cursive;
     font-size: 18px;
     color: #1a1a1a;
@@ -567,7 +567,7 @@
     text-shadow: 0.5px 0.5px 0px rgba(0, 0, 0, 0.2);
 }
 
-.rcm-signature-title {
+.cf-signature-title {
     display: block;
     font-family: 'Courier New', monospace;
     font-size: 8px;
@@ -583,12 +583,12 @@
    BUFF/DEBUFF INLINE DISPLAY - Active Conditions summary
    ═══════════════════════════════════════════════════════════════ */
 
-.rcm-buff {
+.cf-buff {
     color: #2d5a2d;
     font-weight: 600;
 }
 
-.rcm-debuff {
+.cf-debuff {
     color: #8b3a3a;
     font-weight: 600;
 }
@@ -597,7 +597,7 @@
    VITALS +/- BUTTONS
    ═══════════════════════════════════════════════════════════════ */
 
-.rcm-vital-btn {
+.cf-vital-btn {
     font-family: 'Courier New', monospace;
     font-size: 14px;
     font-weight: 700;
@@ -615,19 +615,19 @@
     transition: background 0.15s ease, transform 0.1s ease;
 }
 
-.rcm-vital-btn:hover {
+.cf-vital-btn:hover {
     background: #d8d5cc;
 }
 
-.rcm-vital-btn:active {
+.cf-vital-btn:active {
     transform: scale(0.95);
     background: #c8c5bc;
 }
 
-.rcm-vital-minus {
+.cf-vital-minus {
     color: #8b3a3a;
 }
 
-.rcm-vital-plus {
+.cf-vital-plus {
     color: #2d5a2d;
 }

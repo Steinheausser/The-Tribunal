@@ -12,7 +12,7 @@
  */
 
 import { SKILLS } from '../data/skills.js';
-import { STATUS_EFFECTS, COPOTYPE_IDS } from '../data/statuses.js';
+import { STATUS_EFFECTS, ARCHETYPE_IDS } from '../data/statuses.js';
 import { getReactionLine, getSkillDynamics } from '../data/relationships.js';
 import { getSkillPersonality, getAncientPersonality, getProfileValue } from '../data/setting-profiles.js';
 
@@ -20,38 +20,38 @@ import { getSkillPersonality, getAncientPersonality, getProfileValue } from '../
 import { getPersona, getVitals, getSettings } from '../core/state.js';
 
 // ═══════════════════════════════════════════════════════════════
-// COPOTYPE DETECTION
+// ARCHETYPE DETECTION
 // ═══════════════════════════════════════════════════════════════
 
 /**
- * Get the active copotype (if any) and its voice style
+ * Get the active archetype (if any) and its voice style
  */
-export function getActiveCopotype() {
+export function getActiveArchetype() {
     const vitals = getVitals();
     
-    // Check if copotype is set directly
-    if (vitals.copotype) {
-        const copotype = STATUS_EFFECTS[vitals.copotype];
-        if (copotype?.voiceStyle) {
+    // Check if archetype is set directly
+    if (vitals.archetype) {
+        const archetype = STATUS_EFFECTS[vitals.archetype];
+        if (archetype?.voiceStyle) {
             return {
-                id: vitals.copotype,
-                name: copotype.name,
-                voiceStyle: copotype.voiceStyle
+                id: vitals.archetype,
+                name: archetype.name,
+                voiceStyle: archetype.voiceStyle
             };
         }
     }
     
-    // Fallback: check activeEffects for copotype status
+    // Fallback: check activeEffects for archetype status
     const activeEffects = vitals.activeEffects || [];
     for (const effect of activeEffects) {
         const effectId = typeof effect === 'string' ? effect : effect.id;
-        if (COPOTYPE_IDS?.includes(effectId)) {
-            const copotype = STATUS_EFFECTS[effectId];
-            if (copotype?.voiceStyle) {
+        if (ARCHETYPE_IDS?.includes(effectId)) {
+            const archetype = STATUS_EFFECTS[effectId];
+            if (archetype?.voiceStyle) {
                 return {
                     id: effectId,
-                    name: copotype.name,
-                    voiceStyle: copotype.voiceStyle
+                    name: archetype.name,
+                    voiceStyle: archetype.voiceStyle
                 };
             }
         }
@@ -272,7 +272,7 @@ function getPersonaWithFallback() {
  * - Unconscious/dead: voices are fading, fragmented, desperate
  * - Dying: voices are panicked, focused on survival
  * - Mental breakdown: voices are chaotic, grief-stricken, spiraling
- * - Dissociated (The Pale): voices are dreamlike, reality-breaking
+ * - Dissociated (The Static): voices are dreamlike, reality-breaking
  * - Severely intoxicated: voices are slurred, confused, disinhibited
  */
 function buildCriticalStateOverride() {
@@ -349,11 +349,11 @@ The mind is fracturing. Every voice should reflect this:
         });
     }
     
-    // ── THE PALE: Dissociated / Unconscious ──
-    if (activeIds.includes('the_pale')) {
+    // ── THE STATIC: Dissociated / Unconscious ──
+    if (activeIds.includes('the_static')) {
         overrides.push({
             priority: 1,
-            text: `⚠️ THE PALE IS ACTIVE — REALITY IS DISSOLVING
+            text: `⚠️ THE STATIC IS ACTIVE — REALITY IS DISSOLVING
 The character is dissociated from reality. Voices should be:
 - Dreamlike, fragmented, reality-breaking
 - Normal skills speak as if from far away, muffled, uncertain
@@ -393,7 +393,7 @@ The body demands rest. Voices should reflect bone-deep fatigue:
     
     // ── SEVERELY DRUNK: Multiple alcohol stacks ──
     const drunkEffect = activeEffects.find(e => 
-        (typeof e === 'string' ? e : e.id) === 'revacholian_courage' && 
+        (typeof e === 'string' ? e : e.id) === 'liquid_courage' && 
         (typeof e !== 'string' && e.stacks >= 2)
     );
     if (drunkEffect) {
@@ -424,7 +424,7 @@ Pain is a constant companion. Voices should:
     }
     
     // ── SPINAL CORD TERRITORY: Party combo ──
-    const partyIds = ['revacholian_courage', 'pyrholidon', 'tequila_sunset'];
+    const partyIds = ['liquid_courage', 'stimulants', 'the_bender'];
     const activeParty = partyIds.filter(id => activeIds.includes(id));
     if (activeParty.length >= 2) {
         overrides.push({
@@ -434,7 +434,7 @@ Multiple substances are active. The body has taken over:
 - Rational voices are DROWNED OUT by sensation
 - Everything is electric, manic, unstoppable
 - Bad decisions feel like great ideas
-- The beat continues. DISCO.`
+- The beat continues. DANCE.`
         });
     }
     
@@ -709,14 +709,14 @@ export function buildChorusPrompt(voiceData, context) {
         statusContext = `\nCurrent state: ${statusNames}.`;
     }
 
-    // Copotype section
-    let copotypeSection = '';
-    const activeCopotype = getActiveCopotype();
-    if (activeCopotype) {
-        copotypeSection = `
+    // Archetype section
+    let archetypeSection = '';
+    const activeArchetype = getActiveArchetype();
+    if (activeArchetype) {
+        archetypeSection = `
 
-COPOTYPE ACTIVE: ${activeCopotype.name}
-This colors HOW all voices speak. Voice style flavor: ${activeCopotype.voiceStyle}
+ARCHETYPE ACTIVE: ${activeArchetype.name}
+This colors HOW all voices speak. Voice style flavor: ${activeArchetype.voiceStyle}
 All skills should lean into this vibe while keeping their individual personalities.`;
     }
 
@@ -818,7 +818,7 @@ RULES
 6. OBSERVE NPCs from the outside - what you SEE them do, not what they feel
 7. Total: EXACTLY ${voiceData.length} voice lines (one per voice listed above)
 8. ONLY use the voices listed above - do NOT add any other skills
-${statusContext}${copotypeSection}
+${statusContext}${archetypeSection}
 
 Output ONLY voice dialogue. No narration or explanation.`;
 

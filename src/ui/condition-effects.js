@@ -280,7 +280,7 @@ export function clearHealthEffect() {
 }
 
 // ═══════════════════════════════════════════════════════════════
-// SCENE EFFECTS (Horror, The Pale)
+// SCENE EFFECTS (Horror, The Static)
 // These are SEPARATE from weather and can overlap!
 // ═══════════════════════════════════════════════════════════════
 
@@ -319,7 +319,7 @@ export function exitHorror() {
 }
 
 /**
- * Trigger The Pale (dreaming/unconscious)
+ * Trigger The Static (dreaming/unconscious)
  * Overlays on top of weather!
  */
 export function triggerPale() {
@@ -342,18 +342,18 @@ export function triggerPale() {
     // Dispatch audio event for radio
     window.dispatchEvent(new CustomEvent(config.audioEvent));
     
-    console.log('[Condition FX] The Pale triggered');
+    console.log('[Condition FX] The Static triggered');
 }
 
 /**
- * Exit The Pale
+ * Exit The Static
  */
 export function exitPale() {
     exitSceneEffect('pale');
 }
 
 /**
- * Check if currently in The Pale
+ * Check if currently in The Static
  */
 export function isInPale() {
     return currentSceneEffect === 'pale';

@@ -5,7 +5,7 @@
  * 
  * Two tiers:
  *   1. Genre-aware fallbacks (instant) — when AI generation fails,
- *      produce themed descriptions and quips instead of DE-hardcoded ones.
+ *      produce themed descriptions and quips instead of hardcoded ones.
  *   2. API re-enrichment (manual) — re-generate description and quips
  *      for existing items using the active genre's framing.
  * 
@@ -23,7 +23,7 @@ import { getProfileValue } from '../data/setting-profiles.js';
 
 /**
  * Get the skill reference block for generation prompts.
- * Uses genre-mapped skill names instead of hardcoded DE names.
+ * Uses genre-mapped skill names instead of hardcoded flavor names.
  * 
  * The mechanical IDs stay the same (logic, inland_empire, etc.)
  * but the prompt presents them with genre-appropriate labels so

@@ -88,7 +88,7 @@ const HEALTH_DAMAGE_PATTERNS = [
     /you\s+(?:collapse|fall\s+unconscious|black\s*out|pass\s*out)/gi,
     /your\s+health\s+(?:drops?|falls?|plummets?)/gi,
     
-    // Disco Elysium style tags (explicit, always safe)
+    // Tribunal style tags (explicit, always safe)
     /\[HEALTH\s*[-–]\s*(\d+)\]/gi,
     /HEALTH:\s*[-–]\s*(\d+)/gi,
     /-(\d+)\s+HEALTH/gi,
@@ -117,7 +117,7 @@ const HEALTH_HEAL_PATTERNS = [
     /(?:the\s+)?(?:food|meal)\s+(?:helps?|restores?|nourishes?)/gi,
     /(?:you\s+)?(?:feel\s+)?(?:nourished|fed|satiated|full)/gi,
     
-    // Disco Elysium style
+    // Tribunal style
     /\[HEALTH\s*\+\s*(\d+)\]/gi,
     /HEALTH:\s*\+\s*(\d+)/gi,
     /\+(\d+)\s+HEALTH/gi,
@@ -136,7 +136,7 @@ const MORALE_DAMAGE_PATTERNS = [
     /your\s+(?:spirit|will|resolve|confidence)\s+(?:breaks?|shatters?|crumbles?)/gi,
     /(?:waves?\s+of\s+)?(?:shame|guilt|despair|horror|dread)\s+(?:wash(?:es)?|crashes?)\s+over\s+you/gi,
     
-    // Failed checks (Disco Elysium style) - already specific enough
+    // Failed checks (Tribunal style) - already specific enough
     /(?:you\s+)?fail(?:ed)?\s+(?:the\s+)?(?:composure|volition|authority|empathy)\s+check/gi,
     
     // Morale critical - REQUIRES "you" context
@@ -144,7 +144,7 @@ const MORALE_DAMAGE_PATTERNS = [
     /you\s+(?:break\s+down|lose\s+it|snap|crack)/gi,
     /your\s+morale\s+(?:drops?|falls?|plummets?)/gi,
     
-    // Disco Elysium style tags (explicit, always safe)
+    // Tribunal style tags (explicit, always safe)
     /\[MORALE\s*[-–]\s*(\d+)\]/gi,
     /MORALE:\s*[-–]\s*(\d+)/gi,
     /-(\d+)\s+MORALE/gi,
@@ -206,7 +206,7 @@ const MORALE_HEAL_PATTERNS = [
     /(?:you\s+)?(?:eat|enjoy)\s+(?:a\s+)?(?:good|warm|hot|hearty)\s+(?:meal|food)/gi,
     /(?:the\s+)?(?:alcohol|drink|cigarette|smoke)\s+(?:calms?|soothes?|helps?|takes?\s+the\s+edge\s+off)/gi,
     
-    // Disco Elysium style tags
+    // Tribunal style tags
     /\[MORALE\s*\+\s*(\d+)\]/gi,
     /MORALE:\s*\+\s*(\d+)/gi,
     /\+(\d+)\s+MORALE/gi,
@@ -219,7 +219,7 @@ const MORALE_HEAL_PATTERNS = [
 /**
  * Check if a regex match is actually about the player character.
  * Looks at the sentence containing the match for player pronouns.
- * Explicit DE-style tags like [HEALTH -2] bypass this check.
+ * Explicit Tribunal-style tags like [HEALTH -2] bypass this check.
  * @param {string} fullText - The full message text
  * @param {RegExpMatchArray} match - The regex match
  * @returns {boolean} True if this match is about the player

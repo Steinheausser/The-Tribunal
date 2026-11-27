@@ -1,7 +1,7 @@
 /**
  * The Tribunal - Slipstream SCA Radio
  * Tricentennial Electrics chonky radiocomputer
- * Proper margin-right for FELD DEVICE clearance (matches ledger pattern)
+ * Proper margin-right for VOX DEVICE clearance (matches ledger pattern)
  */
 
 /* ═══════════════════════════════════════════════════════════════
@@ -30,7 +30,7 @@
    ═══════════════════════════════════════════════════════════════ */
 
 .ie-radio-section {
-    margin-right: 10px; /* Gap for FELD DEVICE text - matches ledger */
+    margin-right: 10px; /* Gap for VOX DEVICE text - matches ledger */
 }
 
 /* ═══════════════════════════════════════════════════════════════

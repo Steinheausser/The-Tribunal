@@ -39,7 +39,7 @@ export const DEFAULT_CHAT_STATE = {
     },
     
     // ───────────────────────────────────────────────────────────
-    // VITALS (CRT Display) - DE uses 1-13 scale
+    // VITALS (CRT Display) - uses 1-13 scale
     // ───────────────────────────────────────────────────────────
     vitals: {
         health: 13,
@@ -48,10 +48,10 @@ export const DEFAULT_CHAT_STATE = {
         maxMorale: 13,
         
         status: 'stable',   // 'stable', 'critical', 'compromised', 'thriving'
-        copotype: null,     // 'MORALIST', 'SORRY COP', 'APOCALYPSE COP', etc.
+        archetype: null,     // 'doomsayer', 'apologist', 'functionary', etc.
         
         activeEffects: [],  // Temporary status effects
-        ancientVoices: []   // Cryptic messages from the Pale/beyond
+        ancientVoices: []   // Cryptic messages from the Static/beyond
     },
     
     // ───────────────────────────────────────────────────────────
@@ -82,11 +82,11 @@ export const DEFAULT_CHAT_STATE = {
         stash: {},      // Item data cache (generated descriptions, quips)
         addictions: {}, // Addiction tracking { type: { level, lastFix } }
         money: 0,
-        moneyUnit: 'Réal'
+        moneyUnit: 'money'
     },
     
     // ───────────────────────────────────────────────────────────
-    // EQUIPMENT (Martinaise Cleaners - Clothing & Accessories)
+    // EQUIPMENT (Dry Cleaners - Clothing & Accessories)
     // ───────────────────────────────────────────────────────────
     equipment: {
         items: [],          // Equipment items with bonuses
@@ -259,7 +259,7 @@ export const DEFAULT_GLOBAL_SETTINGS = {
     // DICE/SKILL CHECK SETTINGS
     // ───────────────────────────────────────────────────────────
     dice: {
-        diceType: '2d6',            // Classic DE style
+        diceType: '2d6',            // Classic 2d6 style
         criticalSuccessThreshold: 12,
         criticalFailThreshold: 2,
         showModifiers: true,

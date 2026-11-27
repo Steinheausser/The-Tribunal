@@ -73,17 +73,17 @@ export const INVENTORY_TAB_HTML = `
         
         <!-- Wallet Section with Scan Badge + Add Button -->
         <div class="inv-wallet-section" id="ie-inv-wallet-section">
-            <!-- RCM Badge - Click to Scan -->
-            <button class="inv-rcm-badge" id="ie-inv-scan-btn" title="Scan for items">
-                <span class="inv-rcm-badge-text">RCM</span>
-                <span class="inv-rcm-badge-subtext">SCAN</span>
+            <!-- ID Badge - Click to Scan -->
+            <button class="inv-cf-badge" id="ie-inv-scan-btn" title="Scan for items">
+                <span class="inv-cf-badge-text">ID</span>
+                <span class="inv-cf-badge-subtext">SCAN</span>
             </button>
             
             <!-- Leather Wallet (hidden when form open) -->
             <div class="inv-wallet" id="ie-inv-wallet">
                 <div class="inv-wallet-stitching"></div>
                 <div class="inv-wallet-content">
-                    <span class="inv-wallet-label">RÉAL:</span>
+                    <span class="inv-wallet-label">CASH:</span>
                     <span class="inv-wallet-value" id="ie-currency-value">0.00</span>
                 </div>
             </div>
@@ -112,7 +112,7 @@ export const INVENTORY_TAB_HTML = `
             
             <!-- Header -->
             <div class="equip-ticket-header">
-                <div class="equip-ticket-title">MARTINAISE CLEANERS</div>
+                <div class="equip-ticket-title">DRY CLEANERS</div>
                 <div class="equip-ticket-subtitle">EST. '02 • "WE REMOVE ALL STAINS"</div>
             </div>
             
@@ -140,8 +140,8 @@ export const INVENTORY_TAB_HTML = `
             <!-- Footer -->
             <div class="equip-ticket-footer">
                 <div class="equip-ticket-footer-text">
-                    ITEMS LEFT OVER 30 DAYS BECOME PROPERTY OF MARTINAISE CLEANERS<br>
-                    NO REFUNDS • NO EXCEPTIONS • NO DISCO
+                    ITEMS LEFT OVER 30 DAYS BECOME PROPERTY OF THE CLEANERS<br>
+                    NO REFUNDS • NO EXCEPTIONS • NO REGRETS
                 </div>
             </div>
             
@@ -220,7 +220,7 @@ export const INVENTORY_TAB_HTML = `
                     <div class="radio-station-panel" id="ie-station-list">
                         <div class="radio-station-item" data-station="0" data-id="static">
                             <span class="station-freq">87.5</span>
-                            <span class="station-name">THE PALE</span>
+                            <span class="station-name">THE STATIC</span>
                             <span class="station-type">VOID</span>
                         </div>
                         <div class="radio-station-item" data-station="1" data-id="snow">
@@ -275,7 +275,7 @@ export const INVENTORY_TAB_HTML = `
                         </div>
                         <div class="radio-station-item" data-station="11" data-id="indoor">
                             <span class="station-freq">107.9</span>
-                            <span class="station-name">THE WHIRLING</span>
+                            <span class="station-name">THE CORNER BAR</span>
                             <span class="station-type">AMBIENT</span>
                         </div>
                     </div>
@@ -593,7 +593,7 @@ async function handleAddItem() {
  * Initialize wallet section handlers
  */
 function initWalletHandlers() {
-    // Scan button (RCM badge)
+    // Scan button (ID badge)
     const scanBtn = document.getElementById('ie-inv-scan-btn');
     scanBtn?.addEventListener('click', scanForInventory);
     

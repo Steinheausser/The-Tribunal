@@ -3,12 +3,12 @@
  * Horizontal tab bar with binder divider styling
  * REBUILD - Skill-colored tabs like notebook dividers
  * 
- * Colors based on Disco Elysium attributes:
+ * Colors based on the four attributes:
  * - PSY (Purple) - Voices
  * - INT (Blue) - Cabinet  
  * - FYS (Red) - Status
  * - MOT (Yellow) - Ledger
- * - DE Orange - Radio
+ * - Tribunal Orange - Radio
  */
 
 /* ═══════════════════════════════════════════════════════════════
@@ -28,7 +28,7 @@
     --tab-mot: #c9a227;      /* Yellow - Motorics */
     --tab-mot-dark: #a8871f;
     
-    --tab-radio: #d4784a;    /* Orange - DE Accent */
+    --tab-radio: #d4784a;    /* Orange - Tribunal Accent */
     --tab-radio-dark: #b8623a;
 }
 
@@ -115,7 +115,7 @@
     color: rgba(255, 255, 255, 0.9);
 }
 
-/* Radio - DE Orange */
+/* Radio - Tribunal Orange */
 .ie-tab[data-tab="radio"] {
     background: linear-gradient(180deg, var(--tab-radio) 0%, var(--tab-radio-dark) 100%);
     color: rgba(255, 255, 255, 0.9);

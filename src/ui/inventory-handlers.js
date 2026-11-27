@@ -120,12 +120,12 @@ let INVENTORY_TYPES = {
 function inferInventoryType(name) {
     if (!name) return 'other';
     const lower = name.toLowerCase();
-    if (/cigarette|cig|smoke|astra/.test(lower)) return 'cigarette';
+    if (/cigarette|cig|smoke/.test(lower)) return 'cigarette';
     if (/beer|wine|whiskey|vodka|alcohol|booze/.test(lower)) return 'alcohol';
-    if (/pill|drug|speed|pyrholidon/.test(lower)) return 'drug';
+    if (/pill|drug|speed|stimulants/.test(lower)) return 'drug';
     if (/lighter|zippo|match/.test(lower)) return 'lighter';
     if (/gun|pistol|knife|weapon/.test(lower)) return 'weapon';
-    if (/money|coin|cash|réal/.test(lower)) return 'money';
+    if (/money|coin|cash/.test(lower)) return 'money';
     if (/note|letter|document|photo/.test(lower)) return 'document';
     return 'other';
 }
@@ -183,7 +183,7 @@ async function loadStateModule() {
 let localState = {
     items: [],           // Active inventory items
     stash: {},           // Cached item data (like wardrobe)
-    currency: 0,         // Réal
+    currency: 0,         // money
     addictions: {}       // { type: { level, lastFix, withdrawing } }
 };
 
@@ -248,7 +248,7 @@ function getInventoryState() {
                     stored: [],     // Stashed
                     stash: {},      // Item data cache
                     money: 0,
-                    moneyUnit: 'Réal',
+                    moneyUnit: 'money',
                     addictions: {}
                 };
             }
@@ -743,13 +743,13 @@ function getInlineStatusEffects() {
             boosts: ['composure', 'volition', 'conceptualization', 'logic'],
             debuffs: ['endurance']
         },
-        revacholian_courage: {
-            name: 'Revacholian Courage',
+        liquid_courage: {
+            name: 'Liquid Courage',
             boosts: ['electrochemistry', 'inland_empire', 'drama', 'suggestion', 'physical_instrument'],
             debuffs: ['logic', 'hand_eye_coordination', 'reaction_speed', 'composure']
         },
-        pyrholidon: {
-            name: 'Pyrholidon',
+        stimulants: {
+            name: 'Chemical Clarity',
             boosts: ['reaction_speed', 'perception', 'logic', 'visual_calculus', 'volition'],
             debuffs: ['composure', 'empathy', 'inland_empire']
         }
@@ -787,7 +787,7 @@ function initDetailPanelHandlers() {
             
             // Show effect toast with Electrochemistry quote
             if (result.effect?.electrochemistryQuote) {
-                // Fancy DE-style toast
+                // Fancy Tribunal-style toast
                 setTimeout(() => {
                     toastWithVoice(
                         result.effect.electrochemistryQuote,

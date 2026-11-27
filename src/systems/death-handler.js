@@ -8,7 +8,7 @@
  * 4. Show dramatic game over overlay
  * 5. Reset vitals on dismiss
  * 
- * Inspired by Disco Elysium's iconic death screens
+ * Newspaper-style death screens
  */
 
 import { rollSkillCheckWithStatuses, formatCheckResult } from './dice.js';

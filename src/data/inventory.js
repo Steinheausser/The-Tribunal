@@ -28,7 +28,7 @@ export const INVENTORY_TYPES = {
         statusId: 'nicotine_rush',
         defaultDuration: 3, // messages
         skillAffinities: ['electrochemistry', 'composure', 'conceptualization'],
-        keywords: ['cigarette', 'smoke', 'cig', 'astra', 'tobacco', 'pack']
+        keywords: ['cigarette', 'smoke', 'cig', 'tobacco', 'pack']
     },
     alcohol: {
         emoji: '🍺',
@@ -37,7 +37,7 @@ export const INVENTORY_TYPES = {
         category: 'consumable',
         addictive: true,
         addictionType: 'alcohol',
-        statusId: 'revacholian_courage',
+        statusId: 'liquid_courage',
         defaultDuration: 5,
         skillAffinities: ['electrochemistry', 'inland_empire', 'drama'],
         keywords: ['beer', 'wine', 'vodka', 'whiskey', 'booze', 'liquor', 'drink', 'bottle', 'flask', 'spirit']
@@ -49,10 +49,10 @@ export const INVENTORY_TYPES = {
         category: 'consumable',
         addictive: true,
         addictionType: 'stimulants',
-        statusId: 'pyrholidon',
+        statusId: 'stimulants',
         defaultDuration: 4,
         skillAffinities: ['electrochemistry', 'reaction_speed', 'logic'],
-        keywords: ['speed', 'pyrholidon', 'pills', 'uppers', 'stimulant', 'amphetamine', 'drug', 'capsule']
+        keywords: ['speed', 'stimulants', 'pills', 'uppers', 'stimulant', 'amphetamine', 'drug', 'capsule']
     },
 
     // ═══════════════════════════════════════════════════════════
@@ -193,7 +193,7 @@ export const ADDICTION_TYPES = {
     },
     alcohol: {
         name: 'Alcohol',
-        statusId: 'revacholian_courage',
+        statusId: 'liquid_courage',
         withdrawalDebuff: ['authority', 'reaction_speed'],
         autoConsumeMessages: [
             'Hair of the dog. The only cure. Your hand finds the bottle.',
@@ -214,7 +214,7 @@ export const ADDICTION_TYPES = {
     },
     stimulants: {
         name: 'Stimulants',
-        statusId: 'pyrholidon',
+        statusId: 'stimulants',
         withdrawalDebuff: ['reaction_speed', 'perception'],
         autoConsumeMessages: [
             'Stay awake. Stay alert. Stay ALIVE. Another pill.',
@@ -400,7 +400,7 @@ export function createInventoryItem({
 export const DEFAULT_INVENTORY_STATE = {
     items: [],
     currency: 0,
-    currencyUnit: 'réal',
+    currencyUnit: 'money',
     activeEffects: [], // [{ itemId, statusId, remainingDuration, addictionType }]
     addictionSettings: {
         autoConsume: true, // Electrochemistry auto-consumes when effect expires

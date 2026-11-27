@@ -2,7 +2,7 @@
  * The Tribunal - Ledger Tab Content
  * Quests/cases, event log, weather display, secret compartment
  * 
- * UPDATED: Sub-tabs, paper textures, decorative elements, RCM badge
+ * UPDATED: Sub-tabs, paper textures, decorative elements, ID badge
  */
 
 /* ═══════════════════════════════════════════════════════════════════════════
@@ -24,10 +24,10 @@
     --ledger-accent: #c9a227;
     --ledger-paper: #f4ede4;
     
-    /* RCM Badge blues */
-    --rcm-blue-dark: #1a2a4a;
-    --rcm-blue-mid: #2a4070;
-    --rcm-blue-light: #3a5090;
+    /* ID Badge blues */
+    --cf-blue-dark: #1a2a4a;
+    --cf-blue-mid: #2a4070;
+    --cf-blue-light: #3a5090;
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
@@ -453,11 +453,11 @@
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   RCM BADGE CARD
+   ID BADGE CARD
    ═══════════════════════════════════════════════════════════════════════════ */
 
-.rcm-badge-card {
-    background: linear-gradient(135deg, var(--rcm-blue-dark) 0%, var(--rcm-blue-mid) 100%);
+.cf-badge-card {
+    background: linear-gradient(135deg, var(--cf-blue-dark) 0%, var(--cf-blue-mid) 100%);
     border: 2px solid rgba(255, 255, 255, 0.1);
     border-radius: 6px;
     padding: 12px;
@@ -467,7 +467,7 @@
         inset 0 1px 0 rgba(255, 255, 255, 0.1);
 }
 
-.rcm-badge-header {
+.cf-badge-header {
     display: flex;
     gap: 12px;
     margin-bottom: 12px;
@@ -475,7 +475,7 @@
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-.rcm-badge-photo {
+.cf-badge-photo {
     width: 50px;
     height: 60px;
     background: rgba(0, 0, 0, 0.3);
@@ -488,18 +488,18 @@
     font-size: 1.2rem;
 }
 
-.rcm-badge-info {
+.cf-badge-info {
     flex: 1;
 }
 
-.rcm-badge-org {
+.cf-badge-org {
     font-size: 0.5rem;
     letter-spacing: 1px;
     color: rgba(255, 255, 255, 0.5);
     margin-bottom: 4px;
 }
 
-.rcm-badge-name {
+.cf-badge-name {
     font-size: 0.85rem;
     font-weight: 700;
     text-transform: uppercase;
@@ -507,40 +507,40 @@
     margin-bottom: 2px;
 }
 
-.rcm-badge-rank {
+.cf-badge-rank {
     font-size: 0.6rem;
     color: rgba(255, 255, 255, 0.7);
     margin-bottom: 6px;
 }
 
-.rcm-badge-numbers {
+.cf-badge-numbers {
     display: flex;
     gap: 12px;
 }
 
-.rcm-badge-field {
+.cf-badge-field {
     display: flex;
     flex-direction: column;
 }
 
-.rcm-badge-field-label {
+.cf-badge-field-label {
     font-size: 0.45rem;
     text-transform: uppercase;
     color: rgba(255, 255, 255, 0.4);
     letter-spacing: 0.5px;
 }
 
-.rcm-badge-field-value {
+.cf-badge-field-value {
     font-size: 0.55rem;
     font-family: 'IBM Plex Mono', monospace;
     color: rgba(255, 255, 255, 0.8);
 }
 
-.rcm-badge-stats {
+.cf-badge-stats {
     font-size: 0.6rem;
 }
 
-.rcm-badge-stats-title {
+.cf-badge-stats-title {
     font-size: 0.5rem;
     text-transform: uppercase;
     letter-spacing: 1px;
@@ -549,23 +549,23 @@
     margin-bottom: 6px;
 }
 
-.rcm-badge-stat-row {
+.cf-badge-stat-row {
     display: flex;
     justify-content: space-between;
     padding: 2px 0;
     border-bottom: 1px solid rgba(255, 255, 255, 0.05);
 }
 
-.rcm-badge-stat-label {
+.cf-badge-stat-label {
     color: rgba(255, 255, 255, 0.6);
 }
 
-.rcm-badge-stat-value {
+.cf-badge-stat-value {
     color: var(--ie-accent-orange);
     font-weight: 600;
 }
 
-.rcm-badge-perforations {
+.cf-badge-perforations {
     margin-top: 10px;
     text-align: center;
     font-family: monospace;
@@ -1329,7 +1329,7 @@
    was causing visual conflicts with notes textarea */
 
 /* ═══════════════════════════════════════════════════════════════
-   MARTINAISE MAP SVG
+   DISTRICT MAP SVG
    ═══════════════════════════════════════════════════════════════ */
 
 /* ═══════════════════════════════════════════════════════════════

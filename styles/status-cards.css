@@ -52,7 +52,7 @@
     overflow: visible;
 }
 
-.ie-copotype-grid {
+.ie-archetype-grid {
     display: flex;
     flex-wrap: wrap;
     gap: 6px;

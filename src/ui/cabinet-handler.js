@@ -48,23 +48,23 @@ const selectedTabs = {
 };
 
 // ═══════════════════════════════════════════════════════════════
-// STATUS ID MAPPING (DE ID → UI Name)
+// STATUS ID MAPPING (full ID → UI Name)
 // ═══════════════════════════════════════════════════════════════
 
 const STATUS_ID_TO_UI = {
     // Physical
-    'revacholian_courage': 'drunk',
-    'pyrholidon': 'stimmed',
+    'liquid_courage': 'drunk',
+    'stimulants': 'stimmed',
     'nicotine_rush': 'smoking',
     'volumetric_shit_compressor': 'hungover',
     'finger_on_the_eject_button': 'wounded',
     'waste_land': 'exhausted',
     'white_mourning': 'dying',
     // Mental
-    'tequila_sunset': 'manic',
-    'the_pale': 'dissociated',
+    'the_bender': 'manic',
+    'the_static': 'dissociated',
     'homo_sexual_underground': 'infatuated',
-    'jamrock_shuffle': 'lucky',
+    'gutter_shuffle': 'lucky',
     'caustic_echo': 'terrified',
     'law_jaw': 'enraged',
     'the_expression': 'grieving'

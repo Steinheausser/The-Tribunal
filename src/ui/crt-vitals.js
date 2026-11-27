@@ -1,5 +1,5 @@
 /**
- * The Tribunal - CRT Vitals & RCM Medical Form
+ * The Tribunal - CRT Vitals & Medical Form
  * Header CRT monitor display + Status tab medical form
  * Extracted from rebuild v0.3.0
  * UPDATED: Added ST context fallback for character name
@@ -147,14 +147,14 @@ export function updateCRTVitals(health, maxHealth, morale, maxMorale, characterN
         }
     }
     
-    // Also update RCM Medical Form
+    // Also update Medical Form
     updateRCMFormVitals(health, maxHealth, morale, maxMorale);
     
-    // Also update RCM patient name
-    const rcmNameEl = document.getElementById('rcm-patient-name');
+    // Also update medical form patient name
+    const rcmNameEl = document.getElementById('cf-patient-name');
     if (rcmNameEl) {
         rcmNameEl.textContent = resolvedName !== 'UNKNOWN' ? resolvedName : '______________';
-        rcmNameEl.classList.toggle('rcm-field-filled', resolvedName !== 'UNKNOWN');
+        rcmNameEl.classList.toggle('cf-field-filled', resolvedName !== 'UNKNOWN');
     }
 }
 
@@ -188,11 +188,11 @@ export function setCRTCharacterName(name) {
     }
     currentVitals.characterName = resolvedName;
     
-    // Also update RCM form
-    const rcmNameEl = document.getElementById('rcm-patient-name');
+    // Also update medical form
+    const rcmNameEl = document.getElementById('cf-patient-name');
     if (rcmNameEl) {
         rcmNameEl.textContent = resolvedName !== 'UNKNOWN' ? resolvedName : '______________';
-        rcmNameEl.classList.toggle('rcm-field-filled', resolvedName !== 'UNKNOWN');
+        rcmNameEl.classList.toggle('cf-field-filled', resolvedName !== 'UNKNOWN');
     }
 }
 
@@ -205,11 +205,11 @@ export function getCurrentVitals() {
 }
 
 // ═══════════════════════════════════════════════════════════════
-// RCM MEDICAL FORM (Status Tab)
+// MEDICAL FORM (Status Tab)
 // ═══════════════════════════════════════════════════════════════
 
 /**
- * Update RCM Medical Form vitals display
+ * Update Medical Form vitals display
  * @param {number} health - Current health
  * @param {number} maxHealth - Max health  
  * @param {number} morale - Current morale
@@ -220,50 +220,50 @@ export function updateRCMFormVitals(health, maxHealth, morale, maxMorale) {
     const moralePercent = maxMorale > 0 ? (morale / maxMorale) * 100 : 0;
     
     // Update health
-    const rcmHealthFill = document.getElementById('rcm-health-fill');
-    const rcmHealthValue = document.getElementById('rcm-health-value');
-    const rcmHealthRow = document.getElementById('rcm-health-row');
+    const rcmHealthFill = document.getElementById('cf-health-fill');
+    const rcmHealthValue = document.getElementById('cf-health-value');
+    const rcmHealthRow = document.getElementById('cf-health-row');
     
     if (rcmHealthFill) rcmHealthFill.style.width = `${healthPercent}%`;
     if (rcmHealthValue) rcmHealthValue.textContent = `${health}/${maxHealth}`;
     
     if (rcmHealthRow) {
-        rcmHealthRow.classList.remove('rcm-vital-low', 'rcm-vital-critical');
+        rcmHealthRow.classList.remove('cf-vital-low', 'cf-vital-critical');
         if (healthPercent < 15) {
-            rcmHealthRow.classList.add('rcm-vital-critical');
+            rcmHealthRow.classList.add('cf-vital-critical');
         } else if (healthPercent < 30) {
-            rcmHealthRow.classList.add('rcm-vital-low');
+            rcmHealthRow.classList.add('cf-vital-low');
         }
     }
     
     // Update morale
-    const rcmMoraleFill = document.getElementById('rcm-morale-fill');
-    const rcmMoraleValue = document.getElementById('rcm-morale-value');
-    const rcmMoraleRow = document.getElementById('rcm-morale-row');
+    const rcmMoraleFill = document.getElementById('cf-morale-fill');
+    const rcmMoraleValue = document.getElementById('cf-morale-value');
+    const rcmMoraleRow = document.getElementById('cf-morale-row');
     
     if (rcmMoraleFill) rcmMoraleFill.style.width = `${moralePercent}%`;
     if (rcmMoraleValue) rcmMoraleValue.textContent = `${morale}/${maxMorale}`;
     
     if (rcmMoraleRow) {
-        rcmMoraleRow.classList.remove('rcm-vital-low', 'rcm-vital-critical');
+        rcmMoraleRow.classList.remove('cf-vital-low', 'cf-vital-critical');
         if (moralePercent < 15) {
-            rcmMoraleRow.classList.add('rcm-vital-critical');
+            rcmMoraleRow.classList.add('cf-vital-critical');
         } else if (moralePercent < 30) {
-            rcmMoraleRow.classList.add('rcm-vital-low');
+            rcmMoraleRow.classList.add('cf-vital-low');
         }
     }
 }
 
 /**
- * Toggle a status effect checkbox on the RCM form
+ * Toggle a status effect checkbox on the medical form
  * @param {string} status - Status ID (e.g., 'drunk', 'manic')
  * @param {boolean} active - Whether the status is active
  */
 export function setRCMStatus(status, active) {
-    const checkbox = document.querySelector(`.rcm-checkbox[data-status="${status}"]`);
+    const checkbox = document.querySelector(`.cf-checkbox[data-status="${status}"]`);
     if (checkbox) {
-        checkbox.classList.toggle('rcm-checked', active);
-        const label = checkbox.querySelector('.rcm-checkbox-label');
+        checkbox.classList.toggle('cf-checked', active);
+        const label = checkbox.querySelector('.cf-checkbox-label');
         if (label) {
             const labelOff = checkbox.dataset.labelOff;
             const labelOn = checkbox.dataset.labelOn;
@@ -273,15 +273,15 @@ export function setRCMStatus(status, active) {
 }
 
 /**
- * Toggle a copotype on the RCM form
- * @param {string} copotype - Copotype ID (e.g., 'sorry-cop', 'art-cop')
+ * Toggle a archetype on the medical form
+ * @param {string} archetype - Archetype ID (e.g., 'apologist', 'aesthete')
  * @param {boolean} active - Whether it's active
  */
-export function setRCMCopotype(copotype, active) {
-    const item = document.querySelector(`.rcm-copotype-item[data-copotype="${copotype}"]`);
+export function setRCMArchetype(archetype, active) {
+    const item = document.querySelector(`.cf-archetype-item[data-archetype="${archetype}"]`);
     if (item) {
-        item.classList.toggle('rcm-copotype-active', active);
-        const box = item.querySelector('.rcm-copotype-box');
+        item.classList.toggle('cf-archetype-active', active);
+        const box = item.querySelector('.cf-archetype-box');
         if (box) {
             box.textContent = active ? '☒' : '□';
         }
@@ -289,27 +289,27 @@ export function setRCMCopotype(copotype, active) {
 }
 
 /**
- * Add an ancient voice entry to the RCM form
+ * Add an ancient voice entry to the medical form
  * @param {string} name - Voice name
  * @param {string} icon - FontAwesome icon class (e.g., 'fa-ghost')
  * @param {string} triggers - Trigger description
  * @param {boolean} isCombo - Whether this is a combo voice
  */
 export function addRCMAncientVoice(name, icon, triggers, isCombo = false) {
-    const container = document.getElementById('rcm-ancient-voices');
+    const container = document.getElementById('cf-ancient-voices');
     if (!container) return;
     
     // Remove empty message if present
-    const empty = container.querySelector('.rcm-conditions-empty');
+    const empty = container.querySelector('.cf-conditions-empty');
     if (empty) empty.remove();
     
     const entry = document.createElement('div');
-    entry.className = 'rcm-ancient-voice-entry' + (isCombo ? ' rcm-ancient-combo' : '');
+    entry.className = 'cf-ancient-voice-entry' + (isCombo ? ' cf-ancient-combo' : '');
     entry.innerHTML = `
-        <i class="fa-solid ${icon} rcm-ancient-voice-icon"></i>
-        <div class="rcm-ancient-voice-details">
-            <span class="rcm-ancient-voice-name">${name}</span>
-            <span class="rcm-ancient-voice-triggers">${triggers}</span>
+        <i class="fa-solid ${icon} cf-ancient-voice-icon"></i>
+        <div class="cf-ancient-voice-details">
+            <span class="cf-ancient-voice-name">${name}</span>
+            <span class="cf-ancient-voice-triggers">${triggers}</span>
         </div>
     `;
     container.appendChild(entry);
@@ -321,15 +321,15 @@ export function addRCMAncientVoice(name, icon, triggers, isCombo = false) {
  * @param {'boost'|'debuff'} type - Effect type
  */
 export function addRCMActiveEffect(text, type) {
-    const container = document.getElementById('rcm-active-effects');
+    const container = document.getElementById('cf-active-effects');
     if (!container) return;
     
     // Remove empty message if present
-    const empty = container.querySelector('.rcm-conditions-empty');
+    const empty = container.querySelector('.cf-conditions-empty');
     if (empty) empty.remove();
     
     const effect = document.createElement('span');
-    effect.className = `rcm-effect-item rcm-effect-${type}`;
+    effect.className = `cf-effect-item cf-effect-${type}`;
     effect.textContent = text;
     container.appendChild(effect);
 }
@@ -338,9 +338,9 @@ export function addRCMActiveEffect(text, type) {
  * Clear all ancient voices
  */
 export function clearRCMAncientVoices() {
-    const container = document.getElementById('rcm-ancient-voices');
+    const container = document.getElementById('cf-ancient-voices');
     if (container) {
-        container.innerHTML = '<span class="rcm-conditions-empty">(no anomalies detected)</span>';
+        container.innerHTML = '<span class="cf-conditions-empty">(no anomalies detected)</span>';
     }
 }
 
@@ -348,9 +348,9 @@ export function clearRCMAncientVoices() {
  * Clear all active effects
  */
 export function clearRCMActiveEffects() {
-    const container = document.getElementById('rcm-active-effects');
+    const container = document.getElementById('cf-active-effects');
     if (container) {
-        container.innerHTML = '<span class="rcm-conditions-empty">(none reported)</span>';
+        container.innerHTML = '<span class="cf-conditions-empty">(none reported)</span>';
     }
 }
 
@@ -359,17 +359,17 @@ export function clearRCMActiveEffects() {
  * @returns {string[]} Array of checked status IDs
  */
 export function getCheckedStatuses() {
-    const checked = document.querySelectorAll('.rcm-checkbox.rcm-checked');
+    const checked = document.querySelectorAll('.cf-checkbox.cf-checked');
     return Array.from(checked).map(el => el.dataset.status);
 }
 
 /**
- * Get all currently active copotypes
- * @returns {string[]} Array of active copotype IDs
+ * Get all currently active archetypes
+ * @returns {string[]} Array of active archetype IDs
  */
-export function getActiveCopotypes() {
-    const active = document.querySelectorAll('.rcm-copotype-item.rcm-copotype-active');
-    return Array.from(active).map(el => el.dataset.copotype);
+export function getActiveArchetypes() {
+    const active = document.querySelectorAll('.cf-archetype-item.cf-archetype-active');
+    return Array.from(active).map(el => el.dataset.archetype);
 }
 
 // ═══════════════════════════════════════════════════════════════
@@ -379,7 +379,7 @@ export function getActiveCopotypes() {
 let _genreVitalsModule = null;
 
 /**
- * Update CRT header icons and RCM form labels to match the active genre.
+ * Update CRT header icons and medical form labels to match the active genre.
  * Call on init and on profile/genre change.
  * @param {string} genreId - Active genre profile ID
  */
@@ -420,9 +420,9 @@ export async function updateVitalsLabels(genreId) {
         moraleIcon.className = `fa-solid ${config.moraleIcon}`;
     }
     
-    // RCM Form (Status tab): swap text labels
-    const healthLabel = document.querySelector('#rcm-health-row .rcm-vital-label');
-    const moraleLabel = document.querySelector('#rcm-morale-row .rcm-vital-label');
+    // Medical Form (Status tab): swap text labels
+    const healthLabel = document.querySelector('#cf-health-row .cf-vital-label');
+    const moraleLabel = document.querySelector('#cf-morale-row .cf-vital-label');
     
     if (healthLabel) healthLabel.textContent = `${config.healthLabel}:`;
     if (moraleLabel) moraleLabel.textContent = `${config.moraleLabel}:`;

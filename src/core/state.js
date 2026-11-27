@@ -116,11 +116,11 @@ export function applyHealing(amount, type = 'health') {
 }
 
 /**
- * Set copotype
- * @param {string|null} copotype - Copotype identifier
+ * Set archetype
+ * @param {string|null} archetype - Archetype identifier
  */
-export function setCopotype(copotype) {
-    updateVitals({ copotype });
+export function setArchetype(archetype) {
+    updateVitals({ archetype });
 }
 
 /**
@@ -374,7 +374,7 @@ export function addTheme(theme) {
  */
 export function getInventory() {
     const state = getChatState();
-    return state?.inventory || { carried: [], worn: [], stored: [], money: 0, moneyUnit: 'réal' };
+    return state?.inventory || { carried: [], worn: [], stored: [], money: 0, moneyUnit: 'money' };
 }
 
 /**
@@ -446,7 +446,7 @@ export function updateMoney(delta) {
 }
 
 /**
- * Set money unit (e.g., réal, credits)
+ * Set money unit (e.g., dollars, credits)
  * @param {string} unit - Unit name
  */
 export function setMoneyUnit(unit) {
@@ -459,7 +459,7 @@ export function setMoneyUnit(unit) {
 
 
 // ═══════════════════════════════════════════════════════════════
-// EQUIPMENT (Martinaise Cleaners - Clothing & Accessories)
+// EQUIPMENT (Dry Cleaners - Clothing & Accessories)
 // ═══════════════════════════════════════════════════════════════
 
 /**

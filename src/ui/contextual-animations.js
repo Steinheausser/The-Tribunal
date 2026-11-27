@@ -102,7 +102,7 @@ function handleEffectApplied(event) {
     
     // Check for special conditions (horror/pale)
     const effectId = event.detail?.id || event.detail?.effectId;
-    if (effectId === 'the_pale' || effectId === 'dissociated') {
+    if (effectId === 'the_static' || effectId === 'dissociated') {
         toggleTabClass('status', 'condition-pale', true);
     }
     if (effectId === 'caustic_echo' || effectId === 'terrified') {
@@ -114,7 +114,7 @@ function handleEffectRemoved(event) {
     const effectId = event.detail?.id || event.detail?.effectId;
     
     // Remove specific condition classes
-    if (effectId === 'the_pale' || effectId === 'dissociated') {
+    if (effectId === 'the_static' || effectId === 'dissociated') {
         toggleTabClass('status', 'condition-pale', false);
     }
     if (effectId === 'caustic_echo' || effectId === 'terrified') {
@@ -122,7 +122,7 @@ function handleEffectRemoved(event) {
     }
     
     // Check if any effects remain active
-    const hasActiveEffects = document.querySelectorAll('.rcm-checkbox.rcm-checked').length > 0;
+    const hasActiveEffects = document.querySelectorAll('.cf-checkbox.cf-checked').length > 0;
     toggleTabClass('status', 'condition-active', hasActiveEffects);
 }
 

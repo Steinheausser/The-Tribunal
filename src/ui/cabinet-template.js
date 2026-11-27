@@ -103,7 +103,7 @@ export const CABINET_TAB_HTML = `
 
 /**
  * Theme color mapping for index card tabs
- * These match the DE aesthetic - muted, slightly worn colors
+ * These match the Tribunal aesthetic - muted, slightly worn colors
  */
 export const THEME_COLORS = {
     identity: { bg: '#a8d4e6', border: '#7fb8d4' },      // Soft blue

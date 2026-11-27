@@ -1,6 +1,6 @@
 /**
  * The Tribunal - Cases Styles
- * Disco Elysium journal/task list aesthetic
+ * Journal/task list aesthetic
  * 
  * v2.0.0 - Theme-aware cases:
  *   - Theme dots (colored indicators) in task list
@@ -145,7 +145,7 @@
 }
 
 /* ═══════════════════════════════════════════════════════════════
-   TASK DETAIL PANEL - DE Style
+   TASK DETAIL PANEL - Tribunal Style
    ═══════════════════════════════════════════════════════════════ */
 
 #case-detail-panel {
@@ -362,7 +362,7 @@
 }
 
 /* ═══════════════════════════════════════════════════════════════
-   HINTS / LEADS (Orange bullets in DE)
+   HINTS / LEADS (Orange bullets)
    ═══════════════════════════════════════════════════════════════ */
 
 .case-hints {

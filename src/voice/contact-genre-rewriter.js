@@ -31,7 +31,7 @@
 import { getProfileValue } from '../data/setting-profiles.js';
 
 // ═══════════════════════════════════════════════════════════════
-// DEFAULTS (Disco Elysium / Noir Detective)
+// DEFAULTS (The Tribunal / Noir Detective)
 // Used when no genre profile provides overrides
 // ═══════════════════════════════════════════════════════════════
 

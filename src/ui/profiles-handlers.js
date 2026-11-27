@@ -30,7 +30,7 @@ function updateGenreSelector() {
         if (!profiles || profiles.length === 0) return;
 
         const settings = getSettings();
-        const currentId = settings?.genreProfile || settings?.activeProfile || 'disco_elysium';
+        const currentId = settings?.genreProfile || settings?.activeProfile || 'tribunal';
 
         // Only rebuild if empty (avoid wiping user selection)
         if (selector.options.length <= 1) {
@@ -99,7 +99,7 @@ export function refreshProfilesFromState() {
             fys: attributes.physique || 3,
             mot: attributes.motorics || 3
         },
-        copotype: vitals.copotype || null
+        archetype: vitals.archetype || null
     };
     
     updateCardDisplay(displayData);

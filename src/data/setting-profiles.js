@@ -17,7 +17,7 @@
 import { getSettings } from '../core/state.js';
 
 // ── Genre Imports ──
-import { profile as discoElysium } from './genres/disco-elysium.js';
+import { profile as tribunal } from './genres/tribunal.js';
 import { profile as noirDetective } from './genres/noir-detective.js';
 import { profile as generic } from './genres/generic.js';
 import { profile as fantasy } from './genres/fantasy.js';
@@ -84,7 +84,7 @@ const BASE_SKILL_DESCRIPTIONS = {
     encyclopedia: 'Unsolicited trivia ranging from brilliant to useless.',
     rhetoric: 'The political beast. Nitpicking and winning arguments.',
     drama: 'Theatrical deception detector. Addresses you as "sire."',
-    conceptualization: 'The pretentious Art Cop. Punishes mediocrity.',
+    conceptualization: 'The pretentious art critic. Punishes mediocrity.',
     visual_calculus: 'Forensic precision. Measurements and trajectories.',
     // ─── PSYCHE ───
     volition: 'The defiant spirit of self. Guardian of morale.',
@@ -99,7 +99,7 @@ const BASE_SKILL_DESCRIPTIONS = {
     physical_instrument: 'Raw muscle. Solve it with the body.',
     electrochemistry: 'Pleasure and excess. One more. Always one more.',
     half_light: 'Fight-or-flight. Something is wrong here.',
-    shivers: 'You feel the city itself. The bridge to something deeper.',
+    shivers: 'You feel the place itself. The bridge to something deeper.',
     // ─── MOTORICS ───
     hand_eye_coordination: 'Trigger-happy. Disturbingly eager about projectiles.',
     perception: 'You notice everything. The wrong detail, the missing piece.',
@@ -110,12 +110,12 @@ const BASE_SKILL_DESCRIPTIONS = {
 };
 
 const GENRE_SKILL_DESCRIPTIONS = {
-    disco_elysium: {
+    tribunal: {
         logic: 'The cold rationalist. If A, then B, therefore C.',
         encyclopedia: 'Unsolicited trivia ranging from brilliant to useless.',
         rhetoric: 'The political beast. Nitpicking and winning arguments.',
         drama: 'Theatrical deception detector. Addresses you as "sire."',
-        conceptualization: 'The pretentious Art Cop. Punishes mediocrity.',
+        conceptualization: 'The pretentious art critic. Punishes mediocrity.',
         visual_calculus: 'Forensic precision. Measurements and trajectories.',
         volition: 'The defiant spirit of self. Guardian of morale.',
         inland_empire: 'Gut feelings and the liminal. Objects whisper to you.',
@@ -128,7 +128,7 @@ const GENRE_SKILL_DESCRIPTIONS = {
         physical_instrument: 'Raw muscle. Solve it with the body.',
         electrochemistry: 'Pleasure and excess. One more. Always one more.',
         half_light: 'Fight-or-flight. Something is wrong here.',
-        shivers: 'You feel the city itself. The bridge to something deeper.',
+        shivers: 'You feel the place itself. The bridge to something deeper.',
         hand_eye_coordination: 'Trigger-happy. Disturbingly eager about projectiles.',
         perception: 'You notice everything. The wrong detail, the missing piece.',
         reaction_speed: 'Quick reflexes. Not every bullet can be dodged.',
@@ -410,7 +410,7 @@ const BASE_ANCIENT_PERSONALITIES = {
 // ═══════════════════════════════════════════════════════════════
 
 export const SETTING_PROFILES = {
-    disco_elysium: discoElysium,
+    tribunal: tribunal,
     noir_detective: noirDetective,
     generic: generic,
     fantasy: fantasy,
@@ -491,7 +491,7 @@ export function getCategoryName(categoryId, defaultName) {
 
 /**
  * Get a skill's short flavor/description text for the accordion
- * Priority: Active Profile skillDescriptions → genre descriptions → base DE description
+ * Priority: Active Profile skillDescriptions → genre descriptions → base description
  */
 export function getSkillDescription(skillId) {
     const profile = getActiveProfile();
@@ -506,7 +506,7 @@ export function getSkillDescription(skillId) {
     const genreDesc = GENRE_SKILL_DESCRIPTIONS[genreId]?.[skillId];
     if (genreDesc) return genreDesc;
     
-    // 3. Base descriptions (Disco Elysium defaults)
+    // 3. Base descriptions (setting-agnostic defaults)
     return BASE_SKILL_DESCRIPTIONS[skillId] || '';
 }
 

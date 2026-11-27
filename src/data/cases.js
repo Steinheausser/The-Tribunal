@@ -1,6 +1,6 @@
 /**
  * The Tribunal - Cases Data
- * Disco Elysium-style task/case tracking
+ * Journal-style task/case tracking
  * 
  * Cases are grouped by the day they were discovered.
  * Each case can have sub-tasks, descriptions, and various states.
@@ -181,7 +181,7 @@ export function createCase(options = {}) {
         parentId: options.parentId || null,  // For sub-tasks
         subtasks: options.subtasks || [],    // Array of case IDs
         
-        // Hints/leads (sub-bullets in DE)
+        // Hints/leads (sub-bullets)
         hints: options.hints || [],          // Array of { text, completed }
         
         // Metadata
@@ -323,7 +323,7 @@ export function addHint(caseObj, hintText) {
 export function groupCasesByDay(cases) {
     const groups = {};
     
-    // Day order for sorting (most recent first in DE)
+    // Day order for sorting (most recent first)
     const dayOrder = ['SUNDAY', 'MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY'];
     
     for (const caseObj of Object.values(cases)) {

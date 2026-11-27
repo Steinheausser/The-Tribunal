@@ -19,7 +19,7 @@
  *   - Directed user prompts: "fixate on ONE moment" vs "what's bubbling"
  *   - researchTime default 10→8 (thoughts complete slightly faster)
  * @version 4.4.0 - Setting Profile integration (agnosticism refactor)
- *                  All "Disco Elysium" string references now come from
+ *                  All setting-specific string references now come from
  *                  the active setting profile via getProfileValue()
  */
 
@@ -41,7 +41,7 @@ import { getProfileValue } from '../data/setting-profiles.js';
 const OBSERVED_STATES = {
     physical: [
         'drunk', 'stimmed', 'smoking', 'volumetric_shit_compressor',
-        'wounded', 'waste_land', 'dying', 'revacholian_courage'
+        'wounded', 'waste_land', 'dying', 'liquid_courage'
     ],
     mental: [
         'manic', 'dissociated', 'infatuated', 'lucky', 
@@ -49,10 +49,10 @@ const OBSERVED_STATES = {
     ]
 };
 
-const COPOTYPES = [
-    'apocalypse_cop', 'sorry_cop', 'boring_cop', 'honour_cop',
-    'art_cop', 'hobocop', 'superstar_cop', 'dick_mullen',
-    'human_can_opener', 'innocence'
+const ARCHETYPES = [
+    'doomsayer', 'apologist', 'functionary', 'paragon',
+    'aesthete', 'drifter', 'superstar', 'hardboiled',
+    'human_can_opener', 'visionary'
 ];
 
 const ANCIENT_VOICES = [
@@ -435,7 +435,7 @@ If the thought has a dramatic enough concept, you may include ONE specialEffect:
 - { "type": "voice_amplify", "target": "skill_id", "description": "Skill speaks louder" }
 - { "type": "voice_silence", "target": "skill_id", "description": "Skill goes quiet" }
 - { "type": "toggle_state", "target": "status_id", "description": "Activates a condition" }
-  Valid status targets: revacholian_courage, pyrholidon, tequila_sunset, the_pale, caustic_echo, the_expression
+  Valid status targets: liquid_courage, stimulants, the_bender, the_static, caustic_echo, the_expression
 - { "type": "no_buff_from", "target": "source_name", "description": "Blocks buffs from a source" }
 Most thoughts should have "specialEffect": null. Only ~20% should have one.
 
@@ -737,4 +737,4 @@ Pick ONE specific moment where "${spikingTheme.name.toLowerCase()}" hit the PROT
 // EXPORTS
 // ═══════════════════════════════════════════════════════════════
 
-export { OBSERVED_STATES, COPOTYPES, ANCIENT_VOICES };
+export { OBSERVED_STATES, ARCHETYPES, ANCIENT_VOICES };

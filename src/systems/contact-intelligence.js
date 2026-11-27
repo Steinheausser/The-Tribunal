@@ -195,7 +195,7 @@ function getAICharacterInfo() {
         const isGroup = ctx.groups?.length > 0 || ctx.groupId;
         
         // Check if the character description suggests a world/narrator card
-        // (cards named things like "Revachol", "The World", "Narrator", etc.)
+        // (cards named things like "The City", "The World", "Narrator", etc.)
         const worldCardIndicators = /\b(world|narrator|system|setting|scenario|adventure|realm|kingdom|lands?)\b/i;
         const looksLikeWorldCard = worldCardIndicators.test(name);
         
@@ -759,7 +759,7 @@ const TRAIT_KEYWORDS = {
     vulnerable: ['vulnerable', 'wounded', 'hurt', 'broken', 'fragile'],
     
     // Role-based
-    cop: ['cop', 'police', 'officer', 'detective', 'rcm', 'lieutenant'],
+    cop: ['cop', 'police', 'officer', 'detective', 'lieutenant'],
     criminal: ['criminal', 'thug', 'crook', 'gangster', 'dealer'],
     
     // Negative

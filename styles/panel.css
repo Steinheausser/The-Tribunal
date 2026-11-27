@@ -134,7 +134,7 @@
 
 /* Film strip text - top */
 .inland-empire-panel::after {
-    content: 'FELD  PLAYBACK  FILM';
+    content: 'VOX  PLAYBACK  FILM';
     position: absolute;
     top: 60px;
     right: 4px;
@@ -170,7 +170,7 @@
 }
 
 .ie-film-bottom-text::before {
-    content: 'FELD  MEF  PLUS+    ◯ ▼';
+    content: 'VOX  MEF  PLUS+    ◯ ▼';
 }
 
 /* ═══════════════════════════════════════════════════════════════
@@ -209,7 +209,7 @@
 }
 
 /* ═══════════════════════════════════════════════════════════════
-   PANEL MARKERS - RIGHT FILM STRIP SIDE (FELD ▶DEVICE)
+   PANEL MARKERS - RIGHT FILM STRIP SIDE (VOX ▶DEVICE)
    ═══════════════════════════════════════════════════════════════ */
 
 .ie-panel-marker-right {

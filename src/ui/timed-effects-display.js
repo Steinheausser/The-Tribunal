@@ -21,9 +21,9 @@ import { STATUS_EFFECTS } from '../data/statuses.js';
  */
 const EFFECT_ID_TO_UI_STATUS = {
     // Physical states
-    revacholian_courage: 'drunk',
+    liquid_courage: 'drunk',
     nicotine_rush: 'smoking',
-    pyrholidon: 'stimmed',
+    stimulants: 'stimmed',
     speed_freaks_delight: 'stimmed',
     volumetric_shit_compressor: 'hungover',
     finger_on_the_eject_button: 'wounded',
@@ -31,11 +31,11 @@ const EFFECT_ID_TO_UI_STATUS = {
     white_mourning: 'dying',
     
     // Mental states
-    tequila_sunset: 'manic',
-    the_pale: 'unconscious',
+    the_bender: 'manic',
+    the_static: 'unconscious',
     the_expression: 'grieving',
     homo_sexual_underground: 'infatuated',
-    jamrock_shuffle: 'lucky',
+    gutter_shuffle: 'lucky',
     caustic_echo: 'terrified',
     law_jaw: 'enraged'
 };
@@ -65,7 +65,7 @@ function getTimedEffects() {
 }
 
 // ═══════════════════════════════════════════════════════════════
-// CHECKBOX SYNC - Uses .rcm-checkbox[data-status] + .rcm-checked
+// CHECKBOX SYNC - Uses .cf-checkbox[data-status] + .cf-checked
 // ═══════════════════════════════════════════════════════════════
 
 /**
@@ -76,20 +76,20 @@ function getTimedEffects() {
  * @param {boolean} checked - Whether to check or uncheck
  */
 function setObservedState(uiStatus, checked) {
-    const checkbox = document.querySelector(`.rcm-checkbox[data-status="${uiStatus}"]`);
+    const checkbox = document.querySelector(`.cf-checkbox[data-status="${uiStatus}"]`);
     if (!checkbox) {
         console.warn(`[TimedFX] Checkbox not found: data-status="${uiStatus}"`);
         return false;
     }
     
     if (checked) {
-        checkbox.classList.add('rcm-checked');
+        checkbox.classList.add('cf-checked');
     } else {
-        checkbox.classList.remove('rcm-checked');
+        checkbox.classList.remove('cf-checked');
     }
     
     // Update label if it has labelOn/labelOff data attributes
-    const label = checkbox.querySelector('.rcm-checkbox-label');
+    const label = checkbox.querySelector('.cf-checkbox-label');
     if (label) {
         const labelText = checked ? checkbox.dataset.labelOn : checkbox.dataset.labelOff;
         if (labelText) label.textContent = labelText;
@@ -127,10 +127,10 @@ function syncObservedStatesCheckboxes() {
     
     for (const uiStatus of uniqueStatuses) {
         const shouldBeChecked = activeUIStatuses.has(uiStatus);
-        const checkbox = document.querySelector(`.rcm-checkbox[data-status="${uiStatus}"]`);
+        const checkbox = document.querySelector(`.cf-checkbox[data-status="${uiStatus}"]`);
         
         if (checkbox) {
-            const isCurrentlyChecked = checkbox.classList.contains('rcm-checked');
+            const isCurrentlyChecked = checkbox.classList.contains('cf-checked');
             if (isCurrentlyChecked !== shouldBeChecked) {
                 setObservedState(uiStatus, shouldBeChecked);
             }
@@ -193,20 +193,20 @@ function renderEffect(effect) {
     const indicator = type === 'debuff' ? '▌' : '│';
     
     return `
-        <div class="rcm-timed-effect ${isExpiring ? 'expiring' : ''}" 
+        <div class="cf-timed-effect ${isExpiring ? 'expiring' : ''}" 
              data-status="${statusId}" 
              data-type="${type}"
              data-source="${source}">
-            <span class="rcm-effect-icon">${indicator}</span>
-            <span class="rcm-effect-name">
-                ${name}${stacks > 1 ? ` <span class="rcm-effect-stacks">×${stacks}</span>` : ''}
+            <span class="cf-effect-icon">${indicator}</span>
+            <span class="cf-effect-name">
+                ${name}${stacks > 1 ? ` <span class="cf-effect-stacks">×${stacks}</span>` : ''}
             </span>
-            <div class="rcm-effect-countdown">
-                <div class="rcm-effect-progress">
-                    <div class="rcm-effect-progress-fill ${isExpiring ? 'low' : ''}" 
+            <div class="cf-effect-countdown">
+                <div class="cf-effect-progress">
+                    <div class="cf-effect-progress-fill ${isExpiring ? 'low' : ''}" 
                          style="width: ${progress}%"></div>
                 </div>
-                <span class="rcm-effect-msgs">${remaining} <span class="rcm-effect-unit">msg</span></span>
+                <span class="cf-effect-msgs">${remaining} <span class="cf-effect-unit">msg</span></span>
             </div>
         </div>
     `;
@@ -215,9 +215,9 @@ function renderEffect(effect) {
 function renderTimedEffectsSection(effects) {
     if (!effects || effects.length === 0) {
         return `
-            <div class="rcm-timed-effects">
-                <div class="rcm-timed-effects-header">ACTIVE SUBSTANCES</div>
-                <div class="rcm-timed-effects-empty">(system clear)</div>
+            <div class="cf-timed-effects">
+                <div class="cf-timed-effects-header">ACTIVE SUBSTANCES</div>
+                <div class="cf-timed-effects-empty">(system clear)</div>
             </div>
         `;
     }
@@ -232,9 +232,9 @@ function renderTimedEffectsSection(effects) {
     });
     
     return `
-        <div class="rcm-timed-effects">
-            <div class="rcm-timed-effects-header">ACTIVE SUBSTANCES</div>
-            <div class="rcm-timed-effects-list">
+        <div class="cf-timed-effects">
+            <div class="cf-timed-effects-header">ACTIVE SUBSTANCES</div>
+            <div class="cf-timed-effects-list">
                 ${sorted.map(e => renderEffect(e)).join('')}
             </div>
         </div>
@@ -246,7 +246,7 @@ function renderTimedEffectsSection(effects) {
 // ═══════════════════════════════════════════════════════════════
 
 export function updateTimedEffectsDisplay() {
-    const container = document.getElementById('rcm-timed-effects-container');
+    const container = document.getElementById('cf-timed-effects-container');
     if (!container) {
         console.warn('[TimedFX] Container not found');
         return;
@@ -262,50 +262,50 @@ export function updateTimedEffectsDisplay() {
 }
 
 export function injectTimedEffectsContainer() {
-    if (document.getElementById('rcm-timed-effects-container')) {
+    if (document.getElementById('cf-timed-effects-container')) {
         return true;
     }
     
-    // Strategy 1: Find #rcm-active-effects
-    const activeEffectsEl = document.getElementById('rcm-active-effects');
+    // Strategy 1: Find #cf-active-effects
+    const activeEffectsEl = document.getElementById('cf-active-effects');
     if (activeEffectsEl) {
-        const section = activeEffectsEl.closest('.rcm-section');
+        const section = activeEffectsEl.closest('.cf-section');
         if (section) {
             const container = document.createElement('div');
-            container.id = 'rcm-timed-effects-container';
+            container.id = 'cf-timed-effects-container';
             section.insertAdjacentElement('afterend', container);
-            console.log('[TimedFX] Container injected after #rcm-active-effects section');
+            console.log('[TimedFX] Container injected after #cf-active-effects section');
             return true;
         }
         const container = document.createElement('div');
-        container.id = 'rcm-timed-effects-container';
+        container.id = 'cf-timed-effects-container';
         activeEffectsEl.insertAdjacentElement('afterend', container);
         return true;
     }
     
     // Strategy 2: Find by section header text
     let insertAfter = null;
-    document.querySelectorAll('.rcm-section-header').forEach(header => {
+    document.querySelectorAll('.cf-section-header').forEach(header => {
         const text = header.textContent?.toLowerCase() || '';
         if (text.includes('active conditions')) {
-            insertAfter = header.closest('.rcm-section') || header.parentElement;
+            insertAfter = header.closest('.cf-section') || header.parentElement;
         }
     });
     
     if (insertAfter) {
         const container = document.createElement('div');
-        container.id = 'rcm-timed-effects-container';
+        container.id = 'cf-timed-effects-container';
         insertAfter.insertAdjacentElement('afterend', container);
         return true;
     }
     
     // Strategy 3: Find the medical form
-    const medicalForm = document.querySelector('.rcm-medical-form');
+    const medicalForm = document.querySelector('.cf-medical-form');
     if (medicalForm) {
-        const firstSection = medicalForm.querySelector('.rcm-section');
+        const firstSection = medicalForm.querySelector('.cf-section');
         if (firstSection) {
             const container = document.createElement('div');
-            container.id = 'rcm-timed-effects-container';
+            container.id = 'cf-timed-effects-container';
             firstSection.insertAdjacentElement('afterend', container);
             return true;
         }
@@ -315,7 +315,7 @@ export function injectTimedEffectsContainer() {
     const statusTab = document.querySelector('.ie-tab-content[data-tab-content="status"]');
     if (statusTab) {
         const container = document.createElement('div');
-        container.id = 'rcm-timed-effects-container';
+        container.id = 'cf-timed-effects-container';
         if (statusTab.children.length > 0) {
             statusTab.children[0].insertAdjacentElement('afterend', container);
         } else {

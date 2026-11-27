@@ -24,7 +24,7 @@
 import { getActiveProfileId } from '../setting-profiles.js';
 
 // ── Genre Ledger Voice Imports ──
-import { ledgerVoices as discoElysium } from './disco-elysium.js';
+import { ledgerVoices as tribunal } from './tribunal.js';
 import { ledgerVoices as noirDetective } from './noir-detective.js';
 import { ledgerVoices as romance } from './romance.js';
 import { ledgerVoices as thrillerHorror } from './thriller-horror.js';
@@ -41,7 +41,7 @@ import { ledgerVoices as grimdark } from './grimdark.js';
 // ═══════════════════════════════════════════════════════════════
 
 const REGISTRY = {
-    disco_elysium: discoElysium,
+    tribunal: tribunal,
     noir_detective: noirDetective,
     romance: romance,
     thriller_horror: thrillerHorror,
@@ -60,24 +60,24 @@ const REGISTRY = {
 
 /**
  * Get ledger voices for the currently active genre.
- * Falls back to Disco Elysium if genre has no ledger voices.
+ * Falls back to The Tribunal if genre has no ledger voices.
  * @returns {object} Complete ledger voice data for active genre
  */
 export function getLedgerVoices() {
     const profileId = getActiveProfileId();
-    return REGISTRY[profileId] || REGISTRY.disco_elysium;
+    return REGISTRY[profileId] || REGISTRY.tribunal;
 }
 
 /**
  * Get a specific section of ledger voice data.
  * @param {string} section - 'voices' | 'personas' | 'fortunePersonas' | 'fallbacks' | 'diceResponses' | 'emptyFortunes'
- * @returns {object} The requested section, falling back to DE
+ * @returns {object} The requested section, falling back to The Tribunal
  */
 export function getLedgerVoiceSection(section) {
     const data = getLedgerVoices();
     if (data[section]) return data[section];
-    // Fallback to DE for missing sections
-    return REGISTRY.disco_elysium[section] || {};
+    // Fallback to The Tribunal for missing sections
+    return REGISTRY.tribunal[section] || {};
 }
 
 /**
@@ -87,7 +87,7 @@ export function getLedgerVoiceSection(section) {
  */
 export function getLedgerVoiceIdentity(role) {
     const voices = getLedgerVoiceSection('voices');
-    return voices[role] || REGISTRY.disco_elysium.voices[role];
+    return voices[role] || REGISTRY.tribunal.voices[role];
 }
 
 /**
@@ -97,7 +97,7 @@ export function getLedgerVoiceIdentity(role) {
  */
 export function getLedgerPersona(role) {
     const personas = getLedgerVoiceSection('personas');
-    return personas[role] || REGISTRY.disco_elysium.personas[role];
+    return personas[role] || REGISTRY.tribunal.personas[role];
 }
 
 /**
@@ -107,7 +107,7 @@ export function getLedgerPersona(role) {
  */
 export function getFortunePersona(role) {
     const fortunePersonas = getLedgerVoiceSection('fortunePersonas');
-    return fortunePersonas[role] || REGISTRY.disco_elysium.fortunePersonas[role];
+    return fortunePersonas[role] || REGISTRY.tribunal.fortunePersonas[role];
 }
 
 /**
@@ -119,8 +119,8 @@ export function getFortunePersona(role) {
 export function getLedgerFallbacks(trigger, voice) {
     const fallbacks = getLedgerVoiceSection('fallbacks');
     return fallbacks[trigger]?.[voice] || 
-           REGISTRY.disco_elysium.fallbacks[trigger]?.[voice] || 
-           REGISTRY.disco_elysium.fallbacks.compartmentOpen.damaged;
+           REGISTRY.tribunal.fallbacks[trigger]?.[voice] || 
+           REGISTRY.tribunal.fallbacks.compartmentOpen.damaged;
 }
 
 /**
@@ -131,7 +131,7 @@ export function getLedgerFallbacks(trigger, voice) {
 export function getDiceResponses(rollType) {
     const diceResponses = getLedgerVoiceSection('diceResponses');
     return diceResponses[rollType] || 
-           REGISTRY.disco_elysium.diceResponses[rollType];
+           REGISTRY.tribunal.diceResponses[rollType];
 }
 
 /**
@@ -141,7 +141,7 @@ export function getDiceResponses(rollType) {
  */
 export function getContextualFortunes(voice) {
     const fortunes = getLedgerVoiceSection('contextualFortunes');
-    return fortunes[voice] || REGISTRY.disco_elysium.contextualFortunes[voice];
+    return fortunes[voice] || REGISTRY.tribunal.contextualFortunes[voice];
 }
 
 /**
@@ -150,7 +150,7 @@ export function getContextualFortunes(voice) {
  */
 export function getEmptyFortunes() {
     const data = getLedgerVoices();
-    return data.emptyFortunes || REGISTRY.disco_elysium.emptyFortunes;
+    return data.emptyFortunes || REGISTRY.tribunal.emptyFortunes;
 }
 
 export default {

@@ -132,7 +132,7 @@ export function initSettingsTab() {
     // Populate connection profiles dropdown
     populateConnectionProfiles();
     
-    // Populate setting profile dropdown (DE, Noir, Generic, etc.)
+    // Populate setting profile dropdown (Tribunal, Noir, Generic, etc.)
     populateSettingProfiles();
     
     // Load current settings into UI
@@ -208,8 +208,8 @@ export function populateSettingProfiles() {
         } else {
             // Fallback if no profiles found
             const fallback = document.createElement('option');
-            fallback.value = 'disco_elysium';
-            fallback.textContent = 'Disco Elysium (Default)';
+            fallback.value = 'tribunal';
+            fallback.textContent = 'The Tribunal (Default)';
             select.appendChild(fallback);
             console.warn('[Tribunal] No setting profiles found, using fallback');
         }
@@ -217,8 +217,8 @@ export function populateSettingProfiles() {
         console.error('[Tribunal] Error loading setting profiles:', err);
         // Add fallback option
         const fallback = document.createElement('option');
-        fallback.value = 'disco_elysium';
-        fallback.textContent = 'Disco Elysium (Default)';
+        fallback.value = 'tribunal';
+        fallback.textContent = 'The Tribunal (Default)';
         select.appendChild(fallback);
     }
     
@@ -337,7 +337,7 @@ export function refreshSettingsFromState() {
     if (!settings) return;
     
     // Setting Profile
-    setSelectValue(SETTINGS_IDS.settingProfile, settings.activeProfile || 'disco_elysium');
+    setSelectValue(SETTINGS_IDS.settingProfile, settings.activeProfile || 'tribunal');
     
     // API / Connection settings
     const apiSettings = settings.api || {};
@@ -484,7 +484,7 @@ export function saveAllSettings() {
     
     // FIX: Mutate the existing object instead of creating a new one
     // Setting Profile
-    settings.activeProfile = getInputValue(SETTINGS_IDS.settingProfile, 'disco_elysium');
+    settings.activeProfile = getInputValue(SETTINGS_IDS.settingProfile, 'tribunal');
     
     // Connection settings
     settings.api.connectionProfile = getInputValue(SETTINGS_IDS.connectionProfile, 'current');
@@ -1253,7 +1253,7 @@ function revealCompartment() {
  * Initialize envelope click handler
  */
 function initEnvelopeHandler() {
-    const envelope = document.getElementById('dora-envelope');
+    const envelope = document.getElementById('letter-envelope');
     if (envelope && !envelope.dataset.handlerBound) {
         envelope.addEventListener('click', (e) => {
             // Don't toggle if clicking the draw button
@@ -1447,7 +1447,7 @@ function bindWeatherTestButtons() {
                 updateWeatherStatus('Horror mode (15s)');
             } else if (special === 'pale' && window.tribunalTriggerPale) {
                 window.tribunalTriggerPale();
-                updateWeatherStatus('The Pale active');
+                updateWeatherStatus('The Static active');
             } else if (period && window.tribunalSetWeather) {
                 window.tribunalSetWeather({ period });
                 updateWeatherStatus(`Period: ${period}`);
@@ -1577,7 +1577,7 @@ function bindWeatherDropdowns() {
                 updateWeatherStatus('Horror mode (15s)');
             } else if (value === 'pale' && window.tribunalTriggerPale) {
                 window.tribunalTriggerPale();
-                updateWeatherStatus('The Pale active');
+                updateWeatherStatus('The Static active');
             } else if (value) {
                 updateWeatherStatus(`Special: ${value} (system not ready)`);
             }

@@ -1143,23 +1143,23 @@ const CONDITION_TO_STATUS = {
     // Physical conditions
     wounded:     'finger_on_the_eject_button',
     exhausted:   'waste_land',
-    intoxicated: 'revacholian_courage',
-    drugged:     'pyrholidon',
+    intoxicated: 'liquid_courage',
+    drugged:     'stimulants',
     poisoned:    'finger_on_the_eject_button',  // Treated as wound/damage
     
     // Mental conditions
     terrified:    'caustic_echo',
     enraged:      'law_jaw',
     depressed:    'the_expression',
-    dissociating: 'the_pale',
-    manic:        'tequila_sunset',
+    dissociating: 'the_static',
+    manic:        'the_bender',
     lovestruck:   'homo_sexual_underground'
 };
 
 // Conditions that mean "this category is fine" → clear related statuses
 const CLEAR_CONDITIONS = {
     healthy: ['finger_on_the_eject_button', 'waste_land', 'white_mourning'],
-    calm:    ['caustic_echo', 'law_jaw', 'the_expression', 'the_pale', 'tequila_sunset']
+    calm:    ['caustic_echo', 'law_jaw', 'the_expression', 'the_static', 'the_bender']
 };
 
 /**
@@ -1317,12 +1317,12 @@ function inferInventoryType(name) {
     const lower = name.toLowerCase();
     
     if (/gun|pistol|knife|weapon|blade/.test(lower)) return 'weapon';
-    if (/cigarette|cig|astra|smoke/.test(lower)) return 'cigarette';
+    if (/cigarette|cig|smoke/.test(lower)) return 'cigarette';
     if (/beer|wine|whiskey|vodka|alcohol|booze/.test(lower)) return 'alcohol';
-    if (/pill|drug|speed|pyrholidon/.test(lower)) return 'drug';
+    if (/pill|drug|speed|stimulants/.test(lower)) return 'drug';
     if (/lighter|zippo|match/.test(lower)) return 'lighter';
     if (/note|letter|document|photo|id|badge/.test(lower)) return 'document';
-    if (/money|coin|cash|réal|real/.test(lower)) return 'money';
+    if (/money|coin|cash|real/.test(lower)) return 'money';
     if (/key/.test(lower)) return 'key';
     if (/food|sandwich|snack/.test(lower)) return 'food';
     if (/medicine|bandage|medkit/.test(lower)) return 'medicine';

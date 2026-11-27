@@ -1,6 +1,6 @@
 /**
  * The Tribunal - PÉRIPHÉRIQUE Newspaper Component
- * Full newspaper display matching Disco Elysium's aesthetic
+ * Full newspaper display in a weathered broadsheet aesthetic
  * 
  * @version 1.3.0
  * CHANGES v1.3.0:
@@ -46,13 +46,13 @@ async function ensureSkillName() {
 }
 
 /**
- * Get the current genre ID (e.g. 'disco_elysium', 'cyberpunk', 'romance')
+ * Get the current genre ID (e.g. 'tribunal', 'cyberpunk', 'romance')
  */
 function getActiveGenre() {
     if (_getActiveProfileId) {
         try { return _getActiveProfileId(); } catch { /* fall through */ }
     }
-    return 'disco_elysium';
+    return 'tribunal';
 }
 
 // ═══════════════════════════════════════════════════════════════
@@ -61,12 +61,12 @@ function getActiveGenre() {
 //
 // Each genre gets a unique persona, tone, and set of rules that
 // flavor the AI-generated weather quips. The "persona" replaces
-// the default DE-flavored system text, while "rules" override
+// the default Tribunal-flavored system text, while "rules" override
 // the default critical rules.
 // ═══════════════════════════════════════════════════════════════
 
 const GENRE_SHIVERS_TONES = {
-    disco_elysium: {
+    tribunal: {
         persona: (name) => `You are ${name.toUpperCase()} — the psychic voice of the environment itself. You feel every raindrop on every rooftop, every crack in every wall, every footstep on every street. You speak in short, evocative, melancholic prose. You are the SETTING made conscious.`,
         rules: [
             `ABSORB the scene context below. If the setting is an underground snow town full of monsters, you are THAT place — not a generic city.`,
@@ -319,7 +319,7 @@ function getFallbackSeed(weather) {
 }
 
 // ═══════════════════════════════════════════════════════════════
-// HTML TEMPLATE - Disco Elysium PÉRIPHÉRIQUE Style
+// HTML TEMPLATE - PÉRIPHÉRIQUE Style
 // ═══════════════════════════════════════════════════════════════
 
 export const NEWSPAPER_STRIP_HTML = `
@@ -343,7 +343,7 @@ export const NEWSPAPER_STRIP_HTML = `
         
         <!-- Publication Info -->
         <div class="peripherique-pub-info">
-            <div>The Jamrock</div>
+            <div>The Evening</div>
             <div>News Company</div>
         </div>
     </div>
@@ -351,7 +351,7 @@ export const NEWSPAPER_STRIP_HTML = `
     <!-- Date Line -->
     <div class="peripherique-dateline">
         <span class="issue-number">No. <span id="newspaper-issue">3847</span></span>
-        <span class="dateline-location">REVACHOL, <span id="newspaper-date">JANUARY 28, '51</span></span>
+        <span class="dateline-location">THE CITY, <span id="newspaper-date">JANUARY 28</span></span>
         <span class="paper-price">◉ 1.5</span>
     </div>
     
@@ -377,7 +377,7 @@ export const NEWSPAPER_STRIP_HTML = `
 
 export const NEWSPAPER_STRIP_CSS = `
 /* ═══════════════════════════════════════════════════════════════
-   PÉRIPHÉRIQUE NEWSPAPER - Disco Elysium Style
+   PÉRIPHÉRIQUE NEWSPAPER - Broadsheet Style
    BULLETPROOF VERSION - #id scoped for maximum specificity
    Overrides any parent container styling
    ═══════════════════════════════════════════════════════════════ */
@@ -936,7 +936,7 @@ function getSceneContext() {
 
 /**
  * Build a genre-aware atmospheric prompt based on weather, period, location, and scene context.
- * The voice adapts to the active genre: DE is melancholic, Romance is cinematic warmth,
+ * The voice adapts to the active genre: The Tribunal is melancholic, Romance is cinematic warmth,
  * Horror makes sunshine feel wrong, Post-Apocalyptic is sardonic wasteland narration, etc.
  * 
  * Also requests an "investigation seed" — a subtle environmental detail
@@ -1142,7 +1142,7 @@ export function updateNewspaperStrip(data) {
         const dayOfWeek = data.dayOfWeek || now.toLocaleDateString('en-US', { weekday: 'long' }).toUpperCase();
         const day = data.day || now.getDate();
         const month = now.toLocaleDateString('en-US', { month: 'long' }).toUpperCase();
-        dateEl.textContent = `${month} ${day}, '51`;
+        dateEl.textContent = `${month} ${day}`;
     }
     
     // Update weather icon (only if weather data present)

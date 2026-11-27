@@ -22,7 +22,7 @@ import { STATUS_EFFECTS } from '../data/statuses.js';
 
 /**
  * Status categories that CAN be auto-detected from narrative text.
- * Copotypes are excluded — those are player identity choices, not conditions.
+ * Archetypes are excluded — those are player identity choices, not conditions.
  */
 const DETECTABLE_CATEGORIES = ['physical', 'mental'];
 
@@ -46,7 +46,7 @@ const REQUIRES_YOU_CONTEXT = new Set([
     'law_jaw',                      // "angry" / "furious" can be NPCs
     'the_expression',               // "sad" / "crying" can be NPCs
     'homo_sexual_underground',      // "desire" / "attraction" can be about NPCs
-    'tequila_sunset',               // "manic" / "hyper" can be NPCs
+    'the_bender',               // "manic" / "hyper" can be NPCs
 ]);
 
 /**
@@ -56,7 +56,7 @@ const REQUIRES_YOU_CONTEXT = new Set([
 const STICKY_STATUSES = new Set([
     'finger_on_the_eject_button',   // Wounds don't vanish between messages
     'white_mourning',               // Dying doesn't stop on its own
-    'the_pale',                     // Unconsciousness persists
+    'the_static',                     // Unconsciousness persists
     'volumetric_shit_compressor',   // Hangovers last
 ]);
 
@@ -79,7 +79,7 @@ const EXTENDED_KEYWORDS = {
         'limping', 'clutching your', 'doubled over', 'ribs crack',
         'teeth knocked', 'nose broken', 'jaw shattered'
     ],
-    the_pale: [
+    the_static: [
         'losing consciousness', 'everything goes dark', 'world fades',
         'slipping away', 'blacks out', 'blacked out', 'passed out',
         'falls unconscious', 'knocked out', 'knocked unconscious',
@@ -111,12 +111,12 @@ const EXTENDED_KEYWORDS = {
         'can\'t hold it', 'breaking down', 'heart aches', 'hollow',
         'empty inside', 'weight of loss', 'they\'re gone', 'never coming back'
     ],
-    revacholian_courage: [
+    liquid_courage: [
         'world spins', 'slurred', 'stumble', 'hiccup', 'room tilts',
         'double vision', 'liquid courage', 'another drink', 'one more drink',
         'warm buzz', 'pleasantly numb'
     ],
-    tequila_sunset: [
+    the_bender: [
         'can\'t sit still', 'talking fast', 'everything is possible',
         'invincible', 'unstoppable', 'electric', 'vibrating with energy',
         'million ideas', 'best idea ever', 'never felt better',
@@ -144,7 +144,7 @@ const CLEARANCE_KEYWORDS = {
         'slept well', 'good night', 'feel rested', 'alert',
         'second wind', 'vigor returns'
     ],
-    the_pale: [
+    the_static: [
         'reality returns', 'snap out of', 'come back to',
         'regain consciousness', 'wake up', 'eyes open',
         'world solidifies', 'grounded again', 'you\'re back'
@@ -212,7 +212,7 @@ export function detectStatusesFromMessage(messageText) {
     
     // ── Score each detectable status ──
     for (const [statusId, statusData] of Object.entries(STATUS_EFFECTS)) {
-        // Skip copotypes and non-detectable categories
+        // Skip archetypes and non-detectable categories
         if (!DETECTABLE_CATEGORIES.includes(statusData.category)) continue;
         
         const allKeywords = [

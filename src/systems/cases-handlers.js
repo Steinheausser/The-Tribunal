@@ -1,8 +1,8 @@
 /**
  * The Tribunal - Cases Handlers
- * UI logic for the DE-style journal/task list
+ * UI logic for the journal-style task list
  * 
- * Layout mirrors Disco Elysium:
+ * Layout mirrors a detective's journal:
  * - Left side: Task list grouped by day
  * - Right side (or expanded): Task details
  * 
@@ -134,7 +134,7 @@ function renderTaskItem(caseObj, casesData) {
     // Timed icon for tasks with deadlines
     const timedIcon = isTimed ? '<span class="case-timed-icon">⏱</span>' : '';
     
-    // Main task marker (like DE's clock icon for important tasks)
+    // Main task marker (clock icon for important tasks)
     const mainMarker = caseObj.priority === 'main' ? '<span class="case-main-marker">◉</span>' : '';
     
     // Theme dot — subtle colored indicator
@@ -218,7 +218,7 @@ async function renderCaseDetail(caseId) {
         completionHtml = `<div class="case-detail-completed">${statusWord} — ${completedTime}</div>`;
     }
     
-    // Render hints/leads (orange bullets in DE)
+    // Render hints/leads (orange bullets)
     let hintsHtml = '';
     if (caseObj.hints && caseObj.hints.length > 0) {
         hintsHtml = `

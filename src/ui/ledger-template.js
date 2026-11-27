@@ -82,7 +82,7 @@ export const LEDGER_TAB_HTML = `
                 
                 <!-- Publication Info -->
                 <div class="peripherique-pub-info">
-                    <div>The Jamrock</div>
+                    <div>The Evening</div>
                     <div>News Company</div>
                 </div>
             </div>
@@ -90,7 +90,7 @@ export const LEDGER_TAB_HTML = `
             <!-- Date Line -->
             <div class="peripherique-dateline">
                 <span class="issue-number">No. <span id="newspaper-issue">3847</span></span>
-                <span class="dateline-location">REVACHOL, <span id="newspaper-date">JANUARY 28, '51</span></span>
+                <span class="dateline-location">THE CITY, <span id="newspaper-date">JANUARY 28</span></span>
                 <span class="paper-price">◉ 1.5</span>
             </div>
             
@@ -123,7 +123,7 @@ export const LEDGER_TAB_HTML = `
                 <rect x="0" y="80" width="400" height="200" fill="#d4cbb8"/>
                 
                 <!-- District label -->
-                <text x="320" y="120" font-family="Arial, sans-serif" font-size="12" letter-spacing="2" fill="#7a7060">MARTINAISE</text>
+                <text x="320" y="120" font-family="Arial, sans-serif" font-size="12" letter-spacing="2" fill="#7a7060">OLD DISTRICT</text>
                 
                 <!-- Roads -->
                 <line x1="0" y1="140" x2="400" y2="140" stroke="#9a9080" stroke-width="8"/>
@@ -135,7 +135,7 @@ export const LEDGER_TAB_HTML = `
                 <text x="175" y="105" font-family="Arial, sans-serif" font-size="10" fill="#5a5347">Crime Scene</text>
                 
                 <circle cx="150" cy="160" r="10" class="map-marker map-marker-primary"/>
-                <text x="95" y="185" font-family="Arial, sans-serif" font-size="10" fill="#5a5347">Whirling</text>
+                <text x="95" y="185" font-family="Arial, sans-serif" font-size="10" fill="#5a5347">The Bar</text>
                 
                 <circle cx="250" cy="190" r="6" class="map-marker map-marker-secondary"/>
                 <text x="225" y="220" font-family="Arial, sans-serif" font-size="10" fill="#5a5347">Bookstore</text>
@@ -206,12 +206,12 @@ export const LEDGER_TAB_HTML = `
                     <div class="gum-wrapper"></div>
                 </div>
                 
-                <!-- Whirling-in-Rags Matchbook - Middle -->
+                <!-- Bar Matchbook - Middle -->
                 <div class="compartment-matchbook">
                     <div class="matchbook">
                         <div class="matchbook-text">
-                            WHIRLING<br>IN RAGS
-                            <div class="matchbook-subtext">MARTINAISE</div>
+                            LAST CALL<br>LOUNGE
+                            <div class="matchbook-subtext">OPEN LATE</div>
                         </div>
                     </div>
                 </div>
@@ -224,7 +224,7 @@ export const LEDGER_TAB_HTML = `
                     </div>
                 </div>
                 
-                <!-- Loose réal coins -->
+                <!-- Loose coins -->
                 <div class="compartment-coins">
                     <div class="coin"></div>
                     <div class="coin"></div>
@@ -238,9 +238,9 @@ export const LEDGER_TAB_HTML = `
                 
             </div>
             
-            <!-- DORA'S LETTER - Bottom, tap to open -->
+            <!-- THE LETTER - Bottom, tap to open -->
             <div class="compartment-letter">
-                <div class="dora-envelope" id="dora-envelope">
+                <div class="letter-envelope" id="letter-envelope">
                     <div class="envelope-flap">
                         <div class="wax-seal"></div>
                     </div>
@@ -380,7 +380,7 @@ export function updateFortune(text, source = 'The Damaged Ledger') {
  * Toggle envelope open/closed (legacy - use ledger-voices.js instead)
  */
 export function toggleEnvelope() {
-    const envelope = document.getElementById('dora-envelope');
+    const envelope = document.getElementById('letter-envelope');
     if (envelope) {
         envelope.classList.toggle('envelope-open');
     }

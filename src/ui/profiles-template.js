@@ -1,6 +1,6 @@
 /**
  * The Tribunal - Wallet Profiles Template
- * Leather wallet with flipping RCM ID card, persona slots, and money pocket
+ * Leather wallet with flipping ID card, persona slots, and money pocket
  * 
  * @version 1.1.0 - Genre-adapted labels: stat abbreviations, build editor names,
  *                   card org line, archetype label, genre selector on card back
@@ -16,35 +16,35 @@ import {
 import { getSettings } from '../core/state.js';
 
 // ═══════════════════════════════════════════════════════════════
-// COPOTYPE DISPLAY NAMES (Profile-Aware)
+// ARCHETYPE DISPLAY NAMES (Profile-Aware)
 // ═══════════════════════════════════════════════════════════════
 
-// Simple/generic names (default for all non-DE profiles)
-const COPOTYPE_SIMPLE_NAMES = {
-    'apocalypse_cop': 'Nihilist',
-    'sorry_cop': 'Apologetic',
-    'boring_cop': 'Professional',
-    'honour_cop': 'Honourable',
-    'art_cop': 'Artistic',
-    'hobocop': 'Vagrant',
-    'superstar_cop': 'Showoff',
-    'dick_mullen': 'Detective',
+// Simple/generic names (default for all non-Tribunal profiles)
+const ARCHETYPE_SIMPLE_NAMES = {
+    'doomsayer': 'Nihilist',
+    'apologist': 'Apologetic',
+    'functionary': 'Professional',
+    'paragon': 'Honourable',
+    'aesthete': 'Artistic',
+    'drifter': 'Vagrant',
+    'superstar': 'Showoff',
+    'hardboiled': 'Detective',
     'human_can_opener': 'Charming',
-    'innocence': 'Innocent'
+    'visionary': 'Innocent'
 };
 
-// DE-specific names (only when Disco Elysium profile active)
-const COPOTYPE_DE_NAMES = {
-    'apocalypse_cop': 'Apocalypse Cop',
-    'sorry_cop': 'Sorry Cop',
-    'boring_cop': 'Boring Cop',
-    'honour_cop': 'Honour Cop',
-    'art_cop': 'Art Cop',
-    'hobocop': 'Hobocop',
-    'superstar_cop': 'Superstar Cop',
-    'dick_mullen': 'Dick Mullen',
+// Tribunal-specific names (only when Tribunal profile active)
+const ARCHETYPE_DE_NAMES = {
+    'doomsayer': 'The Doomsayer',
+    'apologist': 'The Apologist',
+    'functionary': 'The Functionary',
+    'paragon': 'The Paragon',
+    'aesthete': 'The Aesthete',
+    'drifter': 'The Drifter',
+    'superstar': 'The Superstar',
+    'hardboiled': 'The Hardboiled',
     'human_can_opener': 'Human Can-Opener',
-    'innocence': 'Innocence'
+    'visionary': 'The Visionary'
 };
 
 // ═══════════════════════════════════════════════════════════════
@@ -58,7 +58,7 @@ const COPOTYPE_DE_NAMES = {
 function getCategoryAbbrev(categoryId) {
     const name = getCategoryName(categoryId, null);
     if (!name) {
-        // Fallback to DE defaults
+        // Fallback to base defaults
         const defaults = { intellect: 'INT', psyche: 'PSY', physique: 'PHY', motorics: 'MOT' };
         return defaults[categoryId] || categoryId.slice(0, 3).toUpperCase();
     }
@@ -83,8 +83,8 @@ function getCardOrgLine() {
     const profile = getActiveProfile();
     const id = getActiveProfileId();
     
-    if (id === 'disco_elysium') {
-        return 'RCM • Revachol Citizens Militia';
+    if (id === 'tribunal') {
+        return 'The Tribunal';
     }
     
     // Use profile name as a subtle org header for other genres
@@ -141,12 +141,12 @@ export const PROFILES_TAB_HTML = `
                             <!-- Holographic Shield -->
                             <div class="hologram-shield">
                                 <div class="hologram-shield-inner">
-                                    <span class="hologram-text">RCM</span>
-                                    <span class="hologram-year">'51</span>
+                                    <span class="hologram-text">ID</span>
+                                    <span class="hologram-year">&#8734;</span>
                                 </div>
                             </div>
                             
-                            <div class="card-org" id="tribunal-card-org">RCM • Revachol Citizens Militia</div>
+                            <div class="card-org" id="tribunal-card-org">The Tribunal</div>
                             
                             <div class="card-header">
                                 <div class="card-photo">
@@ -171,8 +171,8 @@ export const PROFILES_TAB_HTML = `
                                             <div class="card-detail-value" id="tribunal-badge-num">LTN-????</div>
                                         </div>
                                         <div class="card-detail">
-                                            <div class="card-detail-label">Precinct</div>
-                                            <div class="card-detail-value" id="tribunal-precinct">41st</div>
+                                            <div class="card-detail-label">District</div>
+                                            <div class="card-detail-value" id="tribunal-precinct">—</div>
                                         </div>
                                     </div>
                                 </div>
@@ -197,9 +197,9 @@ export const PROFILES_TAB_HTML = `
                                 </div>
                             </div>
                             
-                            <div class="card-copotype">
-                                <div class="copotype-label" id="tribunal-archetype-label">Copotype</div>
-                                <div class="copotype-value" id="tribunal-copotype">Unknown</div>
+                            <div class="card-archetype">
+                                <div class="archetype-label" id="tribunal-archetype-label">Archetype</div>
+                                <div class="archetype-value" id="tribunal-archetype">Unknown</div>
                             </div>
                             
                             <div class="tap-hint">tap card to edit ↻</div>
@@ -424,35 +424,35 @@ export function generateBadgeNumber(personaId) {
 }
 
 /**
- * Get copotype display name from ID or scores
- * @param {string|object|null} copotype - Either a copotype ID string or score object
- * @param {boolean} useDE - Whether to use DE-specific names (default: false)
+ * Get archetype display name from ID or scores
+ * @param {string|object|null} archetype - Either a archetype ID string or score object
+ * @param {boolean} useDE - Whether to use Tribunal-specific names (default: false)
  * @returns {string} Display name
  */
-export function getCopotypeDisplayName(copotype, useDE = false) {
+export function getArchetypeDisplayName(archetype, useDE = false) {
     // If null/undefined
-    if (!copotype) return 'Unknown';
+    if (!archetype) return 'Unknown';
     
-    const nameMap = useDE ? COPOTYPE_DE_NAMES : COPOTYPE_SIMPLE_NAMES;
+    const nameMap = useDE ? ARCHETYPE_DE_NAMES : ARCHETYPE_SIMPLE_NAMES;
     
-    // If it's a direct ID string (from vitals.copotype)
-    if (typeof copotype === 'string') {
-        return nameMap[copotype] || COPOTYPE_SIMPLE_NAMES[copotype] || formatCopotypeId(copotype);
+    // If it's a direct ID string (from vitals.archetype)
+    if (typeof archetype === 'string') {
+        return nameMap[archetype] || ARCHETYPE_SIMPLE_NAMES[archetype] || formatArchetypeId(archetype);
     }
     
     // If it's a scores object (legacy/fallback)
-    if (typeof copotype === 'object') {
-        return determineCopotypeFromScores(copotype, useDE);
+    if (typeof archetype === 'object') {
+        return determineArchetypeFromScores(archetype, useDE);
     }
     
     return 'Unknown';
 }
 
 /**
- * Format a copotype ID as display name (fallback)
+ * Format a archetype ID as display name (fallback)
  * e.g., 'human_can_opener' -> 'Human Can-Opener'
  */
-function formatCopotypeId(id) {
+function formatArchetypeId(id) {
     if (!id) return 'Unknown';
     return id
         .split('_')
@@ -462,10 +462,10 @@ function formatCopotypeId(id) {
 }
 
 /**
- * Determine copotype from scores (legacy)
- * @deprecated Use direct copotype ID instead
+ * Determine archetype from scores (legacy)
+ * @deprecated Use direct archetype ID instead
  */
-function determineCopotypeFromScores(scores, useDE = false) {
+function determineArchetypeFromScores(scores, useDE = false) {
     if (!scores) return 'Unknown';
     
     const { superstar = 0, sorry = 0, hobo = 0, apocalypse = 0 } = scores;
@@ -473,12 +473,12 @@ function determineCopotypeFromScores(scores, useDE = false) {
     
     if (max === 0) return 'Unknown';
     
-    const nameMap = useDE ? COPOTYPE_DE_NAMES : COPOTYPE_SIMPLE_NAMES;
+    const nameMap = useDE ? ARCHETYPE_DE_NAMES : ARCHETYPE_SIMPLE_NAMES;
     
-    if (superstar === max) return nameMap['superstar_cop'];
-    if (sorry === max) return nameMap['sorry_cop'];
-    if (hobo === max) return nameMap['hobocop'];
-    if (apocalypse === max) return nameMap['apocalypse_cop'];
+    if (superstar === max) return nameMap['superstar'];
+    if (sorry === max) return nameMap['apologist'];
+    if (hobo === max) return nameMap['drifter'];
+    if (apocalypse === max) return nameMap['doomsayer'];
     
     return 'Unknown';
 }
@@ -579,12 +579,12 @@ export function updateCardDisplay(persona) {
     const pointsEl = document.getElementById('tribunal-build-points');
     if (pointsEl) pointsEl.textContent = total;
     
-    // Copotype - now handles both ID string (from vitals) and score object (legacy)
-    const copotypeEl = document.getElementById('tribunal-copotype');
-    if (copotypeEl) {
-        // Prefer direct copotype ID, fall back to scores-based
-        const displayName = getCopotypeDisplayName(persona.copotype || persona.copotypes);
-        copotypeEl.textContent = displayName;
+    // Archetype - now handles both ID string (from vitals) and score object (legacy)
+    const archetypeEl = document.getElementById('tribunal-archetype');
+    if (archetypeEl) {
+        // Prefer direct archetype ID, fall back to scores-based
+        const displayName = getArchetypeDisplayName(persona.archetype || persona.archetypes);
+        archetypeEl.textContent = displayName;
     }
     
     // POV and context (back of card)
@@ -684,25 +684,25 @@ export function updateGenreSelector() {
 
 /**
  * Update MEF form labels based on active profile
- * Swaps copotype names and status effect names between DE and generic
- * @param {boolean} useDE - Whether to use Disco Elysium-specific names
+ * Swaps archetype names and status effect names between Tribunal and generic
+ * @param {boolean} useDE - Whether to use Tribunal flavor names
  */
 export function updateMEFLabelsForProfile(useDE = false) {
-    // Update copotype labels
-    const copotypes = document.querySelectorAll('.rcm-copotype-item[data-label-off][data-label-on]');
-    copotypes.forEach(item => {
-        const label = item.querySelector('.rcm-copotype-label');
+    // Update archetype labels
+    const archetypes = document.querySelectorAll('.cf-archetype-item[data-label-off][data-label-on]');
+    archetypes.forEach(item => {
+        const label = item.querySelector('.cf-archetype-label');
         if (label) {
             label.textContent = useDE ? item.dataset.labelOn : item.dataset.labelOff;
         }
     });
     
-    // Update status effect labels (when unchecked, show simple; when checked, show DE or simple)
-    const statuses = document.querySelectorAll('.rcm-checkbox[data-label-off][data-label-on]');
+    // Update status effect labels (when unchecked, show simple; when checked, show flavor or simple)
+    const statuses = document.querySelectorAll('.cf-checkbox[data-label-off][data-label-on]');
     statuses.forEach(item => {
-        const label = item.querySelector('.rcm-checkbox-label');
+        const label = item.querySelector('.cf-checkbox-label');
         if (!label) return;
-        const isActive = item.classList.contains('rcm-checkbox-checked');
+        const isActive = item.classList.contains('cf-checkbox-checked');
         if (useDE && isActive) {
             label.textContent = item.dataset.labelOn;
         } else {

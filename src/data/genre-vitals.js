@@ -36,7 +36,7 @@ export const DEFAULT_VITALS = {
 export const GENRE_VITALS = {
 
     // ─────────────────────────────────────────────────────────
-    'disco_elysium': {
+    'tribunal': {
         healthLabel: 'HEALTH',
         moraleLabel: 'MORALE',
         healthIcon: 'fa-heart',
@@ -44,15 +44,15 @@ export const GENRE_VITALS = {
         crtColor: '#ffb000',           // Amber — classic CRT
         moraleDamageKeywords: [
             'failed.*check', 'white.*check', 'your.*pathetic',
-            'disgrace.*uniform', 'lost.*badge', 'no.*authority',
+            'disgrace', 'no.*authority',
             'they.*laugh.*at.*you', 'you.*are.*nothing',
             'bottle.*empty', 'relapse', 'the.*expression'
         ],
         moraleHealKeywords: [
             'passed.*check', 'successful.*check',
-            'disco.*inferno', 'hardcore', 'the.*expression.*cracks',
-            'badge.*shines', 'kim.*nods', 'kim.*approves',
-            'you.*are.*the.*law', 'the.*phasmid'
+            'hardcore', 'the.*expression.*cracks',
+            'partner.*nods', 'partner.*approves',
+            'you.*are.*the.*law'
         ]
     },
 

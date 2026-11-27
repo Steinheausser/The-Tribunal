@@ -1,6 +1,6 @@
 /**
  * The Tribunal - Secret Compartment Interior
- * Dice Set Sirens, Gum Wrapper, Dora's Letter
+ * Dice Set Sirens, Gum Wrapper, The Letter
  * 
  * ADDITIVE - Import AFTER ledger.css
  * v1.1.0 - Fixed envelope 3D perspective for proper flap animation
@@ -57,7 +57,7 @@
     overflow-y: auto !important;
     overflow-x: hidden !important;
     margin-left: -12px !important;
-    margin-right: 10px !important; /* Gap from FELD DEVICE */
+    margin-right: 10px !important; /* Gap from VOX DEVICE */
     padding-left: 45px !important; /* Room for hole punches */
     padding-right: 16px !important;
     padding-top: 20px !important;
@@ -246,7 +246,7 @@
     width: 44px;
     height: 58px;
     position: relative;
-    /* Matchbook cover - dark teal like Whirling */
+    /* Matchbook cover - dark teal like an old bar sign */
     background: linear-gradient(180deg, #1a4a4a 0%, #0d3535 100%);
     border-radius: 2px 2px 0 0;
     box-shadow: 0 3px 8px rgba(0, 0, 0, 0.5);
@@ -407,7 +407,7 @@
 }
 
 /* ═══════════════════════════════════════════════════════════════
-   DORA'S LETTER - Vertical envelope, opens from top
+   THE LETTER - Vertical envelope, opens from top
    FIXED: Added perspective for 3D flap rotation
    ═══════════════════════════════════════════════════════════════ */
 
@@ -420,7 +420,7 @@
 }
 
 /* Vertical envelope container */
-.dora-envelope {
+.letter-envelope {
     width: 200px;
     height: 140px;
     position: relative;
@@ -429,7 +429,7 @@
     transform: rotate(-2deg);
 }
 
-.dora-envelope:hover {
+.letter-envelope:hover {
     transform: rotate(-2deg) scale(1.02);
 }
 
@@ -544,18 +544,18 @@
    Mobile-friendly: no 3D transforms (clip-path breaks rotateX)
    ═══════════════════════════════════════════════════════════════ */
 
-.dora-envelope.envelope-open .envelope-flap {
+.letter-envelope.envelope-open .envelope-flap {
     /* Slide up and fade out instead of 3D rotate */
     transform: translateY(-40px) scaleY(0.5);
     opacity: 0;
 }
 
-.dora-envelope.envelope-open .wax-seal {
+.letter-envelope.envelope-open .wax-seal {
     opacity: 0;
     transform: translateX(-50%) translateY(-30px) scale(0.5);
 }
 
-.dora-envelope.envelope-open .letter-paper {
+.letter-envelope.envelope-open .letter-paper {
     opacity: 1;
     transform: translateY(-60px);
     z-index: 5;
@@ -621,11 +621,11 @@
    ═══════════════════════════════════════════════════════════════ */
 
 /* Pending fortune - envelope glows/pulses as hint */
-.dora-envelope.fortune-pending {
+.letter-envelope.fortune-pending {
     animation: fortune-pulse 2s ease-in-out infinite;
 }
 
-.dora-envelope.fortune-pending::after {
+.letter-envelope.fortune-pending::after {
     content: '?';
     position: absolute;
     top: -8px;
@@ -663,7 +663,7 @@
 }
 
 /* Fate sealed - dramatic flash effect */
-.dora-envelope.fate-sealed {
+.letter-envelope.fate-sealed {
     animation: fate-flash 0.5s ease-out forwards;
 }
 
@@ -683,7 +683,7 @@
 }
 
 /* Extra: Wax seal breaks on open when fate seals */
-.dora-envelope.fate-sealed .wax-seal {
+.letter-envelope.fate-sealed .wax-seal {
     animation: seal-crack 0.4s ease-out forwards;
 }
 

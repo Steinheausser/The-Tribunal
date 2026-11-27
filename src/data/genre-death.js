@@ -17,11 +17,11 @@
 
 export const GENRE_DEATH_THEMES = {
 
-    'disco_elysium': {
+    'tribunal': {
         masthead: 'PÉRIPHÉRIQUE',
         dismissMessage: 'You pull yourself back from the edge. Somehow.',
         closeCallFlavor: 'Not today.',
-        articlePersonality: `Write like a bleak Revachol newspaper — dry, matter-of-fact, 
+        articlePersonality: `Write like a bleak city newspaper — dry, matter-of-fact, 
 with a hint of dark humor. Reference "the district" or "this part of town."`,
         healthHeadlines: {
             cardiac: ["THE HEART GIVES OUT", "A FINAL, FATAL BEAT", "WHEN THE BODY BETRAYS"],

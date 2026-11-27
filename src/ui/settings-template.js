@@ -13,115 +13,115 @@
 
 export const SETTINGS_TAB_HTML = `
 <div class="ie-tab-content settings-page" data-tab-content="settings">
-    <div class="rcm-config-form">
+    <div class="cf-config-form">
         <!-- Header -->
-        <div class="rcm-form-header">
-            <div class="rcm-form-title">R.C.M. EQUIPMENT REQUISITION<br>CONFIGURATION FORM</div>
+        <div class="cf-form-header">
+            <div class="cf-form-title">EQUIPMENT REQUISITION<br>CONFIGURATION FORM</div>
         </div>
         
         <!-- Section I: Setting Profile -->
-        <div class="rcm-section">
-            <div class="rcm-section-header">I. SETTING PROFILE</div>
-            <div class="rcm-section-content">
-                <div class="rcm-field-row">
-                    <label class="rcm-field-label">GENRE:</label>
-                    <select id="cfg-setting-profile" class="rcm-select">
-                        <option value="disco_elysium">Disco Elysium</option>
+        <div class="cf-section">
+            <div class="cf-section-header">I. SETTING PROFILE</div>
+            <div class="cf-section-content">
+                <div class="cf-field-row">
+                    <label class="cf-field-label">GENRE:</label>
+                    <select id="cfg-setting-profile" class="cf-select">
+                        <option value="tribunal">The Tribunal</option>
                     </select>
                 </div>
-                <div class="rcm-field-note">
+                <div class="cf-field-note">
                     <em id="cfg-setting-profile-desc">Controls voice personalities, prompt flavor, and world defaults</em>
                 </div>
             </div>
         </div>
         
         <!-- Section II: Connection -->
-        <div class="rcm-section">
-            <div class="rcm-section-header">II. CONNECTION PROFILE</div>
-            <div class="rcm-section-content">
-                <div class="rcm-field-row">
-                    <label class="rcm-field-label">PROFILE:</label>
-                    <select id="cfg-connection-profile" class="rcm-select">
+        <div class="cf-section">
+            <div class="cf-section-header">II. CONNECTION PROFILE</div>
+            <div class="cf-section-content">
+                <div class="cf-field-row">
+                    <label class="cf-field-label">PROFILE:</label>
+                    <select id="cfg-connection-profile" class="cf-select">
                         <option value="current">Current Chat Connection</option>
                         <option value="default">SillyTavern Default</option>
                     </select>
                 </div>
                 
-                <div class="rcm-field-row">
-                    <label class="rcm-field-label">API BUDGET:</label>
-                    <select id="cfg-api-budget" class="rcm-select">
+                <div class="cf-field-row">
+                    <label class="cf-field-label">API BUDGET:</label>
+                    <select id="cfg-api-budget" class="cf-select">
                         <option value="voices_only">Voices Only (1 call/msg)</option>
                         <option value="voices_tracking">Voices + Tracking (2 calls/msg)</option>
                         <option value="full" selected>Full Suite (3-4 calls/msg)</option>
                     </select>
                 </div>
-                <div class="rcm-field-note">
+                <div class="cf-field-note">
                     <em>Controls API requests per message. Free-tier users: pick Voices Only to conserve daily limits.</em>
                 </div>
                 
-                <div class="rcm-field-grid">
-                    <div class="rcm-field-item">
-                        <label class="rcm-field-label">TEMPERATURE:</label>
-                        <input type="number" id="cfg-temperature" class="rcm-input" 
+                <div class="cf-field-grid">
+                    <div class="cf-field-item">
+                        <label class="cf-field-label">TEMPERATURE:</label>
+                        <input type="number" id="cfg-temperature" class="cf-input" 
                                value="0.8" min="0" max="2" step="0.1">
                     </div>
-                    <div class="rcm-field-item">
-                        <label class="rcm-field-label">MAX TOKENS:</label>
-                        <input type="number" id="cfg-max-tokens" class="rcm-input" 
+                    <div class="cf-field-item">
+                        <label class="cf-field-label">MAX TOKENS:</label>
+                        <input type="number" id="cfg-max-tokens" class="cf-input" 
                                value="600" min="100" max="2000" step="50">
                     </div>
                 </div>
                 
-                <button id="cfg-test-connection" class="rcm-btn rcm-btn-dashed">
+                <button id="cfg-test-connection" class="cf-btn cf-btn-dashed">
                     ⚡ TEST CONNECTION
                 </button>
             </div>
         </div>
         
         <!-- Section III: Voice Behavior -->
-        <div class="rcm-section">
-            <div class="rcm-section-header">III. VOICE BEHAVIOR</div>
-            <div class="rcm-section-content">
-                <div class="rcm-field-grid">
-                    <div class="rcm-field-item">
-                        <label class="rcm-field-label">MIN VOICES:</label>
-                        <input type="number" id="cfg-min-voices" class="rcm-input" 
+        <div class="cf-section">
+            <div class="cf-section-header">III. VOICE BEHAVIOR</div>
+            <div class="cf-section-content">
+                <div class="cf-field-grid">
+                    <div class="cf-field-item">
+                        <label class="cf-field-label">MIN VOICES:</label>
+                        <input type="number" id="cfg-min-voices" class="cf-input" 
                                value="3" min="1" max="10">
                     </div>
-                    <div class="rcm-field-item">
-                        <label class="rcm-field-label">MAX VOICES:</label>
-                        <input type="number" id="cfg-max-voices" class="rcm-input" 
+                    <div class="cf-field-item">
+                        <label class="cf-field-label">MAX VOICES:</label>
+                        <input type="number" id="cfg-max-voices" class="cf-input" 
                                value="7" min="1" max="15">
                     </div>
                 </div>
                 
-                <div class="rcm-field-grid">
-                    <div class="rcm-field-item">
-                        <label class="rcm-field-label">TRIGGER DELAY (MS):</label>
-                        <input type="number" id="cfg-trigger-delay" class="rcm-input" 
+                <div class="cf-field-grid">
+                    <div class="cf-field-item">
+                        <label class="cf-field-label">TRIGGER DELAY (MS):</label>
+                        <input type="number" id="cfg-trigger-delay" class="cf-input" 
                                value="1000" min="0" max="5000" step="100">
                     </div>
-                    <div class="rcm-field-item">
-                        <label class="rcm-field-label">CONTEXT DEPTH:</label>
-                        <input type="number" id="cfg-context-messages" class="rcm-input" 
+                    <div class="cf-field-item">
+                        <label class="cf-field-label">CONTEXT DEPTH:</label>
+                        <input type="number" id="cfg-context-messages" class="cf-input" 
                                value="5" min="1" max="20">
                     </div>
                 </div>
-                <div class="rcm-field-note">
+                <div class="cf-field-note">
                     <em>How many messages to scan for voice generation context</em>
                 </div>
                 
-                <label class="rcm-checkbox-row">
+                <label class="cf-checkbox-row">
                     <input type="checkbox" id="cfg-show-dice" checked>
                     <span>Show dice roll results</span>
                 </label>
                 
-                <label class="rcm-checkbox-row">
+                <label class="cf-checkbox-row">
                     <input type="checkbox" id="cfg-show-failed" checked>
                     <span>Show failed skill checks</span>
                 </label>
                 
-                <label class="rcm-checkbox-row">
+                <label class="cf-checkbox-row">
                     <input type="checkbox" id="cfg-auto-trigger">
                     <span>Auto-trigger on new messages</span>
                 </label>
@@ -129,76 +129,76 @@ export const SETTINGS_TAB_HTML = `
         </div>
         
         <!-- Section III.5: Investigation -->
-        <div class="rcm-section">
-            <div class="rcm-section-header">III.5 INVESTIGATION</div>
-            <div class="rcm-section-content">
-                <label class="rcm-checkbox-row">
+        <div class="cf-section">
+            <div class="cf-section-header">III.5 INVESTIGATION</div>
+            <div class="cf-section-content">
+                <label class="cf-checkbox-row">
                     <input type="checkbox" id="cfg-show-fab" checked>
                     <span>Show Investigation FAB</span>
                 </label>
-                <div class="rcm-field-note">
+                <div class="cf-field-note">
                     <em>Floating action button for scene investigation</em>
                 </div>
             </div>
         </div>
         
         <!-- Section III.6: World State -->
-        <div class="rcm-section">
-            <div class="rcm-section-header">III.6 WORLD STATE</div>
-            <div class="rcm-section-content">
-                <div class="rcm-field-note" style="margin-bottom: 10px;">
+        <div class="cf-section">
+            <div class="cf-section-header">III.6 WORLD STATE</div>
+            <div class="cf-section-content">
+                <div class="cf-field-note" style="margin-bottom: 10px;">
                     <em>🌍 Auto-sync location, weather & time from chat</em>
                 </div>
                 
-                <label class="rcm-checkbox-row">
+                <label class="cf-checkbox-row">
                     <input type="checkbox" id="cfg-parse-world-tags" checked>
                     <span>Parse WORLD tags</span>
                 </label>
-                <div class="rcm-field-note">
+                <div class="cf-field-note">
                     <em>Extract &lt;!--- WORLD{...} ---&gt; from messages</em>
                 </div>
                 
                 <div style="margin-left: 20px; margin-top: 8px;">
-                    <label class="rcm-checkbox-row">
+                    <label class="cf-checkbox-row">
                         <input type="checkbox" id="cfg-world-sync-weather" checked>
                         <span>Sync weather to watch</span>
                     </label>
                     
-                    <label class="rcm-checkbox-row">
+                    <label class="cf-checkbox-row">
                         <input type="checkbox" id="cfg-world-sync-time" checked>
                         <span>Sync time to watch</span>
                     </label>
                 </div>
                 
                 <div style="border-top: 1px dashed rgba(255,255,255,0.2); margin: 12px 0; padding-top: 12px;">
-                    <label class="rcm-checkbox-row">
+                    <label class="cf-checkbox-row">
                         <input type="checkbox" id="cfg-use-ai-world-state" checked>
                         <span>AI scene awareness</span>
                     </label>
-                    <div class="rcm-field-note">
+                    <div class="cf-field-note">
                         <em>🧠 Ask the model for weather, time & location each message</em>
                     </div>
                 </div>
                 
                 <div style="border-top: 1px dashed rgba(255,255,255,0.2); margin: 12px 0; padding-top: 12px;">
-                    <label class="rcm-checkbox-row">
+                    <label class="cf-checkbox-row">
                         <input type="checkbox" id="cfg-use-ai-extractor">
                         <span>AI location extraction</span>
                     </label>
-                    <div class="rcm-field-note">
+                    <div class="cf-field-note">
                         <em>⚠️ Uses extra API call if no WORLD tag found</em>
                     </div>
                 </div>
                 
                 <div style="border-top: 1px dashed rgba(255,255,255,0.2); margin: 12px 0; padding-top: 12px;">
-                    <label class="rcm-checkbox-row">
+                    <label class="cf-checkbox-row">
                         <input type="checkbox" id="cfg-inject-world-tag" checked>
                         <span>Show injection prompt</span>
                     </label>
                     <div id="world-tag-inject-preview" style="display: none; margin-top: 8px; padding: 8px; background: rgba(0,0,0,0.3); border-radius: 4px; font-size: 10px;">
                         <div style="color: #888; margin-bottom: 4px;">Add to Author's Note or System Prompt:</div>
                         <code id="world-tag-inject-code" style="display: block; word-break: break-all; color: #a8d4a8; font-family: monospace; font-size: 9px;">[Always start responses with: &lt;!--- WORLD{"weather":"...","temp":##,"location":"Place, Area","time":"H:MM PM"} ---&gt;]</code>
-                        <button id="cfg-copy-world-inject" class="rcm-btn rcm-btn-small" style="margin-top: 6px; width: 100%;">
+                        <button id="cfg-copy-world-inject" class="cf-btn cf-btn-small" style="margin-top: 6px; width: 100%;">
                             📋 Copy to Clipboard
                         </button>
                     </div>
@@ -207,20 +207,20 @@ export const SETTINGS_TAB_HTML = `
         </div>
         
         <!-- Section IV: Vitals Detection -->
-        <div class="rcm-section">
-            <div class="rcm-section-header">IV. VITALS DETECTION</div>
-            <div class="rcm-section-content">
-                <label class="rcm-checkbox-row">
+        <div class="cf-section">
+            <div class="cf-section-header">IV. VITALS DETECTION</div>
+            <div class="cf-section-content">
+                <label class="cf-checkbox-row">
                     <input type="checkbox" id="cfg-auto-vitals" checked>
                     <span>Auto-detect vitals changes</span>
                 </label>
-                <div class="rcm-field-note">
+                <div class="cf-field-note">
                     <em>Automatically scan messages for health/morale impacts</em>
                 </div>
                 
-                <div class="rcm-field-row">
-                    <label class="rcm-field-label">DETECTION SENSITIVITY:</label>
-                    <select id="cfg-vitals-sensitivity" class="rcm-select">
+                <div class="cf-field-row">
+                    <label class="cf-field-label">DETECTION SENSITIVITY:</label>
+                    <select id="cfg-vitals-sensitivity" class="cf-select">
                         <option value="low">Low (major events only)</option>
                         <option value="medium" selected>Medium (balanced)</option>
                         <option value="high">High (sensitive)</option>
@@ -228,27 +228,27 @@ export const SETTINGS_TAB_HTML = `
                 </div>
                 
                 <div style="border-top: 1px dashed rgba(255,255,255,0.2); margin: 12px 0; padding-top: 12px;">
-                    <div class="rcm-field-note" style="margin-bottom: 8px;">
+                    <div class="cf-field-note" style="margin-bottom: 8px;">
                         <em>💀 Death System</em>
                     </div>
-                    <label class="rcm-checkbox-row">
+                    <label class="cf-checkbox-row">
                         <input type="checkbox" id="cfg-death-enabled" checked>
                         <span>Enable death system</span>
                     </label>
-                    <div class="rcm-field-note">
+                    <div class="cf-field-note">
                         <em>Skill checks when HP/Morale hits 0. Fail = newspaper death screen</em>
                     </div>
                 </div>
                 
                 <div style="border-top: 1px dashed rgba(255,255,255,0.2); margin: 12px 0; padding-top: 12px;">
-                    <div class="rcm-field-note" style="margin-bottom: 8px;">
+                    <div class="cf-field-note" style="margin-bottom: 8px;">
                         <em>🧪 Auto-Consume (Addiction)</em>
                     </div>
-                    <label class="rcm-checkbox-row">
+                    <label class="cf-checkbox-row">
                         <input type="checkbox" id="cfg-auto-consume" checked>
                         <span>Enable auto-consume</span>
                     </label>
-                    <div class="rcm-field-note">
+                    <div class="cf-field-note">
                         <em>Addicted characters auto-use substances. Volition resists</em>
                     </div>
                 </div>
@@ -256,81 +256,81 @@ export const SETTINGS_TAB_HTML = `
         </div>
         
         <!-- Section V: Auto-Detection (merged extraction + cases + contacts) -->
-        <div class="rcm-section">
-            <div class="rcm-section-header">V. AUTO-DETECTION</div>
-            <div class="rcm-section-content">
-                <div class="rcm-field-note" style="margin-bottom: 10px;">
+        <div class="cf-section">
+            <div class="cf-section-header">V. AUTO-DETECTION</div>
+            <div class="cf-section-content">
+                <div class="cf-field-note" style="margin-bottom: 10px;">
                     <em>🤖 AI extracts game state from chat messages</em>
                 </div>
                 
-                <label class="rcm-checkbox-row">
+                <label class="cf-checkbox-row">
                     <input type="checkbox" id="cfg-auto-equipment">
                     <span>Auto-extract equipment</span>
                 </label>
-                <div class="rcm-field-note">
+                <div class="cf-field-note">
                     <em>Clothing, accessories gained/lost in chat</em>
                 </div>
                 
-                <label class="rcm-checkbox-row">
+                <label class="cf-checkbox-row">
                     <input type="checkbox" id="cfg-auto-inventory">
                     <span>Auto-extract inventory</span>
                 </label>
-                <div class="rcm-field-note">
+                <div class="cf-field-note">
                     <em>Items, weapons, consumables from chat</em>
                 </div>
                 
-                <label class="rcm-checkbox-row">
+                <label class="cf-checkbox-row">
                     <input type="checkbox" id="cfg-auto-cases">
                     <span>Auto-detect tasks & quests</span>
                 </label>
-                <div class="rcm-field-note">
+                <div class="cf-field-note">
                     <em>Scan messages for objectives and assignments</em>
                 </div>
                 
-                <label class="rcm-checkbox-row">
+                <label class="cf-checkbox-row">
                     <input type="checkbox" id="cfg-auto-contacts">
                     <span>Auto-detect contacts</span>
                 </label>
-                <div class="rcm-field-note">
+                <div class="cf-field-note">
                     <em>Scan messages for new NPCs and names</em>
                 </div>
             </div>
         </div>
         
         <!-- Section VI: Thought Cabinet -->
-        <div class="rcm-section">
-            <div class="rcm-section-header">VI. THOUGHT CABINET</div>
-            <div class="rcm-section-content">
-                <label class="rcm-checkbox-row">
+        <div class="cf-section">
+            <div class="cf-section-header">VI. THOUGHT CABINET</div>
+            <div class="cf-section-content">
+                <label class="cf-checkbox-row">
                     <input type="checkbox" id="cfg-auto-thoughts">
                     <span>Auto-suggest thoughts</span>
                 </label>
-                <div class="rcm-field-note">
+                <div class="cf-field-note">
                     <em>Suggest thoughts based on conversation themes</em>
                 </div>
                 
-                <label class="rcm-checkbox-row">
+                <label class="cf-checkbox-row">
                     <input type="checkbox" id="cfg-auto-generate-thoughts">
                     <span>AI-generate new thoughts</span>
                 </label>
-                <div class="rcm-field-note">
+                <div class="cf-field-note">
                     <em>Create custom thoughts via API</em>
                 </div>
                 
-                <div class="rcm-field-grid">
-                    <div class="rcm-field-item">
-                        <label class="rcm-field-label">SPIKE THRESHOLD:</label>
-                        <input type="number" id="cfg-theme-threshold" class="rcm-input" 
+                <div class="cf-field-grid">
+                    <div class="cf-field-item">
+                        <label class="cf-field-label">SPIKE THRESHOLD:</label>
+                        <input type="number" id="cfg-theme-threshold" class="cf-input" 
                                value="8" min="3" max="20">
                     </div>
-                    <div class="rcm-field-item">
-                        <label class="rcm-field-label">INTERNALIZE DISCHARGE:</label>
-                        <input type="number" id="cfg-internalize-discharge" class="rcm-input" 
+                    <div class="cf-field-item">
+                        <label class="cf-field-label">INTERNALIZE DISCHARGE:</label>
+                        <input type="number" id="cfg-internalize-discharge" class="cf-input" 
                                value="5" min="1" max="10">
                     </div>
                 </div>
                 
-                <label class="rcm-checkbox-row">
+                <label class="cf-checkbox-row">
                     <input type="checkbox" id="cfg-theme-decay" checked>
                     <span>Enable theme decay</span>
                 </label>
@@ -338,17 +338,17 @@ export const SETTINGS_TAB_HTML = `
         </div>
         
         <!-- Section VII: Weather (merged effects + source) -->
-        <div class="rcm-section">
-            <div class="rcm-section-header">VII. WEATHER</div>
-            <div class="rcm-section-content">
-                <label class="rcm-checkbox-row">
+        <div class="cf-section">
+            <div class="cf-section-header">VII. WEATHER</div>
+            <div class="cf-section-content">
+                <label class="cf-checkbox-row">
                     <input type="checkbox" id="cfg-weather-enabled" checked>
                     <span>Enable weather particles</span>
                 </label>
                 
-                <div class="rcm-field-row">
-                    <label class="rcm-field-label">INTENSITY:</label>
-                    <select id="cfg-weather-intensity" class="rcm-select">
+                <div class="cf-field-row">
+                    <label class="cf-field-label">INTENSITY:</label>
+                    <select id="cfg-weather-intensity" class="cf-select">
                         <option value="light">Light (subtle)</option>
                         <option value="medium">Medium</option>
                         <option value="heavy">Heavy (performance impact)</option>
@@ -356,48 +356,48 @@ export const SETTINGS_TAB_HTML = `
                 </div>
                 
                 <div style="border-top: 1px dashed rgba(255,255,255,0.2); margin: 12px 0; padding-top: 12px;">
-                    <div class="rcm-field-note" style="margin-bottom: 10px;">
+                    <div class="cf-field-note" style="margin-bottom: 10px;">
                         <em>Where should time & weather come from?</em>
                     </div>
                     
-                    <div class="rcm-radio-group" style="margin-bottom: 12px;">
-                        <label class="rcm-radio-row">
+                    <div class="cf-radio-group" style="margin-bottom: 12px;">
+                        <label class="cf-radio-row">
                             <input type="radio" name="cfg-weather-source" id="cfg-weather-source-rp" value="rp" checked>
                             <span>📖 RP Mode (chat-detected)</span>
                         </label>
-                        <div class="rcm-field-note" style="margin-left: 24px; margin-bottom: 8px;">
+                        <div class="cf-field-note" style="margin-left: 24px; margin-bottom: 8px;">
                             <em>Scans messages for weather keywords</em>
                         </div>
                         
-                        <label class="rcm-radio-row">
+                        <label class="cf-radio-row">
                             <input type="radio" name="cfg-weather-source" id="cfg-weather-source-real" value="real">
                             <span>🌍 Real-World (Open-Meteo API)</span>
                         </label>
-                        <div class="rcm-field-note" style="margin-left: 24px;">
+                        <div class="cf-field-note" style="margin-left: 24px;">
                             <em>Your actual local weather & time</em>
                         </div>
                     </div>
                     
                     <div id="weather-real-options" style="display: none; padding: 10px; background: rgba(0,0,0,0.2); border-radius: 4px; margin-bottom: 12px;">
-                        <div class="rcm-field-row" style="margin-bottom: 8px;">
-                            <label class="rcm-field-label">📍 LOCATION:</label>
+                        <div class="cf-field-row" style="margin-bottom: 8px;">
+                            <label class="cf-field-label">📍 LOCATION:</label>
                             <div style="display: flex; gap: 6px;">
-                                <input type="text" id="cfg-weather-location" class="rcm-input" 
+                                <input type="text" id="cfg-weather-location" class="cf-input" 
                                        placeholder="Seattle, WA" style="flex: 1;">
-                                <button id="cfg-weather-auto-location" class="rcm-btn rcm-btn-small" title="Auto-detect from IP">
+                                <button id="cfg-weather-auto-location" class="cf-btn cf-btn-small" title="Auto-detect from IP">
                                     🎯
                                 </button>
                             </div>
                         </div>
                         
-                        <div class="rcm-field-row" style="margin-bottom: 8px;">
-                            <label class="rcm-field-label">🌡️ UNITS:</label>
-                            <div class="rcm-radio-group-inline" style="display: flex; gap: 16px;">
-                                <label class="rcm-radio-row">
+                        <div class="cf-field-row" style="margin-bottom: 8px;">
+                            <label class="cf-field-label">🌡️ UNITS:</label>
+                            <div class="cf-radio-group-inline" style="display: flex; gap: 16px;">
+                                <label class="cf-radio-row">
                                     <input type="radio" name="cfg-weather-units" id="cfg-weather-units-f" value="fahrenheit" checked>
                                     <span>°F</span>
                                 </label>
-                                <label class="rcm-radio-row">
+                                <label class="cf-radio-row">
                                     <input type="radio" name="cfg-weather-units" id="cfg-weather-units-c" value="celsius">
                                     <span>°C</span>
                                 </label>
@@ -412,16 +412,16 @@ export const SETTINGS_TAB_HTML = `
                             <div id="weather-current-location" style="font-size: 10px; color: #666; margin-top: 4px;"></div>
                         </div>
                         
-                        <button id="cfg-weather-refresh" class="rcm-btn rcm-btn-dashed" style="width: 100%;">
+                        <button id="cfg-weather-refresh" class="cf-btn cf-btn-dashed" style="width: 100%;">
                             🔄 Refresh Weather
                         </button>
                     </div>
                     
-                    <label class="rcm-checkbox-row">
+                    <label class="cf-checkbox-row">
                         <input type="checkbox" id="cfg-weather-auto" checked>
                         <span>Auto-detect keywords (RP mode)</span>
                     </label>
-                    <div class="rcm-field-note">
+                    <div class="cf-field-note">
                         <em>Scan chat for weather/horror/pale keywords</em>
                     </div>
                 </div>
@@ -429,13 +429,13 @@ export const SETTINGS_TAB_HTML = `
         </div>
         
         <!-- Secret Compartment Settings (hidden until unlocked) -->
-        <div class="rcm-section rcm-compartment-settings" id="compartment-settings-section" style="display: none;">
-            <div class="rcm-section-header" style="color: #d4a574;">
+        <div class="cf-section cf-compartment-settings" id="compartment-settings-section" style="display: none;">
+            <div class="cf-section-header" style="color: #d4a574;">
                 <i class="fa-solid fa-lock-open" style="margin-right: 6px;"></i>
                 COMPARTMENT
             </div>
-            <div class="rcm-section-content">
-                <div class="rcm-field-note" style="margin-bottom: 12px; color: #a8a8a8;">
+            <div class="cf-section-content">
+                <div class="cf-field-note" style="margin-bottom: 12px; color: #a8a8a8;">
                     <em>🍑 The binding gave way. You found it.</em>
                 </div>
                 
@@ -447,55 +447,55 @@ export const SETTINGS_TAB_HTML = `
                     <div id="compartment-unlock-dates" style="font-size: 10px; color: #666; margin-top: 4px;"></div>
                 </div>
                 
-                <button id="cfg-reset-compartment" class="rcm-btn rcm-btn-dashed" style="width: 100%; border-color: rgba(212, 165, 116, 0.4); color: #d4a574;">
+                <button id="cfg-reset-compartment" class="cf-btn cf-btn-dashed" style="width: 100%; border-color: rgba(212, 165, 116, 0.4); color: #d4a574;">
                     <i class="fa-solid fa-rotate-left"></i> Re-seal Compartment
                 </button>
-                <div class="rcm-field-note" style="margin-top: 6px;">
+                <div class="cf-field-note" style="margin-top: 6px;">
                     <em>Reset unlock progress. You'll need to find it again...</em>
                 </div>
             </div>
         </div>
         
         <!-- Actions -->
-        <div class="rcm-section rcm-actions">
-            <label class="rcm-checkbox-row">
+        <div class="cf-section cf-actions">
+            <label class="cf-checkbox-row">
                 <input type="checkbox" id="cfg-show-notifications" checked>
                 <span>Show detection notifications</span>
             </label>
-            <div class="rcm-field-note">
+            <div class="cf-field-note">
                 <em>Toast popups for vitals, extraction, cases, contacts & location changes</em>
             </div>
             
-            <label class="rcm-checkbox-row">
+            <label class="cf-checkbox-row">
                 <input type="checkbox" id="cfg-lock-positions">
                 <span>Lock icon positions</span>
             </label>
-            <div class="rcm-field-note">
+            <div class="cf-field-note">
                 <em>Prevent accidental dragging of FAB and panel</em>
             </div>
             
-            <label class="rcm-checkbox-row">
+            <label class="cf-checkbox-row">
                 <input type="checkbox" id="cfg-show-main-fab" checked>
                 <span>Show Panel FAB</span>
             </label>
-            <div class="rcm-field-note">
+            <div class="cf-field-note">
                 <em>Floating button to open/close the main Tribunal panel</em>
             </div>
             
-            <button id="cfg-save-settings" class="rcm-btn rcm-btn-primary">
+            <button id="cfg-save-settings" class="cf-btn cf-btn-primary">
                 💾 SAVE SETTINGS
             </button>
             
-            <button id="cfg-reset-positions" class="rcm-btn rcm-btn-secondary">
+            <button id="cfg-reset-positions" class="cf-btn cf-btn-secondary">
                 ◇ RESET ICON POSITIONS
             </button>
         </div>
         
         <!-- Footer -->
-        <div class="rcm-form-footer">
-            <span class="rcm-form-id">FORM RC-41-CFG</span>
-            <span class="rcm-form-rev">REV. '52</span>
-            <span class="rcm-internal-stamp">INTERNAL USE ONLY</span>
+        <div class="cf-form-footer">
+            <span class="cf-form-id">FORM RC-41-CFG</span>
+            <span class="cf-form-rev">REV. '52</span>
+            <span class="cf-internal-stamp">INTERNAL USE ONLY</span>
         </div>
     </div>
 </div>`;

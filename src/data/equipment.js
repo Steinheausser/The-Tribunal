@@ -250,7 +250,7 @@ export function formatBonuses(bonuses) {
 }
 
 /**
- * Generate a random Martinaise Cleaners ticket number
+ * Generate a random Dry Cleaners ticket number
  * @returns {number} 4-digit ticket number
  */
 export function generateTicketNumber() {

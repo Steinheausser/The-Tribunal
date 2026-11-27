@@ -2,7 +2,7 @@
  * The Tribunal - Skill Relationships
  * Defines how skills interact: rivalries, alliances, interruptions, nicknames
  * 
- * Based on Disco Elysium's internal skill dynamics
+ * Based on the internal skill dynamics of the 24-voice system
  */
 
 // ═══════════════════════════════════════════════════════════════
@@ -274,13 +274,13 @@ export const SKILL_DYNAMICS = {
         reactions: {
             toAlly: [
                 "The boys would be proud.",
-                "That's cop thinking right there.",
-                "Somewhere, Kim nods approvingly."
+                "That's crew thinking right there.",
+                "Somewhere, your partner nods approvingly."
             ],
             visions: [
-                "Somewhere, in the 57th...",
+                "Somewhere, across town...",
                 "Your partner is thinking about you.",
-                "The precinct remembers."
+                "The crew remembers."
             ]
         }
     },

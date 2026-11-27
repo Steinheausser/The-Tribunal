@@ -14,7 +14,7 @@ const STATIONS = [
     {
         id: 'static',
         freq: '87.5',
-        name: 'THE PALE',
+        name: 'THE STATIC',
         type: 'VOID',
         file: 'mixkit-broken-radio-frequency-signal-2563.wav',
         weather: ['pale'],
@@ -36,7 +36,7 @@ const STATIONS = [
         type: 'AMBIENT',
         file: 'heavy-rain_A_minor.wav',
         weather: ['rain'],
-        description: 'Steady rain on Martinaise rooftops.'
+        description: 'Steady rain on tin rooftops.'
     },
     {
         id: 'storm',
@@ -113,7 +113,7 @@ const STATIONS = [
     {
         id: 'indoor',
         freq: '107.9',
-        name: 'THE WHIRLING',
+        name: 'THE CORNER BAR',
         type: 'AMBIENT',
         file: 'coffee-shop-recording-crowd-noise.wav',
         weather: ['indoor', 'smoke'],
@@ -199,7 +199,7 @@ export function initRadio() {
     };
     
     initialized = true;
-    console.log('[Radio] FELD MREF Plus+ initialized with', STATIONS.length, 'stations');
+    console.log('[Radio] VOX MREF Plus+ initialized with', STATIONS.length, 'stations');
 }
 
 /**
@@ -287,10 +287,10 @@ function connectToConditionEffects() {
     });
     
     // ═══════════════════════════════════════════════════════════
-    // THE PALE - Static/void sound  
+    // THE STATIC - Static/void sound  
     // ═══════════════════════════════════════════════════════════
     window.addEventListener('tribunal:paleStart', () => {
-        console.log('[Radio] The Pale triggered - tuning to THE PALE');
+        console.log('[Radio] The Static triggered - tuning to THE STATIC');
         
         // Store previous station
         if (currentStation?.id !== 'static') {
@@ -302,7 +302,7 @@ function connectToConditionEffects() {
     });
     
     window.addEventListener('tribunal:paleEnd', () => {
-        console.log('[Radio] The Pale ended');
+        console.log('[Radio] The Static ended');
         
         // Restore previous station
         if (preConditionStation) {

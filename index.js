@@ -1,6 +1,6 @@
 /**
  * The Tribunal - SillyTavern Extension
- * A standalone text based Disco Elysium system
+ * A standalone text based 24-voice internal skill system
  * 
  * v0.12.4 - Fixed TribunalState race condition killing watch + weather init
  */
@@ -36,7 +36,7 @@ import { getSettings, saveSettings, setPersona, getVoiceState, setLastGeneratedV
 import { createPsychePanel, createToggleFAB } from './src/ui/panel.js';
 import { bindEvents, openPanel, closePanel, switchTab, togglePanel } from './src/ui/panel-helpers.js';
 import { startWatch, setRPTime, setRPWeather } from './src/ui/watch.js';
-import { updateCRTVitals, setRCMCopotype, setCRTCharacterName } from './src/ui/crt-vitals.js';
+import { updateCRTVitals, setRCMArchetype, setCRTCharacterName } from './src/ui/crt-vitals.js';
 import { initProfiles, refreshProfilesFromState } from './src/ui/profiles-handlers.js';
 import { initStatus, refreshStatusFromState } from './src/ui/status-handlers.js';
 import { initSettingsTab } from './src/ui/settings-handlers.js';
@@ -105,7 +105,7 @@ import {
 // UI functions
 export { togglePanel, switchTab, openPanel, closePanel } from './src/ui/panel-helpers.js';
 export { updateCRTVitals, flashCRTEffect, setCRTCharacterName } from './src/ui/crt-vitals.js';
-export { setRCMStatus, setRCMCopotype, addRCMAncientVoice, addRCMActiveEffect } from './src/ui/crt-vitals.js';
+export { setRCMStatus, setRCMArchetype, addRCMAncientVoice, addRCMActiveEffect } from './src/ui/crt-vitals.js';
 export { setRPTime, setRPWeather, getWatchMode } from './src/ui/watch.js';
 export { updateNewspaperStrip } from './src/ui/newspaper-strip.js';
 
@@ -114,7 +114,7 @@ export { updateNewspaperStrip } from './src/ui/newspaper-strip.js';
 // State accessors
 export { 
     getVitals, updateVitals, setHealth, setMorale, applyDamage, applyHealing,
-    setCopotype, addActiveEffect, removeActiveEffect,
+    setArchetype, addActiveEffect, removeActiveEffect,
     getAttributes, setAttribute, getSkillLevel, setSkillBonus,
     getThoughtCabinet, discoverThought, startResearch, progressResearch, internalizeThought, forgetThought, addTheme,
     getInventory, addItem, removeItem, moveItem, updateMoney, setMoneyUnit,
@@ -642,7 +642,7 @@ function generateBadgeNumber(charId) {
  * @param {string} badgeNumber - Badge to display
  */
 function updateBadgeDisplay(badgeNumber) {
-    const el = document.getElementById('rcm-badge-number');
+    const el = document.getElementById('cf-badge-number');
     if (el) {
         el.textContent = badgeNumber;
     }
@@ -717,8 +717,8 @@ function refreshAllPanels() {
         period: state.ledger?.time?.period || period
     });
     
-    if (state.vitals?.copotype) {
-        setRCMCopotype(state.vitals.copotype, true);
+    if (state.vitals?.archetype) {
+        setRCMArchetype(state.vitals.archetype, true);
     }
     
     // Rebuild skill accordion with loaded state values

@@ -34,13 +34,13 @@ const INVENTORY_MAX_TOKENS = 2000;  // Less than equipment since simpler items
 
 const VALID_EFFECT_IDS = {
     // Alcohol
-    revacholian_courage: 'Alcohol - beer, wine, spirits. Boosts social skills, debuffs coordination.',
+    liquid_courage: 'Alcohol - beer, wine, spirits. Boosts social skills, debuffs coordination.',
     
     // Tobacco
     nicotine_rush: 'Cigarettes, cigars, tobacco. Boosts focus skills, debuffs endurance.',
     
     // Drugs
-    pyrholidon: 'The specific drug pyrholidon. Boosts perception, debuffs empathy.',
+    stimulants: 'The specific drug stimulants. Boosts perception, debuffs empathy.',
     speed_freaks_delight: 'Amphetamines, speed, uppers. Boosts motorics, debuffs composure.',
     
     // Food/Medicine
@@ -423,7 +423,7 @@ export function quickExtractItemsWithQuantity(text) {
         /(\d+)\s*x?\s*(cigarette(?:s)?|pack(?:s)?\s+of\s+cigarette(?:s)?)/gi,
         /(\d+)\s*x?\s*(pill(?:s)?)/gi,
         /(\d+)\s*x?\s*(bottle(?:s)?(?:\s+of\s+\w+)?)/gi,
-        /(\d+)\s*x?\s*(coin(?:s)?|réal)/gi,
+        /(\d+)\s*x?\s*(coin(?:s)?)/gi,
         /(\d+)\s*x?\s*(\w+(?:\s+\w+)?)/gi  // Generic "N item"
     ];
     
@@ -550,9 +550,9 @@ Respond with ONLY this JSON structure:
 
 EFFECT ID RULES:
 - Pick the MOST APPROPRIATE effect_id from the list above
-- Beer/wine/spirits → revacholian_courage
+- Beer/wine/spirits → liquid_courage
 - Cigarettes/tobacco → nicotine_rush  
-- Pyrholidon specifically → pyrholidon
+- Stimulant pills specifically → stimulants
 - Speed/amphetamines → speed_freaks_delight
 - Food → satiated
 - Medicine/painkillers → medicated
@@ -810,7 +810,7 @@ function validateItem(item, expectedName, expectedType = null) {
 function inferEffectIdFromType(type) {
     const typeToEffect = {
         cigarette: 'nicotine_rush',
-        alcohol: 'revacholian_courage',
+        alcohol: 'liquid_courage',
         drug: 'speed_freaks_delight',
         food: 'satiated',
         medicine: 'medicated'

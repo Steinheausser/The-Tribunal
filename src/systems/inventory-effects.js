@@ -7,7 +7,7 @@
  * Uses MESSAGE COUNT instead of real-time:
  * - Progress only when actively chatting
  * - Doesn't punish stepping away
- * - More like DE's action-based time
+ * - More like action-based time
  * 
  * SMART LOOKUP (v2):
  * 1. item.effectId (AI-assigned at generation)
@@ -33,13 +33,13 @@ const ITEM_TYPE_TO_ADDICTION = {
     beer: 'alcohol',
     drug: 'drugs',
     stimulant: 'drugs',
-    pyrholidon: 'drugs'
+    stimulants: 'drugs'
 };
 
 const EFFECT_ID_TO_ADDICTION = {
     nicotine_rush: 'nicotine',
-    revacholian_courage: 'alcohol',
-    pyrholidon: 'drugs',
+    liquid_courage: 'alcohol',
+    stimulants: 'drugs',
     speed_freaks_delight: 'drugs'
 };
 
@@ -146,7 +146,7 @@ export const CONSUMPTION_EFFECTS = {
         clears: []
     },
     alcohol: {
-        id: 'revacholian_courage',
+        id: 'liquid_courage',
         duration: 8,
         stackable: true,
         maxStacks: 3,
@@ -155,7 +155,7 @@ export const CONSUMPTION_EFFECTS = {
         clears: ['volumetric_shit_compressor']
     },
     beer: {
-        id: 'revacholian_courage',
+        id: 'liquid_courage',
         duration: 6,
         stackable: true,
         maxStacks: 3,
@@ -164,7 +164,7 @@ export const CONSUMPTION_EFFECTS = {
         clears: ['volumetric_shit_compressor']
     },
     drug: {
-        id: 'pyrholidon',
+        id: 'stimulants',
         duration: 6,
         stackable: false,
         particleEffect: 'stimulant',
@@ -172,21 +172,21 @@ export const CONSUMPTION_EFFECTS = {
         clears: ['waste_land']
     },
     stimulant: {
-        id: 'pyrholidon',
+        id: 'stimulants',
         duration: 6,
         stackable: false,
         particleEffect: 'stimulant',
         electrochemistryQuote: "The world sharpens. Every detail crystalline.",
         clears: ['waste_land']
     },
-    pyrholidon: {
-        id: 'pyrholidon',
+    stimulants: {
+        id: 'stimulants',
         duration: 8,
         stackable: false,
         particleEffect: 'pale',
-        electrochemistryQuote: "Reality... bends. The Pale whispers at the edges.",
+        electrochemistryQuote: "Reality... bends. The Static whispers at the edges.",
         clears: ['waste_land'],
-        sideEffect: 'the_pale',
+        sideEffect: 'the_static',
         sideEffectChance: 0.15
     },
     coffee: {
@@ -214,8 +214,8 @@ export const CONSUMPTION_EFFECTS = {
     },
     
     // BY EFFECT ID (for AI-assigned item.effectId)
-    revacholian_courage: {
-        id: 'revacholian_courage',
+    liquid_courage: {
+        id: 'liquid_courage',
         duration: 6,
         stackable: true,
         maxStacks: 3,
@@ -262,7 +262,7 @@ export const CONSUMPTION_EFFECTS = {
         duration: 10,
         stackable: false,
         particleEffect: 'pale',
-        electrochemistryQuote: "Reality fractures. The pale whispers secrets only you can hear.",
+        electrochemistryQuote: "Reality fractures. The static whispers secrets only you can hear.",
         clears: []
     }
 };
@@ -272,9 +272,9 @@ export const CONSUMPTION_EFFECTS = {
 // ═══════════════════════════════════════════════════════════════
 
 const NAME_PATTERNS = {
-    revacholian_courage: /beer|wine|whiskey|whisky|vodka|rum|booze|liquor|spirits|ale|mead|commodore|brandy/i,
-    nicotine_rush: /cigarette|cigar|cig|smoke|tobacco|astra/i,
-    pyrholidon: /pyrholidon/i,
+    liquid_courage: /beer|wine|whiskey|whisky|vodka|rum|booze|liquor|spirits|ale|mead|commodore|brandy/i,
+    nicotine_rush: /cigarette|cigar|cig|smoke|tobacco/i,
+    stimulants: /stimulants/i,
     speed_freaks_delight: /speed|amphetamine|upper|stimulant/i,
     the_expression: /hallucinogen|lsd|acid|mushroom|expression/i,
     satiated: /food|sandwich|bread|meal|snack|fruit|meat|soup|cheese/i,
@@ -282,9 +282,9 @@ const NAME_PATTERNS = {
 };
 
 const TYPE_FALLBACKS = {
-    alcohol: 'revacholian_courage',
+    alcohol: 'liquid_courage',
     cigarette: 'nicotine_rush',
-    drug: 'pyrholidon',
+    drug: 'stimulants',
     stimulant: 'speed_freaks_delight',
     food: 'satiated',
     medicine: 'medicated'
@@ -325,12 +325,12 @@ function findEffectConfig(options = {}) {
 }
 
 export const WITHDRAWAL_EFFECTS = {
-    revacholian_courage: {
+    liquid_courage: {
         withdrawalId: 'volumetric_shit_compressor',
         duration: 10,
         quote: "The bill comes due. Your body remembers every drink."
     },
-    pyrholidon: {
+    stimulants: {
         withdrawalId: 'waste_land',
         duration: 8,
         quote: "The high fades. Reality crashes back, heavier than before."

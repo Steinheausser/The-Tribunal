@@ -1,6 +1,6 @@
 /**
  * The Tribunal - Settings CSS
- * RCM Configuration Form - Typewriter aesthetic with LIFE
+ * Configuration Form - Typewriter aesthetic with LIFE
  * v4.3.0 - Added visual character, fixed checkbox styling, fixed overflow
  */
 
@@ -36,7 +36,7 @@
     overflow-y: auto;
     overflow-x: hidden;
     display: none;
-    /* Ensure we don't bleed into FELD DEVICE */
+    /* Ensure we don't bleed into VOX DEVICE */
     position: relative;
     contain: layout paint;
 }
@@ -49,7 +49,7 @@
    THE FORM (Paper with character)
    ═══════════════════════════════════════════════════════════════ */
 
-.rcm-config-form {
+.cf-config-form {
     background: var(--paper-cream);
     margin: 12px;
     padding: 24px 20px;
@@ -73,7 +73,7 @@
 }
 
 /* Paper texture overlay */
-.rcm-config-form::before {
+.cf-config-form::before {
     content: '';
     position: absolute;
     inset: 0;
@@ -85,7 +85,7 @@
 }
 
 /* Coffee ring stain - top right area */
-.rcm-config-form::after {
+.cf-config-form::after {
     content: '';
     position: absolute;
     top: 45px;
@@ -104,7 +104,7 @@
 }
 
 /* Vertical fold crease */
-.settings-page .rcm-config-form {
+.settings-page .cf-config-form {
     background-image: 
         /* Vertical fold line */
         linear-gradient(
@@ -129,7 +129,7 @@
    STAPLE - Top left corner (simpler than paperclip)
    ═══════════════════════════════════════════════════════════════ */
 
-.rcm-config-form .rcm-form-header::before {
+.cf-config-form .cf-form-header::before {
     content: '';
     position: absolute;
     top: 8px;
@@ -149,7 +149,7 @@
    HEADER
    ═══════════════════════════════════════════════════════════════ */
 
-.rcm-form-header {
+.cf-form-header {
     text-align: center;
     margin-bottom: 20px;
     padding-bottom: 15px;
@@ -158,7 +158,7 @@
     z-index: 2;
 }
 
-.rcm-form-title {
+.cf-form-title {
     font-family: var(--typewriter-font);
     font-size: 14px;
     font-weight: bold;
@@ -171,13 +171,13 @@
    SECTIONS
    ═══════════════════════════════════════════════════════════════ */
 
-.rcm-section {
+.cf-section {
     margin-bottom: 20px;
     position: relative;
     z-index: 2;
 }
 
-.rcm-section-header {
+.cf-section-header {
     font-family: var(--typewriter-font);
     font-size: 11px;
     font-weight: bold;
@@ -192,7 +192,7 @@
     position: relative;
 }
 
-.rcm-section-header::before {
+.cf-section-header::before {
     content: '▸';
     position: absolute;
     left: 0;
@@ -200,7 +200,7 @@
     font-size: 10px;
 }
 
-.rcm-section-content {
+.cf-section-content {
     padding-left: 8px;
 }
 
@@ -208,20 +208,20 @@
    FORM FIELDS
    ═══════════════════════════════════════════════════════════════ */
 
-.rcm-field-grid {
+.cf-field-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 15px;
     margin-bottom: 12px;
 }
 
-.rcm-field-item {
+.cf-field-item {
     display: flex;
     flex-direction: column;
     gap: 4px;
 }
 
-.rcm-field-label {
+.cf-field-label {
     font-family: var(--typewriter-font);
     font-size: 10px;
     color: var(--ink-faded);
@@ -229,7 +229,7 @@
     white-space: nowrap;
 }
 
-.rcm-field-note {
+.cf-field-note {
     font-family: var(--typewriter-font);
     font-size: 9px;
     color: var(--ink-light);
@@ -240,7 +240,7 @@
 }
 
 /* Text/Number inputs */
-.rcm-input {
+.cf-input {
     width: 100%;
     font-family: var(--typewriter-font);
     font-size: 12px;
@@ -253,24 +253,24 @@
     transition: border-color 0.2s;
 }
 
-.rcm-input:focus {
+.cf-input:focus {
     border-bottom-color: var(--ink-black);
     border-bottom-width: 2px;
 }
 
-.rcm-input::placeholder {
+.cf-input::placeholder {
     color: var(--ink-light);
     font-style: italic;
 }
 
 /* Number inputs - narrower */
-.rcm-input[type="number"] {
+.cf-input[type="number"] {
     width: 80px;
     text-align: center;
 }
 
 /* Select dropdowns - FIXED overflow */
-.rcm-select {
+.cf-select {
     font-family: var(--typewriter-font);
     font-size: 11px;
     color: var(--ink-black);
@@ -296,13 +296,13 @@
     white-space: nowrap;
 }
 
-.rcm-select:focus {
+.cf-select:focus {
     border-color: var(--ink-black);
     z-index: 10;
 }
 
 /* Field row with select - wrap on small screens */
-.rcm-field-row {
+.cf-field-row {
     display: flex;
     align-items: center;
     gap: 10px;
@@ -311,20 +311,20 @@
 }
 
 /* Specifically for label + select rows */
-.rcm-field-row .rcm-field-label {
+.cf-field-row .cf-field-label {
     flex-shrink: 0;
 }
 
-.rcm-field-row .rcm-select {
+.cf-field-row .cf-select {
     flex: 1 1 auto;
     max-width: 160px;
 }
 
 /* ═══════════════════════════════════════════════════════════════
-   CHECKBOXES - Typewriter/RCM style (NO BLUE!)
+   CHECKBOXES - Typewriter style (NO BLUE!)
    ═══════════════════════════════════════════════════════════════ */
 
-.rcm-checkbox-row {
+.cf-checkbox-row {
     display: flex;
     align-items: flex-start;
     gap: 10px;
@@ -338,7 +338,7 @@
 }
 
 /* Base checkbox - empty box */
-.rcm-checkbox-row input[type="checkbox"] {
+.cf-checkbox-row input[type="checkbox"] {
     -webkit-appearance: none !important;
     -moz-appearance: none !important;
     appearance: none !important;
@@ -360,8 +360,8 @@
 }
 
 /* KILL any pseudo-element checkmarks from themes */
-.rcm-checkbox-row input[type="checkbox"]::before,
-.rcm-checkbox-row input[type="checkbox"]::after {
+.cf-checkbox-row input[type="checkbox"]::before,
+.cf-checkbox-row input[type="checkbox"]::after {
     content: none !important;
     display: none !important;
     background: none !important;
@@ -371,7 +371,7 @@
 }
 
 /* Checked state - X mark using SVG, black on cream */
-.rcm-checkbox-row input[type="checkbox"]:checked {
+.cf-checkbox-row input[type="checkbox"]:checked {
     background-color: #e8e4d4 !important;
     /* SVG X mark - BLACK stroke */
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath stroke='%231a1a1a' stroke-width='2.5' stroke-linecap='round' fill='none' d='M3 3L13 13M13 3L3 13'/%3E%3C/svg%3E") !important;
@@ -382,8 +382,8 @@
 }
 
 /* KILL pseudo-elements on checked state too */
-.rcm-checkbox-row input[type="checkbox"]:checked::before,
-.rcm-checkbox-row input[type="checkbox"]:checked::after {
+.cf-checkbox-row input[type="checkbox"]:checked::before,
+.cf-checkbox-row input[type="checkbox"]:checked::after {
     content: none !important;
     display: none !important;
     background: none !important;
@@ -393,13 +393,13 @@
 }
 
 /* Hover state */
-.rcm-checkbox-row:hover input[type="checkbox"] {
+.cf-checkbox-row:hover input[type="checkbox"] {
     border-color: var(--ink-black) !important;
     background-color: #e8e4d4 !important;
 }
 
 /* Focus state */
-.rcm-checkbox-row input[type="checkbox"]:focus {
+.cf-checkbox-row input[type="checkbox"]:focus {
     border-color: var(--ink-black) !important;
 }
 
@@ -408,7 +408,7 @@
    ═══════════════════════════════════════════════════════════════ */
 
 /* Add a pencil scribble near Investigation section */
-.rcm-section:nth-child(3)::after {
+.cf-section:nth-child(3)::after {
     content: '← important!';
     position: absolute;
     right: -5px;
@@ -425,7 +425,7 @@
    BUTTONS
    ═══════════════════════════════════════════════════════════════ */
 
-.rcm-btn {
+.cf-btn {
     font-family: var(--typewriter-font);
     font-size: 11px;
     letter-spacing: 1px;
@@ -443,40 +443,40 @@
     position: relative;
 }
 
-.rcm-btn:hover {
+.cf-btn:hover {
     background: var(--paper-aged);
     border-color: var(--ink-black);
 }
 
-.rcm-btn:active {
+.cf-btn:active {
     transform: translateY(1px);
 }
 
-.rcm-btn:disabled {
+.cf-btn:disabled {
     opacity: 0.6;
     cursor: not-allowed;
 }
 
 /* Dashed button (Reset) */
-.rcm-btn-dashed {
+.cf-btn-dashed {
     border-style: dashed;
     margin-top: 8px;
 }
 
 /* Primary action button - stamp blue */
-.rcm-btn-primary {
+.cf-btn-primary {
     background: var(--stamp-blue);
     color: var(--paper-cream);
     border-color: var(--stamp-blue);
 }
 
-.rcm-btn-primary:hover {
+.cf-btn-primary:hover {
     background: #0d1f2d;
     border-color: #0d1f2d;
 }
 
 /* Button icons */
-.rcm-btn .btn-icon {
+.cf-btn .btn-icon {
     font-size: 14px;
 }
 
@@ -484,7 +484,7 @@
    ACTIONS SECTION
    ═══════════════════════════════════════════════════════════════ */
 
-.rcm-actions {
+.cf-actions {
     display: flex;
     flex-direction: column;
     gap: 10px;
@@ -499,7 +499,7 @@
    FOOTER
    ═══════════════════════════════════════════════════════════════ */
 
-.rcm-form-footer {
+.cf-form-footer {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -510,15 +510,15 @@
     z-index: 2;
 }
 
-.rcm-form-id,
-.rcm-form-rev {
+.cf-form-id,
+.cf-form-rev {
     font-family: var(--typewriter-font);
     font-size: 8px;
     color: var(--ink-light);
     letter-spacing: 1px;
 }
 
-.rcm-internal-stamp {
+.cf-internal-stamp {
     font-family: var(--typewriter-font);
     font-size: 9px;
     font-weight: bold;
@@ -544,7 +544,7 @@
    ═══════════════════════════════════════════════════════════════ */
 
 /* Top right corner dog-ear */
-.rcm-config-form .rcm-form-header::after {
+.cf-config-form .cf-form-header::after {
     content: '';
     position: absolute;
     top: -24px;
@@ -563,35 +563,35 @@
    ═══════════════════════════════════════════════════════════════ */
 
 @media (max-width: 380px) {
-    .rcm-config-form {
+    .cf-config-form {
         margin: 8px;
         padding: 16px 14px;
         /* Remove rotation on small screens to prevent clipping */
         transform: none;
     }
     
-    .rcm-form-title {
+    .cf-form-title {
         font-size: 12px;
     }
     
-    .rcm-field-grid {
+    .cf-field-grid {
         grid-template-columns: 1fr;
         gap: 12px;
     }
     
-    .rcm-field-row {
+    .cf-field-row {
         flex-wrap: wrap;
     }
     
-    .rcm-select {
+    .cf-select {
         width: 100%;
         min-width: 0;
     }
     
     /* Hide decorative elements on small screens */
-    .rcm-config-form::after,
-    .rcm-section:nth-child(3)::after,
-    .rcm-config-form .rcm-form-header::before {
+    .cf-config-form::after,
+    .cf-section:nth-child(3)::after,
+    .cf-config-form .cf-form-header::before {
         display: none;
     }
 }
@@ -605,10 +605,10 @@
 .settings-page input[type="checkbox"]::after,
 .settings-page input[type="checkbox"]:checked::before,
 .settings-page input[type="checkbox"]:checked::after,
-.rcm-config-form input[type="checkbox"]::before,
-.rcm-config-form input[type="checkbox"]::after,
-.rcm-config-form input[type="checkbox"]:checked::before,
-.rcm-config-form input[type="checkbox"]:checked::after {
+.cf-config-form input[type="checkbox"]::before,
+.cf-config-form input[type="checkbox"]::after,
+.cf-config-form input[type="checkbox"]:checked::before,
+.cf-config-form input[type="checkbox"]:checked::after {
     content: none !important;
     display: none !important;
     background: transparent !important;
@@ -622,13 +622,13 @@
 
 /* Force checkbox colors */
 .settings-page input[type="checkbox"],
-.rcm-config-form input[type="checkbox"] {
+.cf-config-form input[type="checkbox"] {
     accent-color: transparent !important;
     color-scheme: light !important;
 }
 
 /* Ensure checked state has cream background, not dark */
 .settings-page input[type="checkbox"]:checked,
-.rcm-config-form input[type="checkbox"]:checked {
+.cf-config-form input[type="checkbox"]:checked {
     background-color: #e8e4d4 !important;
 }
